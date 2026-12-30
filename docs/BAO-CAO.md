@@ -12,6 +12,7 @@ TRANG THAI: ĐANG LÀM
 - **3.1–3.8:** xem `docs/specs/3.md`. Đáng chú ý: ví cũ chuyển lên máy chủ tối đa 10 hạt, phần dư chỉ dùng trên máy đó và không tặng được; ngày tính theo giờ Việt Nam.
 - **Điện thoại quay ngang:** ẩn quảng cáo và thu mỏng menu, để còn chỗ cho nội dung.
 - **1.12, 1.9, 2.3:** xem `docs/specs/`. Đáng chú ý: `?lang=en` trên link không đổi lựa chọn đã lưu; nút đổi thử thách nằm cạnh nhãn vì thiết kế chưa vẽ.
+- **1.8:** dòng "Khu vườn của bạn" có nền trắng mờ ở máy nhỏ để đọc được trên tán cây; thiết kế không có nền này.
 
 ## Chưa trọn
 - **Phóng riêng chữ lên 200% (1.8):** Trang chủ, Vườn, Bộ sưu tập và menu bị vỡ ở điện thoại. Phóng cả trang 200% thì vẫn tốt.

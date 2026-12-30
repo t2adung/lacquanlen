@@ -44,7 +44,7 @@ Lỗi đã thấy khi chạy thử:
 - [x] 1.5 Máy tính bảng: ô nhập và nút của Hũ niềm vui, Vòng quay bị kéo quá rộng.
 - [x] 1.6 Máy 360×640: Hũ, Vòng quay, Thả nỗi lo phải cuộn mới thấy nút chính.
 - [x] 1.7 Tiêu đề màn đổi Nickname to hơn các màn khác.
-- [ ] 1.8 Kiểm tra nốt: mọi màn ở 1440×900, tiếng Anh ở mọi cỡ, độ mượt của vườn trên Android tầm trung, bàn phím ảo che ô nhập.
+- [x] 1.8 Kiểm tra nốt: mọi màn ở 1440×900, tiếng Anh ở mọi cỡ, độ mượt của vườn trên Android tầm trung, bàn phím ảo che ô nhập. Đã rà bằng Chromium; độ mượt và bàn phím ảo còn chờ thử trên máy thật.
 
 - [x] 1.9 Excel đã duyệt và nạp ngày 30/12/2026 (205 câu, 10 loài hoa, 40 thử thách, 15 luật). Vòng quay đã rút kiểu xáo bài; còn thiếu nút đổi 1 lần miễn phí.
 - [x] 1.10 Hoa lên cấp: chọn loài khi trồng, đếm bông theo loài, màn Bộ sưu tập, thay `garden3d.js` bằng `gardenField.js`. Chuyển dữ liệu cũ (`planted`, `rare`) sang cách đếm mới.
@@ -61,7 +61,7 @@ Xong khi: `npm test` đạt; nút chính luôn thấy được ở 360×640 mà 
 - [ ] 2.0 API cấu hình: web và `/api/config` cùng nằm trên Cloudflare Pages (`functions/api/config.js`), đọc `server/config.json`. Bản cho Vercel vẫn còn trong `server/` nếu muốn dùng; gói Vercel Hobby không cho dùng thương mại.
 - [ ] 2.1 Repo Git, chạy test và build tự động mỗi pull request.
 - [ ] 2.2 Cloudflare Pages (gói miễn phí dùng được cho mục đích thương mại; Vercel Hobby thì không).
-- [ ] 2.3 Tên miền `lacquanlen.bibeli.net`, trang chính sách riêng tư, trang liên hệ.
+- [ ] 2.3 Tên miền `lacquanlen.bibeli.net`, trang chính sách riêng tư, trang liên hệ. (Đã xong hai trang riêng tư và liên hệ; còn tên miền, email và tên người vận hành.)
 - [ ] 2.4 Mời 5–10 người chơi thử, ghi lại chỗ họ bối rối.
 
 Xong khi: người lạ mở link, tự chơi được mà không cần hướng dẫn.
