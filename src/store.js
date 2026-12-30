@@ -1,25 +1,36 @@
-import { reactive, watch } from 'vue';
+import { nextTick, reactive, watch } from 'vue';
 import { localDay, newWallet, refill, spend, earn, hold, RULES } from './services/economy.js';
 import { showRewarded } from './services/ads.js';
-import { migrate } from './services/flowers.js'; import { config } from './services/config.js';
+import { levelOf, migrate } from './services/flowers.js'; import { config } from './services/config.js';
 
 const KEY = 'lacquan.v2', OLD = 'lacquan.v1';
 const fresh = () => ({ v: 2, lang: (navigator.language || 'vi').toLowerCase().startsWith('vi') ? 'vi' : 'en', ready: false, nick: '', tag: '', wallet: newWallet(localDay()), flowers: {}, level: 1, bed: [], past: [], jar: [], noteDay: '', note: Math.floor(Math.random() * 1000), deck: [], alerts: { daily: false, rest: false, time: '08:00', sent: {} } });
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; /* broken, or storage is off */ } };
-const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* private mode: play on without saving */ } };
+const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch { return false; /* private mode: play on without saving */ } };
 const dropOld = () => { try { localStorage.removeItem(OLD); } catch { /* storage is off */ } };
 const whole = (s) => s?.v === 2 && Number.isInteger(s.level) && s.level > 0 && s.flowers && typeof s.flowers === 'object' && Array.isArray(s.bed) && Array.isArray(s.past);
 // The v1 copy stays until a later visit has read v2 safely.
 function load() {
   const s = read(KEY); if (whole(s)) { dropOld(); return { ...fresh(), ...s }; }
   const old = read(OLD); if (old?.v !== 1) return fresh();
-  const next = { ...fresh(), ...migrate(old, config.value.flowers) }; save(next); return next;
+  const next = { ...fresh(), ...migrate(old, config.value.flowers) }; 
+  // No room for both copies: v2 takes the place of v1, or v1 goes back if even that fails.
+  if (!save(next)) { try { const text = localStorage.getItem(OLD); dropOld(); if (!save(next)) localStorage.setItem(OLD, text); } catch { /* storage is off */ } }
+  return next;
 }
 export const store = reactive(load());
 // Short-lived things: never written to disk.
 export const ui = reactive({ view: 'home', blocked: false, out: false, gift: false, note: false, toast: '', sceneBottom: 0, calm: false, pick: '', draft: { jar: '', garden: '' } });
 
-watch(store, () => save(store), { deep: true });
+let mute = false, erased = false;
+watch(store, () => { if (!mute) save(store); }, { deep: true });
+watch(config, (c) => { store.level = levelOf(store.flowers, c.flowers, store.level); });
+// Another tab saved: take its copy, so two open tabs never overwrite each other. Not saved again here, or the tabs would echo forever.
+globalThis.addEventListener?.('storage', (e) => {
+  if (e.key === KEY) { const s = read(KEY); if (whole(s)) { mute = true; Object.assign(store, fresh(), s); nextTick(() => { mute = false; }); } }
+  // A tab still running the old app wrote v1: keep its new jar notes, unless words were erased here since.
+  if (e.key === OLD && e.newValue) { if (erased) dropOld(); else addNotes(read(OLD)?.jar || []); }
+});
 watch(() => store.lang, (l) => { document.documentElement.lang = l; }, { immediate: true });
 
 let toastTimer = 0;
@@ -48,14 +59,17 @@ export function start(nick) {
   store.tag = String(1000 + Math.floor(Math.random() * 9000));
   if (!store.ready) { store.wallet = newWallet(localDay()); store.ready = true; ui.gift = true; }
 }
-export function wipe() { const lang = store.lang; Object.assign(store, fresh(), { lang }); ui.pick = ''; dropOld(); go('home'); }
-export function removeNote(d) { store.jar.splice(store.jar.findIndex((n) => n.d === d), 1); dropOld(); }
+export function wipe() { const lang = store.lang; Object.assign(store, fresh(), { lang }); ui.pick = ''; erased = true; dropOld(); go('home'); }
+export function removeNote(d) { store.jar.splice(store.jar.findIndex((n) => n.d === d), 1); erased = true; dropOld(); }
 export function exportJar() { return JSON.stringify({ app: 'lacquan', v: 1, jar: store.jar }); }
 export function importJar(text) {
   const d = JSON.parse(text);
   if (d?.app !== 'lacquan' || !Array.isArray(d.jar)) throw new Error('format');
+  return addNotes(d.jar);
+}
+function addNotes(jar) {
   const have = new Set(store.jar.map((n) => n.d + n.t));
-  const add = d.jar.filter((n) => typeof n?.t === 'string' && !Number.isNaN(Date.parse(n.d)) && !have.has(n.d + n.t)).map((n) => ({ t: n.t.slice(0, 60), d: n.d }));
+  const add = jar.filter((n) => typeof n?.t === 'string' && !Number.isNaN(Date.parse(n.d)) && !have.has(n.d + n.t)).map((n) => ({ t: n.t.slice(0, 60), d: n.d }));
   store.jar.push(...add);
   store.jar.sort((a, b) => a.d.localeCompare(b.d));
   return add.length;

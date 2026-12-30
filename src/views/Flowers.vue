@@ -7,7 +7,7 @@ const { t } = useI18n(), tint = ['#dcebd9', '#efebf7', '#f8e9ec', '#fbeae1', '#e
 const now = computed(() => progress(store.flowers, store.level, config.value.flowers)), at = ref('');
 const all = computed(() => config.value.flowers.map((f, i) => ({ ...f, name: f[store.lang], n: i + 1, have: store.flowers[f.id] || 0, open: isOpen(f.id, store.level, config.value.flowers), bg: tint[modelOf(f.id)] })));
 const cur = computed(() => all.value.find((f) => f.id === (at.value || ui.pick || now.value.id)) || all.value[0]);
-const going = computed(() => cur.value.id === now.value.id && cur.value.need > cur.value.have);
+const going = computed(() => cur.value.id === now.value.id && cur.value.n < all.value.length && cur.value.need > cur.value.have);
 const low = (x) => x.charAt(0).toLowerCase() + x.slice(1);
 const hint = computed(() => { const c = cur.value, near = all.value[c.open ? c.n : c.n - 2]; return !c.open ? t('hintNeed', { n: near.need, x: low(near.name) }) : going.value ? t('hintLeft', { n: c.need - c.have, x: low(near.name) }) : t('hintFree'); });
 const day = (d) => (d ? new Date(`${d}T00:00`).toLocaleDateString(store.lang, { dateStyle: 'long' }) : '');

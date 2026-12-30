@@ -66,6 +66,26 @@ describe('storage', () => {
       const { store } = await open(); expect(store.bed.length, broken).toBe(28); expect(read('lacquan.v2').level).toBe(2); expect(disk.has('lacquan.v1')).toBe(true);
     }
   });
+  it('makes room by replacing v1 when both copies do not fit', async () => {
+    const { nextTick } = await import('vue'), o = { ...old(28), jar: Array.from({ length: 60 }, (_, i) => ({ t: 'x'.repeat(50), d: `2026-01-01T00:${String(i).padStart(2, '0')}` })) }, cap = JSON.stringify(o).length * 1.5;
+    vi.stubGlobal('localStorage', { getItem: (k) => disk.get(k) ?? null, removeItem: (k) => disk.delete(k), setItem: (k, v) => { if ([...disk].reduce((n, [a, b]) => n + (a === k ? 0 : b.length), v.length) > cap) throw new Error('full'); disk.set(k, v); } });
+    disk.set('lacquan.v1', JSON.stringify(o)); let { store } = await open(); store.jar.push({ t: 'new', d: '2026-02-01T00:00' }); await nextTick();
+    ({ store } = await open()); expect(store.jar.length).toBe(61); expect(disk.has('lacquan.v1')).toBe(false);
+  });
+  it('follows the other tab, and never lets an old tab bring erased words back', async () => {
+    const { nextTick } = await import('vue'); let hear; vi.stubGlobal('addEventListener', (k, f) => { if (k === 'storage') hear = f; });
+    const v1 = old(28), more = JSON.stringify({ ...v1, jar: [...v1.jar, { t: 'from the old tab', d: '2026-05-05T10:00' }] });
+    disk.set('lacquan.v1', JSON.stringify(v1)); const s = await open(), n = s.store.jar.length;
+    disk.set('lacquan.v1', more); hear({ key: 'lacquan.v1', newValue: more }); expect(s.store.jar.length).toBe(n + 1); await nextTick();
+    const theirs = JSON.stringify({ ...read('lacquan.v2'), nick: 'other', bed: ['F01'] }); disk.set('lacquan.v2', theirs); hear({ key: 'lacquan.v2', newValue: theirs }); await nextTick();
+    expect([s.store.nick, s.store.bed.length]).toEqual(['other', 1]); expect(disk.get('lacquan.v2')).toBe(theirs);
+    s.store.nick = 'mine'; await nextTick(); expect(read('lacquan.v2').nick).toBe('mine');
+    s.removeNote('2026-05-05T10:00'); disk.set('lacquan.v1', more); hear({ key: 'lacquan.v1', newValue: more }); expect(disk.has('lacquan.v1')).toBe(false); expect(s.store.jar.length).toBe(n);
+  });
+  it('climbs when a new config asks for less', async () => {
+    const { nextTick } = await import('vue'); disk.set('lacquan.v1', JSON.stringify(old(28))); const { store } = await open(); expect(store.level).toBe(2);
+    const { config } = await import('../src/services/config.js'), was = config.value; config.value = { ...was, flowers: was.flowers.map((f) => (f.id === 'F02' ? { ...f, need: 10 } : f)) }; await nextTick(); expect(store.level).toBe(3); config.value = was;
+  });
   it('starts fresh with nothing saved', async () => { const { store } = await open(); expect([store.v, store.level, store.bed.length, store.ready]).toEqual([2, 1, 0, false]); });
   it('leaves no copy in v1 after wiping, or deleting one note', async () => {
     const { nextTick } = await import('vue');
