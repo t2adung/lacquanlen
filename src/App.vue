@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, onUnmounted } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { store, ui, go, newDay, toast, watchAd } from './store.js';
 import { RULES } from './services/economy.js';
@@ -13,6 +13,12 @@ const open = ['privacy', 'contact']; // can be read before signing up
 const view = computed(() => (store.ready || open.includes(ui.view) ? ui.view : 'nickname'));
 // Another tab may sign up, rename or wipe while the name form is open here: start the form again, so it never saves old names.
 const form = computed(() => (view.value === 'nickname' ? [store.ready, store.name, store.nick].join('|') : view.value));
+// A new screen starts at its top. If the pressed button is gone, the keyboard and screen readers move to the new title.
+const stage = ref(null);
+watch(view, async () => {
+  await nextTick(); stage.value.scrollTop = 0;
+  const h = stage.value.querySelector('h1'); if (h && document.activeElement === document.body) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+});
 const tabs = [['home', 'home'], ['explore', 'explore'], ['friends', 'friends'], ['me', 'me']];
 const tab = computed(() => ({ home: 'home', friends: 'friends', me: 'me', alerts: 'me', share: 'me', nickname: 'me', rules: 'me', backup: 'me', privacy: 'me', contact: 'me' })[view.value] || 'explore');
 
@@ -32,7 +38,7 @@ onUnmounted(() => { clearInterval(timer); document.removeEventListener('visibili
 </script>
 <template>
   <div class="app" :class="`v-${view}`">
-    <main class="stage">
+    <main ref="stage" class="stage">
       <component :is="views[view]" :key="form" />
     </main>
     <template v-if="store.ready && !ui.calm && view !== 'gaze'">

@@ -42,8 +42,20 @@ describe('what the privacy page promises', () => {
     expect([...new Set(src.flatMap(([, text]) => text.match(/'lacquan\.[\w.]+'/g) || []))].sort(), why).toEqual(["'lacquan.config.v1'", "'lacquan.v1'", "'lacquan.v2'"]);
     for (const [f, text] of src) for (const m of text.matchAll(/localStorage\.(?:get|set|remove)Item\(([^,)]+)/g)) expect(['KEY', 'OLD', 'k'], `${f}: ${why}`).toContain(m[1]);
   });
+  it('exactly these fields', async () => {
+    const { store } = await import('../src/store.js'), keys = (o) => Object.keys(o).sort();
+    expect(keys(store), why).toEqual(['alerts', 'bed', 'deck', 'flowers', 'jar', 'lang', 'level', 'name', 'nick', 'note', 'noteDay', 'past', 'ready', 'turn', 'v', 'wallet']);
+    expect([keys(store.wallet), keys(store.alerts), keys(store.turn)], why).toEqual([['ads', 'challenge', 'day', 'jar', 'seeds'], ['daily', 'rest', 'sent', 'time'], ['done', 'id', 'out']]);
+    expect(src.flatMap(([f, text]) => (text.match(/localStorage\.setItem/g) || []).map(() => f)).sort(), why).toEqual(['services/config.js', 'store.js', 'store.js']); // `save`, and putting v1 back
+    expect(using(/localStorage(?!\.(get|set|remove)Item\()/), why).toEqual([]);
+  });
+  it('nothing outside src/ stores, logs or calls out', () => {
+    const rest = ['index.html', ...['functions', 'public'].flatMap((d) => readdirSync(d, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => `${f.parentPath}/${f.name}`)), ...readdirSync('src', { recursive: true }).filter((f) => f.endsWith('.css')).map((f) => `src/${f}`)];
+    for (const f of rest) { const text = readFileSync(f, 'utf8').replaceAll('http://www.w3.org/2000/svg', ''); expect(text, `${f}: ${why}`).not.toMatch(/https?:\/\/|["'(]\/\/\w|set-cookie|document\.cookie|console\.|localStorage/i); }
+    expect(using(/console\.|["'`(]\/\/[\w$]/), why).toEqual([]);
+  });
   it('no cookies and no other way to keep or send', () => { expect(using(/document\.cookie|cookieStore|sendBeacon|XMLHttpRequest|WebSocket|EventSource|sessionStorage|indexedDB|serviceWorker|PushManager|\bcaches\./), why).toEqual([]); });
-  it('one fetch, and one outside address: ads, only when switched on', () => { expect(using(/\bfetch\b/), why).toEqual(['services/config.js']); expect(using(/https?:\/\//), why).toEqual(['components/AdSlot.vue']); });
+  it('one fetch, and one outside address: ads, only when switched on', () => { expect(src.flatMap(([f, text]) => (text.match(/\bfetch\b/g) || []).map(() => f)), why).toEqual(['services/config.js']); expect(using(/https?:\/\//), why).toEqual(['components/AdSlot.vue']); });
 });
 
 describe('the contact page', () => {

@@ -113,6 +113,16 @@ async function shoot({ lang, size: [width, height], list }) {
     if (list[0].startsWith('share')) await page.addInitScript((can) => { navigator.canShare = can ? () => true : undefined; navigator.share = can ? async () => {} : undefined; }, list[0] === 'share');
     await page.goto(list[0].startsWith('first-') ? `${url}#${list[0].slice(6)}` : url); // straight to the page, as from a link
     await page.waitForSelector('.app', { timeout: 10000 }); // drawn once the language file is here
+    // Half-typed names survive a visit to the privacy and contact pages, are never saved, and each page opens at its top with the title in focus.
+    if (list[0] === 'first') {
+      at = `${lang} ${width}×${height} first, đi và về`; const t = messages[lang], link = (name) => page.getByRole('button', { name, exact: true });
+      const top = async (what) => { await page.waitForTimeout(100); const [y, tag] = await page.evaluate(() => [document.querySelector('.stage').scrollTop, document.activeElement.tagName]); if (y || tag !== 'H1') say(`${at}: ${what} mở ở ${y}px, tiêu điểm ở ${tag}`); };
+      await page.fill('#ten', 'Dở Dang'); await page.fill('#nick', 'tu.go'); await link(t.privacy).click(); await top('riêng tư'); await link(t.contact).click(); await top('liên hệ'); await link(t.back).click(); await page.waitForTimeout(100);
+      const got = await page.evaluate(() => [document.querySelector('#ten')?.value, document.querySelector('#nick')?.value, JSON.stringify(localStorage)]);
+      if (got[0] !== 'Dở Dang' || got[1] !== 'tu.go') say(`${at}: mất tên đang gõ, còn "${got[0]}" và "${got[1]}"`);
+      if (/Dở Dang|tu\.go/.test(got[2])) say(`${at}: tên đang gõ bị ghi xuống máy`);
+      await page.goto('about:blank'); await page.goto(url); await page.waitForSelector('.app', { timeout: 10000 });
+    }
     for (const v of list) {
       at = `${lang} ${width}×${height} ${v}`;
       if (!v.startsWith('first')) await page.evaluate((h) => { location.hash = h; }, { calm: 'garden', past: 'flowers', 'share-save': 'share', 'share-empty': 'share', out: 'wheel', 'wheel-open': 'wheel', 'wheel-swapped': 'wheel' }[v] || v);
