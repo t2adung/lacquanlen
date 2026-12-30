@@ -1,0 +1,80 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { levelOf, isOpen, progress, plantFlower, migrate, modelOf } from '../src/services/flowers.js';
+import { FLOWERS } from '../src/services/gardenField.js';
+import { messages } from '../src/i18n/messages.js';
+import bundled from '../server/config.json';
+
+const list = bundled.flowers, sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
+const tally = (s) => { const o = {}; [...s.past.map((p) => p.bed), s.bed].flat().forEach((id) => { o[id] = (o[id] || 0) + 1; }); return o; };
+const blank = () => ({ flowers: {}, level: 1, bed: [], past: [] });
+const old = (planted, rare) => ({ v: 1, lang: 'vi', ready: true, nick: 'may.nho', tag: '1234', wallet: { seeds: 6, day: '2026-12-30', jar: 1, challenge: 0, ads: 0 }, planted, rare, jar: [{ t: 'cà phê', d: '2026-12-01T08:00:00.000Z' }], alerts: { daily: true, rest: false, time: '09:00', sent: {} } });
+
+describe('levels', () => {
+  it('climbs with the flower of the current level only', () => {
+    expect(levelOf({ F01: 9 }, list)).toBe(1); expect(levelOf({ F01: 10 }, list)).toBe(2); expect(levelOf({ F01: 60 }, list)).toBe(2); expect(levelOf({ F01: 60, F02: 20 }, list)).toBe(3);
+    expect(levelOf({ F01: 9 }, list.map((f) => ({ ...f, need: f.need && 5 })))).toBe(2);
+  });
+  it('never drops, and stops at the last flower', () => {
+    const more = list.map((f) => ({ ...f, need: f.need && 500 }));
+    expect(levelOf({ F01: 10 }, more, 2)).toBe(2); expect(levelOf({ F10: 5000 }, list, 10)).toBe(10); expect(progress({ F10: 3 }, 10, list)).toEqual({ id: 'F10', have: 3, need: null });
+    expect(levelOf({ F01: 9, F02: 9 }, [{ id: 'F01', need: 1 }, { id: 'F02', need: 1 }])).toBe(2);
+  });
+  it('refuses a locked flower and changes nothing', () => {
+    const s = blank(); expect(isOpen('F02', 1, list)).toBe(false); expect(plantFlower(s, 'F02', list, 'd')).toBe(null); expect(plantFlower(s, 'nope', list, 'd')).toBe(null); expect(s).toEqual(blank());
+  });
+  it('tells which flower has just opened', () => {
+    const s = blank(); for (let i = 0; i < 9; i++) expect(plantFlower(s, 'F01', list, 'd')).toEqual({ opened: '', archived: false });
+    expect(plantFlower(s, 'F01', list, 'd').opened).toBe('F02'); expect(plantFlower(s, 'F01', list, 'd').opened).toBe(''); expect(s.level).toBe(2);
+  });
+  it('puts a garden of 1,000 away and keeps counting', () => {
+    const s = { flowers: { F01: 981, F02: 18 }, level: 2, bed: [...Array(981).fill('F01'), ...Array(18).fill('F02')], past: [] };
+    expect(plantFlower(s, 'F02', list, 'a')).toEqual({ opened: '', archived: false }); expect([s.bed.length, s.past.length]).toEqual([1000, 0]);
+    expect(plantFlower(s, 'F02', list, '2026-12-30')).toEqual({ opened: 'F03', archived: true });
+    expect(s.past.map((p) => [p.d, p.bed.length])).toEqual([['2026-12-30', 1000]]); expect(s.bed).toEqual(['F02']); expect(s.flowers).toEqual({ F01: 981, F02: 20 }); expect(s.level).toBe(3);
+  });
+});
+
+describe('version 1 data', () => {
+  for (const n of [0, 9, 10, 28, 450, 1005]) for (const rare of [undefined, [false, false, false, false], [true, false, true, true]]) it(`moves ${n} patches, rare: ${rare}`, () => {
+    const a = old(n, rare), copy = structuredClone(a), s = migrate(a, list), extra = rare?.filter(Boolean).length || 0;
+    expect(a).toEqual(copy); expect(sum(s.flowers)).toBe(n + extra); expect(tally(s)).toEqual(s.flowers); expect(s.bed.length).toBeLessThanOrEqual(1000); for (const p of s.past) expect(p.bed.length).toBe(1000);
+    const { planted, rare: r, v, ...rest } = copy; expect(s).toMatchObject(rest); expect(s.v).toBe(2); expect(s).not.toHaveProperty('planted'); expect(s).not.toHaveProperty('rare');
+    expect(s.level).toBe({ 0: 1, 9: 1, 10: 2, 28: 2, 450: 10, 1005: 10 }[n]);
+  });
+  it('fills the levels in order, and ignores a broken count', () => {
+    expect(migrate(old(28), list).flowers).toEqual({ F01: 10, F02: 18 }); expect(migrate(old(0, [true, true, true, true]), list).bed).toEqual(['F07', 'F08', 'F09', 'F10']);
+    for (const x of [-3, 2.5, '28', null, undefined, NaN]) expect(migrate(old(x), list).bed).toEqual([]);
+  });
+});
+
+describe('storage', () => {
+  const disk = new Map(), read = (k) => JSON.parse(disk.get(k));
+  const open = async () => { vi.resetModules(); return import('../src/store.js'); };
+  beforeEach(() => {
+    disk.clear();
+    vi.stubGlobal('localStorage', { getItem: (k) => disk.get(k) ?? null, setItem: (k, v) => disk.set(k, v), removeItem: (k) => disk.delete(k) });
+    vi.stubGlobal('document', { documentElement: {}, createElement: () => ({}) }); vi.stubGlobal('location', { hash: '' }); vi.stubGlobal('navigator', { language: 'vi' });
+  });
+  it('writes v2 at once, keeps v1 for one visit, then removes it', async () => {
+    const v1 = JSON.stringify(old(28, [true, false, false, false])); disk.set('lacquan.v1', v1);
+    await open(); expect(disk.get('lacquan.v1')).toBe(v1); const first = read('lacquan.v2'); expect(first.flowers).toEqual({ F01: 10, F02: 18, F07: 1 });
+    const { store } = await open(); expect(disk.has('lacquan.v1')).toBe(false); expect(read('lacquan.v2')).toEqual(first); expect(JSON.parse(JSON.stringify(store))).toEqual(first);
+  });
+  it('goes back to v1 when v2 is broken', async () => {
+    for (const broken of ['{oops', 'null', '{"v":2}', '{"v":2,"level":1,"flowers":{},"bed":5,"past":[]}']) {
+      disk.set('lacquan.v1', JSON.stringify(old(28))); disk.set('lacquan.v2', broken);
+      const { store } = await open(); expect(store.bed.length, broken).toBe(28); expect(read('lacquan.v2').level).toBe(2); expect(disk.has('lacquan.v1')).toBe(true);
+    }
+  });
+  it('starts fresh with nothing saved', async () => { const { store } = await open(); expect([store.v, store.level, store.bed.length, store.ready]).toEqual([2, 1, 0, false]); });
+  it('leaves no copy in v1 after wiping, or deleting one note', async () => {
+    const { nextTick } = await import('vue');
+    disk.set('lacquan.v1', JSON.stringify(old(28))); let s = await open(); expect(disk.has('lacquan.v1')).toBe(true);
+    s.wipe(); await nextTick(); expect(disk.has('lacquan.v1')).toBe(false); expect(read('lacquan.v2')).toMatchObject({ nick: '', jar: [], bed: [], past: [], flowers: {}, level: 1 });
+    disk.clear(); disk.set('lacquan.v1', JSON.stringify(old(28))); s = await open();
+    s.removeNote(s.store.jar[0].d); await nextTick(); expect(disk.has('lacquan.v1')).toBe(false); expect(read('lacquan.v2')).toMatchObject({ nick: 'may.nho', jar: [] });
+  });
+});
+
+it('draws all ten flowers with their own shape', () => { expect(list.map((f) => FLOWERS[modelOf(f.id)].id)).toEqual(list.map((f) => f.id)); expect(modelOf('F99')).toBe(0); });
+it('has the flower words in both languages', () => { for (const k of ['flowers', 'level', 'blooms', 'opened', 'openNext', 'hintNeed', 'hintLeft', 'hintFree', 'plantThis', 'past']) for (const l of ['vi', 'en']) expect(messages[l][k], `${l} ${k}`).toBeTruthy(); });

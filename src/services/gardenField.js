@@ -75,11 +75,9 @@ const spec = [ // height, clump size, scale, tilt, places (the first is nearest)
 
 // The ten flowers, in the order they open.
 export const FLOWERS = [
-  { g: 1, h: 0.6, s: 0.72, tilt: 0.45 }, { g: 4, h: 1.05, s: 0.9, tilt: 0.05 }, { g: 0, h: 0.95, s: 0.82, tilt: 0.5 }, { g: 2, h: 0.85, s: 0.78, tilt: 0.08 }, { g: 3, h: 0.78, s: 0.84, tilt: 0.5 },
-  { g: 5, h: 0.95, s: 0.8, tilt: 0.45 }, { g: 0, h: 1.0, s: 0.82, tilt: 0.5, shift: [-0.2, 1, 0] }, { g: 2, h: 0.85, s: 0.78, tilt: 0.08, shift: [0.11, 1.1, 0.04] }, { g: 3, h: 0.8, s: 0.84, tilt: 0.5, shift: [-0.12, 1.1, -0.02] }, { g: 5, h: 0.95, s: 0.8, tilt: 0.45, shift: [0.44, 1.5, -0.02] },
+  { id: 'F01', g: 1, h: 0.6, s: 0.72, tilt: 0.45 }, { id: 'F02', g: 4, h: 1.05, s: 0.9, tilt: 0.05 }, { id: 'F03', g: 0, h: 0.95, s: 0.82, tilt: 0.5 }, { id: 'F04', g: 2, h: 0.85, s: 0.78, tilt: 0.08 }, { id: 'F05', g: 3, h: 0.78, s: 0.84, tilt: 0.5 },
+  { id: 'F06', g: 5, h: 0.95, s: 0.8, tilt: 0.45 }, { id: 'F07', g: 0, h: 1.0, s: 0.82, tilt: 0.5, shift: [-0.2, 1, 0] }, { id: 'F08', g: 2, h: 0.85, s: 0.78, tilt: 0.08, shift: [0.11, 1.1, 0.04] }, { id: 'F09', g: 3, h: 0.8, s: 0.84, tilt: 0.5, shift: [-0.12, 1.1, -0.02] }, { id: 'F10', g: 5, h: 0.95, s: 0.8, tilt: 0.45, shift: [0.44, 1.5, -0.02] },
 ];
-// Which flower the n-th good deed grows: 10 of the first, 20 of the second, 30 of the third... then a free mix.
-export function speciesAt(n) { let left = n; for (let i = 0; i < 9; i++) { const need = (i + 1) * 10; if (left < need) return i; left -= need; } return left < 40 ? 9 : (n * 7 + ((n / 13) | 0) * 3) % 10; }
 function headGeo(f, lod) {
   LOD = lod; const g = mergeGeometries(heads[f.g]().map((x) => { x.deleteAttribute('uv'); return x.index ? x.toNonIndexed() : x; })); LOD = 0;
   if (f.shift) { const c = g.attributes.color, k = new THREE.Color(), h = {}; for (let n = 0; n < c.count; n++) { k.setRGB(c.getX(n), c.getY(n), c.getZ(n)); k.getHSL(h, THREE.SRGBColorSpace); if (!(h.h > 0.08 && h.h < 0.16 && h.s > 0.6 && f.g === 0)) { k.setHSL((h.h + f.shift[0] + 1) % 1, Math.min(1, h.s * f.shift[1]), Math.min(0.97, h.l + f.shift[2]), THREE.SRGBColorSpace); c.setXYZ(n, k.r, k.g, k.b); } } }
@@ -180,27 +178,30 @@ export function mount(canvas, opt = {}) {
   const stalkGeo = new THREE.CylinderGeometry(0.011, 0.017, 1, 5, 4, true); stalkGeo.translate(0, 0.5, 0);
   // places to grow: evenly loose, inside what the camera can see, clear of the path
   const slots = [], camD = (opt.hw || 1.95) / (0.325 * Math.min(1.15, aspect)), Zn = Math.min(4.9, camD - 3.6), Zf = -11.5, tight = Math.min(1.12, 0.55 + wide * 0.3), cell = new Map(), key = (x, z) => `${Math.floor(x / 0.6)},${Math.floor(z / 0.6)}`;
-  for (let tries = 0; slots.length < 1500 && tries < 90000; tries++) {
+  // Gaps shrink little by little when a screen shape leaves too few places for a full garden.
+  for (let tries = 0, near = 1; slots.length < 1500 && (tries < 90000 || slots.length < MAX); tries++) {
+    if (tries >= 90000 && tries % 5000 === 0) near *= 0.95;
     const q = Math.pow(rnd(), 0.8), z = Zn + (Zf - Zn) * q, half = 0.325 * wide * (camD - z) * 0.98 + 0.3, x = R(-half, half);
     if (Math.abs(x - path(z)) < 0.4 + 0.012 * (Zn - z)) continue;
-    const gap = (0.215 + 0.006 * (Zn - z)) * tight, a = Math.floor(x / 0.6), b = Math.floor(z / 0.6); let ok = true;
+    const gap = (0.215 + 0.006 * (Zn - z)) * tight * near, a = Math.floor(x / 0.6), b = Math.floor(z / 0.6); let ok = true;
     for (let i = -1; i < 2 && ok; i++) for (let k = -1; k < 2 && ok; k++) for (const o of cell.get(`${a + i},${b + k}`) || []) if ((o.x - x) ** 2 + (o.z - z) ** 2 < gap * gap) { ok = false; break; }
     if (!ok) continue;
     const o = { x, z, free: true, crowd: 0, d: (Zn - z) / (Zn - Zf), rx: R(0.75, 1.15), ry: R(0, 6.28), k: R(0.78, 1.05), h: R(0.78, 1.05) }; slots.push(o); (cell.get(key(x, z)) || cell.set(key(x, z), []).get(key(x, z))).push(o);
   }
-  // Each kind prefers its own drifts, as in a real meadow. The choice depends only on order, so planted flowers never move.
-  const plants = [];
-  for (let n = 0; n < Math.min(MAX, slots.length); n++) {
-    const f = opt.order ? opt.order(n) : speciesAt(n); let best = null, low = 1e9; const loose = 0.42 * Math.max(0.05, 1 - n / 420);
+  // Batches are made when a flower first needs one. The same key always gives the same shape, whatever was planted before.
+  const plants = [], batch = {};
+  const batchOf = (k) => { if (!batch[k]) { seed = 7 + k * 101; const b = new THREE.InstancedMesh(headGeo(FLOWERS[(k / 3) | 0], k % 3), headMat, MAX); b.count = 0; b.castShadow = k % 3 < 2; b.receiveShadow = true; b.frustumCulled = false; batch[k] = b; world.add(b); } return batch[k]; };
+  // Each kind prefers its own drifts, as in a real meadow. The choice depends only on the flowers before it, so planted flowers never move.
+  function add(f) {
+    const n = plants.length, loose = 0.42 * Math.max(0.05, 1 - n / 420); let best = null, low = 1e9;
     for (const o of slots) { if (!o.free) continue; const drift = Math.sin(o.x * 1.5 + f * 2.1) + Math.sin(o.z * 1.1 + f * 3.7 + o.x * 0.5); const c = Math.abs(o.d - 0.2) * (o.d < 0.2 ? 0.8 : 3.4) - drift * 0.34 + Math.abs(o.x) * 0.05 / wide + o.crowd * loose; if (c < low) { low = c; best = o; } }
-    best.free = false; for (const o of slots) { const q = (o.x - best.x) ** 2 + (o.z - best.z) ** 2; if (q < 0.4) o.crowd += 1 - q / 0.4; } best.k *= 1 - 0.24 * n / MAX;
-    plants.push({ ...best, f, y: rise(best.x, best.z), lod: best.z > Zn - 1.5 ? 0 : best.z > Zn - 5.5 ? 1 : 2, born: -1 });
+    best.free = false; for (const o of slots) { const q = (o.x - best.x) ** 2 + (o.z - best.z) ** 2; if (q < 0.4) o.crowd += 1 - q / 0.4; }
+    const key = f * 3 + (best.z > Zn - 1.5 ? 0 : best.z > Zn - 5.5 ? 1 : 2);
+    plants.push({ ...best, k: best.k * (1 - 0.24 * n / MAX), f, y: rise(best.x, best.z), key, i: batchOf(key).count++, born: -9 });
   }
-  const nums = {}; plants.forEach((p) => { p.key = p.f * 3 + p.lod; p.i = nums[p.key] = (nums[p.key] ?? -1) + 1; });
-  const batch = {}; Object.keys(nums).forEach((k) => { const f = FLOWERS[(k / 3) | 0], b = new THREE.InstancedMesh(headGeo(f, k % 3), headMat, nums[k] + 1); b.castShadow = k % 3 < 2; b.receiveShadow = true; b.frustumCulled = false; batch[k] = b; world.add(b); });
   const stalks = new THREE.InstancedMesh(stalkGeo, stalkMat, MAX), leaves = new THREE.InstancedMesh(leafGeo, leafMat, MAX * 2); [stalks, leaves].forEach((b) => { b.castShadow = true; b.receiveShadow = true; b.frustumCulled = false; world.add(b); });
   const o3 = new THREE.Object3D(), zero = new THREE.Matrix4().makeScale(0, 0, 0);
-  let count = 0, shown = 0;
+  let shown = 0;
   function place(n, grow) {
     const p = plants[n], f = FLOWERS[p.f], b = batch[p.key];
     if (grow <= 0.001) { b.setMatrixAt(p.i, zero); stalks.setMatrixAt(n, zero); leaves.setMatrixAt(n * 2, zero); leaves.setMatrixAt(n * 2 + 1, zero); return; }
@@ -210,14 +211,13 @@ export function mount(canvas, opt = {}) {
     for (let l = 0; l < 2; l++) { o3.position.y = p.y + h * (0.05 + 0.2 * l); o3.rotation.set(0, p.ry + l * 2.6, 0); o3.scale.setScalar(0.85 * p.k * grow); o3.updateMatrix(); leaves.setMatrixAt(n * 2 + l, o3.matrix); }
   }
   const flush = () => { Object.values(batch).forEach((b) => { b.instanceMatrix.needsUpdate = true; }); stalks.instanceMatrix.needsUpdate = leaves.instanceMatrix.needsUpdate = true; };
-  for (let n = 0; n < plants.length; n++) place(n, 0);
   const alive = new Set();
-  function setCount(v, instant) {
-    v = Math.max(0, Math.min(plants.length, Math.round(v))); const still = instant || reduced, step = Math.min(0.09, 1.6 / Math.max(1, v - count));
-    for (let n = count; n < v; n++) { if (still) { plants[n].born = -9; place(n, 1); } else { plants[n].born = clock + (n - count) * step; alive.add(n); } }
-    for (let n = v; n < count; n++) { alive.delete(n); place(n, 0); }
-    const top = {}; for (let n = 0; n < v; n++) top[plants[n].key] = plants[n].i + 1; Object.entries(batch).forEach(([k, b]) => { b.count = top[k] || 0; b.visible = !!top[k]; }); renderer.shadowMap.needsUpdate = true;
-    stalks.count = Math.max(1, v); leaves.count = Math.max(1, v * 2); count = v; flush();
+  // A longer list only adds its tail. Any other list (a new garden, another screen) starts over.
+  function setKinds(kinds, instant) {
+    if (kinds.length < plants.length || plants.some((p, n) => p.f !== kinds[n])) { plants.length = 0; alive.clear(); slots.forEach((o) => { o.free = true; o.crowd = 0; }); Object.values(batch).forEach((b) => { b.count = 0; }); }
+    const from = plants.length, to = Math.min(MAX, kinds.length), still = instant || reduced, step = Math.min(0.09, 1.6 / Math.max(1, to - from));
+    for (let n = from; n < to; n++) { add(kinds[n]); if (!still) { plants[n].born = clock + (n - from) * step; alive.add(n); } place(n, still ? 1 : 0); }
+    stalks.count = to; leaves.count = to * 2; [stalks, leaves, ...Object.values(batch)].forEach((b) => { b.visible = b.count > 0; }); renderer.shadowMap.needsUpdate = true; flush();
   }
   let clock = 0;
 
@@ -229,7 +229,7 @@ export function mount(canvas, opt = {}) {
     calm += (calmTo - calm) * Math.min(1, dt * 1.6);
     if (drag === null) { yaw += vel; vel *= 0.94; } yaw = Math.max(-0.55, Math.min(0.55, yaw));
     const look = yaw + (reduced ? 0 : Math.sin(t * 0.16) * 0.09);
-    const d = (opt.hw || 1.95) * (1 - calm * 0.1) / (0.325 * Math.min(1.15, cam.aspect)), fill = shown += (Math.sqrt(count / MAX) - shown) * (reduced || opt.still ? 1 : Math.min(1, dt * 1.5)), y = (opt.y || 1.9) + fill * 1.25 - calm * 0.25;
+    const d = (opt.hw || 1.95) * (1 - calm * 0.1) / (0.325 * Math.min(1.15, cam.aspect)), fill = shown += (Math.sqrt(plants.length / MAX) - shown) * (reduced || opt.still ? 1 : Math.min(1, dt * 1.5)), y = (opt.y || 1.9) + fill * 1.25 - calm * 0.25;
     cam.position.set(Math.sin(look) * d, y, Math.cos(look) * d); cam.rotation.set(0, 0, 0); cam.rotation.order = 'YXZ'; cam.rotation.y = look; cam.rotation.x = -(opt.pitch ?? 0.1) - fill * 0.1 + calm * 0.02;
     scene.fog.near = d + (opt.clear ? 9 : 1.5); scene.fog.far = d + (opt.clear ? 40 : 14);
     clock += dt; uT.value = reduced ? 0 : t;
@@ -243,9 +243,9 @@ export function mount(canvas, opt = {}) {
   canvas.style.touchAction = 'pan-y';
   const dn = (e) => { drag = e.clientX; vel = 0; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} }, mv = (e) => { if (drag === null) return; const dx = (e.clientX - drag) * 0.008; yaw -= dx * 0.6; vel = -dx * 0.25; drag = e.clientX; kick(); }, up = () => { drag = null; if (reduced) vel = 0; };
   canvas.addEventListener('pointerdown', dn); canvas.addEventListener('pointermove', mv); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
-  setCount(opt.count || 0, true); shown = Math.sqrt(count / MAX); kick();
+  setKinds(opt.kinds || [], true); shown = Math.sqrt(plants.length / MAX); kick();
   return {
-grow(v, instant) { setCount(v, instant); kick(); }, get count() { return count; }, info: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }), calm(v) { calmTo = v ? 1 : 0; if (reduced) calm = calmTo; kick(); }, turn(a) { yaw += a; kick(); }, draw,
+grow(kinds, instant) { setKinds(kinds, instant); kick(); }, info: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, slots: slots.length, kinds: FLOWERS.map((_, f) => [0, 1, 2].reduce((a, l) => a + (batch[f * 3 + l]?.count || 0), 0)) }), calm(v) { calmTo = v ? 1 : 0; if (reduced) calm = calmTo; kick(); }, turn(a) { yaw += a; kick(); }, draw,
     dispose() { dead = true; cancelAnimationFrame(raf); io.disconnect(); scene.traverse((o) => { o.geometry?.dispose(); if (o.material) o.material.dispose(); }); env.dispose(); pm.dispose(); renderer.dispose(); },
   };
 }

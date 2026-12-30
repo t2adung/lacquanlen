@@ -1,24 +1,31 @@
 import { reactive, watch } from 'vue';
 import { localDay, newWallet, refill, spend, earn, hold, RULES } from './services/economy.js';
 import { showRewarded } from './services/ads.js';
+import { migrate } from './services/flowers.js'; import { config } from './services/config.js';
 
-const KEY = 'lacquan.v1';
-const fresh = () => ({ v: 1, lang: (navigator.language || 'vi').toLowerCase().startsWith('vi') ? 'vi' : 'en', ready: false, nick: '', tag: '', wallet: newWallet(localDay()), planted: 0, rare: [false, false, false, false], jar: [], noteDay: '', note: Math.floor(Math.random() * 1000), deck: [], alerts: { daily: false, rest: false, time: '08:00', sent: {} } });
+const KEY = 'lacquan.v2', OLD = 'lacquan.v1';
+const fresh = () => ({ v: 2, lang: (navigator.language || 'vi').toLowerCase().startsWith('vi') ? 'vi' : 'en', ready: false, nick: '', tag: '', wallet: newWallet(localDay()), flowers: {}, level: 1, bed: [], past: [], jar: [], noteDay: '', note: Math.floor(Math.random() * 1000), deck: [], alerts: { daily: false, rest: false, time: '08:00', sent: {} } });
+const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; /* broken, or storage is off */ } };
+const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* private mode: play on without saving */ } };
+const dropOld = () => { try { localStorage.removeItem(OLD); } catch { /* storage is off */ } };
+const whole = (s) => s?.v === 2 && Number.isInteger(s.level) && s.level > 0 && s.flowers && typeof s.flowers === 'object' && Array.isArray(s.bed) && Array.isArray(s.past);
+// The v1 copy stays until a later visit has read v2 safely.
 function load() {
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s?.v === 1) return { ...fresh(), ...s }; } catch { /* first visit, or storage is off */ }
-  return fresh();
+  const s = read(KEY); if (whole(s)) { dropOld(); return { ...fresh(), ...s }; }
+  const old = read(OLD); if (old?.v !== 1) return fresh();
+  const next = { ...fresh(), ...migrate(old, config.value.flowers) }; save(next); return next;
 }
 export const store = reactive(load());
 // Short-lived things: never written to disk.
-export const ui = reactive({ view: 'home', blocked: false, out: false, gift: false, note: false, toast: '', sceneBottom: 0, calm: false, draft: { jar: '', garden: '' } });
+export const ui = reactive({ view: 'home', blocked: false, out: false, gift: false, note: false, toast: '', sceneBottom: 0, calm: false, pick: '', draft: { jar: '', garden: '' } });
 
-watch(store, () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* private mode: play on without saving */ } }, { deep: true });
+watch(store, () => save(store), { deep: true });
 watch(() => store.lang, (l) => { document.documentElement.lang = l; }, { immediate: true });
 
 let toastTimer = 0;
 export function toast(text) { ui.toast = text; clearTimeout(toastTimer); toastTimer = setTimeout(() => { ui.toast = ''; }, 3200); }
 
-const views = ['home', 'explore', 'garden', 'jar', 'let-go', 'wheel', 'seeds', 'friends', 'me', 'alerts', 'nickname', 'rules', 'backup'];
+const views = ['home', 'explore', 'garden', 'flowers', 'jar', 'let-go', 'wheel', 'seeds', 'friends', 'me', 'alerts', 'nickname', 'rules', 'backup'];
 export function go(view) { if (location.hash.slice(1) !== view) location.hash = view; else route(); }
 export function route() {
   const v = location.hash.slice(1);
@@ -41,7 +48,8 @@ export function start(nick) {
   store.tag = String(1000 + Math.floor(Math.random() * 9000));
   if (!store.ready) { store.wallet = newWallet(localDay()); store.ready = true; ui.gift = true; }
 }
-export function wipe() { const lang = store.lang; Object.assign(store, fresh(), { lang }); go('home'); }
+export function wipe() { const lang = store.lang; Object.assign(store, fresh(), { lang }); ui.pick = ''; dropOld(); go('home'); }
+export function removeNote(d) { store.jar.splice(store.jar.findIndex((n) => n.d === d), 1); dropOld(); }
 export function exportJar() { return JSON.stringify({ app: 'lacquan', v: 1, jar: store.jar }); }
 export function importJar(text) {
   const d = JSON.parse(text);

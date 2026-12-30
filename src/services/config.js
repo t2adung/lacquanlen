@@ -25,4 +25,3 @@ export async function loadConfig(url = URL_, get = globalThis.fetch) {
 }
 export const notes = (lang) => config.value.quotes.map((q) => [q[lang], (lang === 'vi' && q.byVi) || [q.by, q.work, q.part].filter(Boolean).join(', ')]);
 export const tasks = (lang) => config.value.challenges.map((t) => t[lang]);
-export const rares = () => config.value.flowers.filter((f) => f.group === 'rare').slice(0, 4);

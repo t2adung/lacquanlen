@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { store, ui, reward, toast, pace } from '../store.js';
+import { store, ui, reward, toast, pace, removeNote } from '../store.js';
 import { RULES } from '../services/economy.js'; import { tellDate } from '../services/when.js'; import { copyText } from '../services/copy.js';
 import TopBar from '../components/TopBar.vue';
 import glass from '../assets/jar.webp'; import s0 from '../assets/star0.webp'; import s1 from '../assets/star1.webp'; import s2 from '../assets/star2.webp'; import s3 from '../assets/star3.webp'; import s4 from '../assets/star4.webp';
@@ -26,7 +26,7 @@ function shake() {
   if (a.length > 1 && n.d === now.value?.d) n = a[(a.indexOf(n) + 1) % a.length];
   now.value = n;
 }
-function remove() { store.jar.splice(store.jar.findIndex((n) => n.d === now.value.d), 1); now.value = null; said.value = ''; toast(t('removed')); }
+function remove() { removeNote(now.value.d); now.value = null; said.value = ''; toast(t('removed')); }
 async function thank() { toast(t((await copyText(t('thanksText', { x: now.value.t }))) ? 'copied' : 'copyFail')); }
 </script>
 <template>

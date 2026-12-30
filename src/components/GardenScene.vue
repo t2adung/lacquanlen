@@ -1,23 +1,24 @@
 <script setup>
 import { onMounted, onUnmounted, ref, watch } from 'vue';
-import { store, ui } from '../store.js';
+import { store, ui } from '../store.js'; import { modelOf } from '../services/flowers.js';
 import still from '../assets/garden-home.webp';
 // One canvas shared by the home and garden screens, so the scene is built only once.
 const props = defineProps({ mode: String });
 const canvas = ref(null), ready = ref(false), failed = ref(false);
-let scene = null, gone = false, total = 34;
-const count = () => (props.mode === 'home' ? total : store.planted), rare = () => (props.mode === 'home' ? [false, false, false, false] : [...store.rare]);
+let scene = null, gone = false;
+// The home screen shows a fixed, decorative garden of 34 flowers, not the visitor's own.
+const show = Array.from({ length: 34 }, (_, i) => (i * 7) % 10), kinds = () => (props.mode === 'home' ? show : store.bed.map(modelOf));
 onMounted(async () => {
   try {
-    const { mount, PATCHES } = await import('../services/garden3d.js');
+    const { mount } = await import('../services/gardenField.js');
     if (gone) return;
-    total = PATCHES;
-    scene = mount(canvas.value, { count: count(), rare: rare(), pitch: props.mode === 'home' ? 0.08 : 0.12, onFrame: () => { ready.value = true; } });
+    scene = mount(canvas.value, { kinds: kinds(), clear: true, trees: 0.85, hw: canvas.value.clientWidth < 700 ? 1.6 : 1.95, onFrame: () => { ready.value = true; } });
+    canvas.value.__garden = scene; // for checks in the browser: counts only, nothing the visitor typed
   } catch { failed.value = true; }
 });
 onUnmounted(() => { gone = true; scene?.dispose(); });
-watch(() => props.mode, (m) => { if (!scene) return; scene.grow(count(), true); scene.rare(rare()); scene.pitch(m === 'home' ? 0.08 : 0.12); });
-watch(() => store.planted, (n, o) => { if (!scene || props.mode !== 'garden') return; if (n > total && n > o) scene.regrow(); else scene.grow(n); });
+watch(() => props.mode, () => scene?.grow(kinds(), true));
+watch(() => store.bed.length, () => { if (props.mode === 'garden') scene?.grow(kinds()); });
 watch(() => ui.calm, (v) => scene?.calm(v));
 const turn = (e) => { const d = { ArrowLeft: -0.2, ArrowRight: 0.2 }[e.key]; if (d) { e.preventDefault(); scene?.turn(d); } };
 </script>
