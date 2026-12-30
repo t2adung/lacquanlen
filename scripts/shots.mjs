@@ -108,8 +108,13 @@ async function shoot({ lang, size: [width, height], list }) {
       await page.waitForTimeout(350);
       await page.evaluate(() => document.fonts.ready);
       // A canvas means a 3D scene: wait until it is built, then give it time to draw.
-      const built = await page.waitForFunction(() => { const c = document.querySelector('.stage canvas'); return !c || c.__garden; }, null, { timeout: 60000 }).catch(() => null);
+      const built = await page.waitForFunction(() => { const c = document.querySelector('.stage canvas'); return !c || (c.__garden && c.classList.contains('on')); }, null, { timeout: 60000 }).catch(() => null);
       if (!built) say(`${at}: cảnh 3D không dựng được`);
+      // The right screen, not Home after a wrong address, and a scene where there must be one.
+      const want = { first: 'nickname', calm: 'garden', past: 'flowers' }[v] || v;
+      if (!await page.locator(`.app.v-${want}`).count()) say(`${at}: không tới được màn ${want}`);
+      if (['garden', 'gaze'].includes(want) && !await page.locator('.stage canvas').count()) say(`${at}: không có cảnh 3D`);
+      if (main[v] && !messages[lang][main[v]]) say(`${at}: thiếu chữ của nút chính "${main[v]}"`);
       if (v === 'calm') await page.getByRole('button', { name: messages[lang].rest, exact: true }).click({ timeout: 60000 });
       if (await page.evaluate(() => !!document.querySelector('.stage canvas'))) await page.waitForTimeout(1500);
       if (v === 'calm' && await page.locator('.ad,nav').count()) say(`${at}: còn quảng cáo hoặc menu khi đang ngắm`);

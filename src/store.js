@@ -72,7 +72,7 @@ export function start(nick) {
   store.tag = String(1000 + Math.floor(Math.random() * 9000));
   if (!store.ready) { store.wallet = newWallet(localDay()); store.ready = true; ui.gift = true; }
 }
-export function wipe() { const lang = store.lang; Object.assign(store, fresh(), { lang }); ui.pick = ''; erased = true; dropOld(); go('home'); }
+export function wipe() { const lang = store.lang; Object.assign(store, fresh(), { lang }); ui.pick = ''; Object.assign(ui.draft, { jar: '', garden: '' }); erased = true; dropOld(); go('home'); }
 export function removeNote(d) { store.jar.splice(store.jar.findIndex((n) => n.d === d), 1); erased = true; dropOld(); }
 export function exportJar() { return JSON.stringify({ app: 'lacquan', v: 1, jar: store.jar }); }
 export function importJar(text) {

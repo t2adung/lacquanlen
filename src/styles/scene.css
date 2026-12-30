@@ -1,7 +1,7 @@
 /* 3D scene */
 .v-garden{background:#fff}
 .v-garden .stage,.v-gaze .stage{overflow:hidden}
-.scene{position:absolute;inset:0;background:var(--sky-bg);overflow:hidden}.scene canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:grab}.scene canvas.on{opacity:1}
+.scene{position:absolute;inset:0;background:var(--sky-bg);overflow:hidden}.scene canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:grab}.scene canvas.on{opacity:1}.scene canvas:focus-visible{outline-offset:-3px}
 .fpic{object-fit:contain;flex:none}
 
 /* garden: the scene above, the panel below; from 900px the panel floats over the scene */
@@ -9,7 +9,7 @@
 .garden .frame{padding-top:14px;display:flex;align-items:flex-start;gap:10px}.garden .frame>*{pointer-events:none}.garden .frame button{pointer-events:auto}
 .total{flex:1}.total h1{font-size:30px;font-weight:600;line-height:1.15;letter-spacing:-.4px}.total p{margin-top:2px;font-size:14px;color:var(--ink-sky)}
 .looks{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;gap:8px}.looks button{height:44px;padding:0 18px;border-radius:22px;background:rgba(255,255,255,.92);font-size:15px;font-weight:500;white-space:nowrap}.looks button:hover{background:#fff}
-.float{flex:none;position:relative;background:#fff}.ask{width:100%;max-width:560px;margin:auto;padding:14px 24px 12px;display:flex;flex-direction:column;gap:12px}.ask label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.float{flex:none;position:relative;background:#fff}.ask{width:100%;max-width:560px;margin:auto;padding:14px 24px 12px;display:flex;flex-direction:column;gap:12px}.ask label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}.ask label.said{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .ask .field button{width:104px;padding:0}
 .ask .chips{flex-wrap:nowrap;overflow-x:auto;margin:-5px -24px;padding:5px 24px;scrollbar-width:none}.ask .chips::-webkit-scrollbar{display:none}.ask .chips button{flex:none}
 .kind{height:48px;flex:none;display:flex;align-items:center;gap:12px;font-size:15px}.kind .fpic{width:48px;height:48px;border-radius:16px}.kind>span{flex:1}.kind>span>span{display:flex;justify-content:space-between;gap:10px}.kind i{display:block;height:8px;border-radius:4px}.kind span>i{margin-top:7px;background:var(--track);overflow:hidden}.kind i>i{background:var(--pri)}
