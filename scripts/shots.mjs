@@ -2,12 +2,14 @@
 // npm run build && npm run shots              -> anh-chup/<ngôn ngữ>-<cỡ>-<màn>.png and a list of problems
 // npm run shots garden past                   -> only these screens or passes
 // PORT=4190 DIST=/tmp/a/dist OUT=/tmp/a/anh npm run shots   -> two people can run it at the same time
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium } from 'playwright-core';
-import { preview } from 'vite';
+import { build, preview } from 'vite';
 import vi from '../src/i18n/vi.js';
 import en from '../src/i18n/en.js';
+import { missing, startCluster } from '../tests/db/harness.js'; import { fakeServer } from '../tests/db/fakeServer.js';
 
 const messages = { vi: vi.messages, en: en.messages };
 const { PORT = 4179, DIST = 'dist', OUT = 'anh-chup' } = process.env;
@@ -15,14 +17,16 @@ const chrome = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/opt/pw-brow
 const sizes = [[360, 640], [390, 844], [820, 1180], [1440, 900]];
 const views = ['home', 'explore', 'garden', 'gaze', 'flowers', 'jar', 'let-go', 'wheel', 'seeds', 'friends', 'me', 'alerts', 'nickname', 'rules', 'backup', 'privacy', 'contact'];
 const passes = ['first', 'first-privacy', 'first-contact', 'calm', 'share', 'share-save', 'share-empty', 'out', 'wheel-open', 'wheel-swapped', 'past']; // no data yet; the two pages open to people who have not signed up; resting for 40 seconds; a browser that can send pictures, one that cannot, a garden with no flowers; no seeds left, seen after a press on the wheel; the longest challenge open, before and after the free swap; a garden of 1,000 flowers put away
+// Friends switched on: a second build that talks to tests/db/fakeServer.js, with the real SQL on a throwaway PostgreSQL. One visitor goes through all of them, in this order.
+const mates = ['friends-start', 'friends-taken', 'friends-on', 'friends-menu', 'visit', 'nickname-on', 'privacy-on'];
 // The main button of each screen, marked data-main, and the text it carries.
-const main = { home: 'enterGarden', garden: 'plant', flowers: 'plantThis', jar: 'drop', 'let-go': 'blow', wheel: 'spin', 'wheel-open': 'spin', 'wheel-swapped': 'spin', first: 'begin', nickname: 'save', share: 'shareGo', 'share-save': 'savePic', 'share-empty': 'giftGo' };
+const main = { home: 'enterGarden', garden: 'plant', flowers: 'plantThis', jar: 'drop', 'let-go': 'blow', wheel: 'spin', 'wheel-open': 'spin', 'wheel-swapped': 'spin', first: 'begin', nickname: 'save', share: 'shareGo', 'share-save': 'savePic', 'share-empty': 'giftGo', 'friends-start': 'turnOn', 'friends-taken': 'turnOn', visit: 'visitGive', 'nickname-on': 'save' };
 // Words each screen must show, and words it must not.
-const says = { me: ['Mây Nhỏ', '@maynho'], friends: ['Mây Nhỏ', '@maynho', 'nickLocal'], first: ['showName', 'nickname', 'startNote', 'privacy'], privacy: ['privacy'], contact: ['contact', 'contactText', 'contactBug', 'contactNote'], 'first-privacy': ['privacy'], 'first-contact': ['contact', 'contactText'], nickname: ['nickLocal'], share: ['showNick', 'savePic', 'shareSafe'], 'share-save': ['shareNo', 'shareSafe'], 'share-empty': ['gazeEmpty'], out: ['outTitle', 'outText', 'outAd', 'outJar', 'tomorrow'], 'wheel-open': ['swap', 'challenge', 'didIt'], 'wheel-swapped': ['challenge', 'didIt'] };
+const says = { me: ['Mây Nhỏ', '@maynho'], friends: ['Mây Nhỏ', '@maynho', 'nickLocal'], first: ['showName', 'nickname', 'startNote', 'privacy'], privacy: ['privacy'], contact: ['contact', 'contactText', 'contactBug', 'contactNote'], 'first-privacy': ['privacy'], 'first-contact': ['contact', 'contactText'], nickname: ['nickLocal'], share: ['showNick', 'savePic', 'shareSafe'], 'share-save': ['shareNo', 'shareSafe'], 'share-empty': ['gazeEmpty'], out: ['outTitle', 'outText', 'outAd', 'outJar', 'tomorrow'], 'wheel-open': ['swap', 'challenge', 'didIt'], 'wheel-swapped': ['challenge', 'didIt'], 'friends-start': ['turnOnText', 'bothAgree'], 'friends-taken': ['taken'], 'friends-on': ['seenAs', 'letVisit', 'addBy', 'accept', 'decline', 'giveOne', 'visitGo', 'gardenShut', 'given'], 'friends-menu': ['blockHint', 'block', 'report'], visit: ['visitSafe', 'visitAsk'], 'nickname-on': ['nickKeep'], 'privacy-on': ['Supabase'] };
 const never = { me: ['#1234'], friends: ['#1234'], 'share-save': ['shareGo'], 'share-empty': ['showNick', 'shareGo', 'savePic'], wheel: ['swap', 'didIt'], 'wheel-swapped': ['swap'] };
 const still = ['home', 'garden', 'jar', 'let-go', 'wheel', 'wheel-open', 'wheel-swapped']; // never scroll at 360×640
-const only = process.argv.slice(2), odd = only.filter((v) => ![...views, ...passes].includes(v));
-if (odd.length) { console.log(`Không có màn: ${odd.join(', ')}. Chọn trong: ${[...views, ...passes].join(', ')}`); process.exit(1); }
+const only = process.argv.slice(2), odd = only.filter((v) => ![...views, ...passes, ...mates].includes(v));
+if (odd.length) { console.log(`Không có màn: ${odd.join(', ')}. Chọn trong: ${[...views, ...passes, ...mates].join(', ')}`); process.exit(1); }
 const { challenges } = JSON.parse(readFileSync(new URL('../server/config.json', import.meta.url)));
 const longest = (lang) => challenges.reduce((a, b) => (b[lang].join('').length > a[lang].join('').length ? b : a));
 const wanted = (v) => !only.length || only.includes(v);
@@ -85,7 +89,7 @@ function inspect({ view, width, height, need, fixed }) {
   // 6. centred column on the web, short fields on a tablet
   if (width === 1440) {
     const pages = $$('.page').filter(seen);
-    if (!pages.length && !['home', 'garden', 'gaze', 'calm'].includes(view)) out.push('6 không thấy .page');
+    if (!pages.length && !['home', 'garden', 'gaze', 'calm', 'visit'].includes(view)) out.push('6 không thấy .page');
     for (const el of pages) { const r = box(el), off = (r.left + r.right) / 2 - (area.left + area.right) / 2; if (r.width > 1080.5) out.push(`6 .page rộng ${px(r.width)}px`); if (Math.abs(off) > 1) out.push(`6 .page lệch giữa ${px(off)}px`); }
   }
   if (width === 820 && ['jar', 'wheel', 'wheel-open', 'wheel-swapped', 'let-go'].includes(view)) for (const el of $$('input,.pri,.sec,.soft', stage).filter(seen)) if (box(el).width > 560.5) out.push(`6 rộng ${px(box(el).width)}px, tối đa 560: ${name(el)}`);
@@ -171,6 +175,53 @@ const each = (list) => (list.length ? ['vi', 'en'].flatMap((lang) => sizes.map((
 await run([...each(views.filter(wanted)), ...['first', 'first-privacy', 'first-contact'].filter(wanted).flatMap((v) => each([v])), ...each(['calm'].filter(wanted))], 4);
 for (const v of ['share', 'share-save', 'share-empty', 'out', 'wheel-open', 'wheel-swapped'].filter(wanted)) await run(each([v]), 2);
 await run(each(['past'].filter(wanted)), 2);
+
+async function meet(db, back, page0, { lang, size: [width, height] }) {
+  const t = messages[lang], page = await browser.newPage({ viewport: { width, height }, locale: lang }); let at = `${lang} ${width}×${height}`;
+  const press = (name) => page.getByRole('button', { name, exact: true }).click(), hash = (h) => page.evaluate((x) => { location.hash = x; }, h);
+  const join_ = async (nick, name, bed = 0) => { const id = crypto.randomUUID(); await db.admin(`insert into auth.users (id) values ('${id}')`); await db.rpc(id, 'create_profile', name, nick, 10); await db.admin(`update app.gardens set bed = array_fill('F01'::text, array[${bed}]) || array_fill('F02'::text, array[${bed}]) where user_id = '${id}'`); return id; };
+  const look = async (v) => {
+    at = `${lang} ${width}×${height} ${v}`; if (!wanted(v)) return;
+    await page.waitForTimeout(350); await page.evaluate(() => document.fonts.ready);
+    if (v === 'visit') { if (!await page.waitForFunction(() => document.querySelector('.stage canvas.on')?.__garden, null, { timeout: 60000 }).catch(() => null)) say(`${at}: cảnh 3D không dựng được`); await page.waitForTimeout(800); }
+    const text = await page.locator('.stage').innerText(); for (const k of says[v] || []) if (!text.includes(t[k] || k)) say(`${at}: thiếu chữ "${t[k] || k}"`);
+    if (v === 'visit' && await page.locator('.ad,nav').count()) say(`${at}: có quảng cáo hoặc menu khi thăm vườn`);
+    await page.evaluate(() => document.getAnimations().forEach((a) => { try { a.finish(); } catch { /* endless */ } }));
+    for (const x of await page.evaluate(inspect, { view: v, width, height, need: main[v] && t[main[v]] })) say(`${at}: ${x}`);
+    await page.screenshot({ path: join(OUT, `${lang}-${width}-${v}.png`) });
+  };
+  try {
+    page.on('pageerror', (e) => say(`${at}: ${e.message}`));
+    await page.addInitScript((s) => { if (!localStorage.length) localStorage.setItem('lacquan.v1', JSON.stringify(s)); }, sample(lang, 28, 14));
+    await page.goto(page0); await page.waitForSelector('.app'); await hash('friends'); await page.waitForSelector('#nick'); await look('friends-start');
+    if (back.calls.length || await page.evaluate(() => performance.getEntriesByType('resource').some((r) => /supabase|\/dist-/.test(r.name)))) say(`${at}: đã gọi máy chủ hoặc tải thư viện khi chưa bấm bật`);
+    await join_('maynho', 'Người Khác'); await press(t.turnOn); await page.waitForSelector('.chips button'); await look('friends-taken');
+    await page.locator('.chips button').first().click(); await press(t.turnOn); await page.waitForSelector('.mates');
+    const nick = await db.value(`select nickname from app.profiles where nickname like 'maynho_%'`), me = await db.value(`select id from app.profiles where nickname = '${nick}'`);
+    const names = lang === 'vi' ? ['Sóc Nâu', 'Nắng Sớm', 'Trà Đào', 'Lá Xanh'] : ['Brown Squirrel', 'Early Sun', 'Peach Tea', 'Green Leaf'];
+    const ids = [await join_('socnau', names[0]), await join_('nangsom', names[1], 60), await join_('tradao', names[2], 10), await join_('laxanh', names[3]), await join_('w.mmmmmmmmmmmmmmmmmm', 'WMWMWMWMWMWMWMWMWMWM', 5)];
+    for (const id of ids) await db.rpc(id, 'ask_friend', nick); for (const id of ids.slice(1)) await db.rpc(me, 'answer_friend', id, true); await db.rpc(ids[3], 'set_garden_open', false);
+    await db.admin(`update app.profiles set created_at = now() - interval '9 days'`); await page.reload(); await page.waitForSelector('.people'); await press(t.giveX.replace('{x}', names[2])); await page.getByText(t.gave.replace('{x}', names[2])).waitFor(); await look('friends-on');
+    if (await db.value(`select seeds from app.wallets where user_id = '${me}'`) !== '9') say(`${at}: tặng hạt không trừ đúng 1`);
+    const dots = page.getByRole('button', { name: t.optionsX.replace('{x}', names[1]), exact: true }); await dots.click(); await page.locator('.people li', { hasText: names[1] }).locator('button').last().click(); await page.waitForTimeout(100); await look('friends-menu');
+    if (await db.value('select count(*) from app.blocks') !== '0') say(`${at}: bấm dồn vào ••• làm báo cáo nhầm`);
+    await press(t.close); await press(t.visitX.replace('{x}', names[1])); await page.waitForSelector('.visit .pri'); await look('visit');
+    if (await page.evaluate(() => location.href).then((u) => u.includes(ids[1]))) say(`${at}: mã người bạn nằm trên địa chỉ`);
+    await hash('nickname'); await page.waitForSelector('#nick'); await look('nickname-on'); await hash('privacy'); await page.waitForSelector('.by'); await look('privacy-on');
+    at = `${lang} ${width}×${height} xóa tài khoản`; const answered = back.rule; await hash('me'); back.rule = () => 'lost'; await press(t.wipe); await press(t.wipeYes); await page.getByText(t.wipeFail).waitFor();
+    if (!await page.evaluate(() => JSON.parse(localStorage.getItem('lacquan.v2')).jar.length)) say(`${at}: mất dữ liệu khi không có mạng`);
+    back.rule = answered; await press(t.wipe); await press(t.wipeYes); await page.waitForSelector('#ten'); if (await db.value(`select count(*) from auth.users where id = '${me}'`) !== '0' || await page.evaluate(() => localStorage.getItem('lacquan.friends'))) say(`${at}: tài khoản vẫn còn`);
+  } catch (e) { say(`${at}: ${e.message.split('\n')[0]}`); await page.screenshot({ path: join(OUT, 'loi.png') }).catch(() => {}); } finally { await page.close(); }
+}
+if (mates.some(wanted)) {
+  const why = missing(); if (why) console.log(`BỎ QUA các màn kết bạn: ${why}`);
+  else {
+    const folder = mkdtempSync(join(tmpdir(), 'lacquan-ban-')), back = Number(PORT) + 2; Object.assign(process.env, { VITE_SUPABASE_URL: `http://127.0.0.1:${back}`, VITE_SUPABASE_KEY: 'khoa' });
+    await build({ logLevel: 'error', build: { outDir: folder, emptyOutDir: true } });
+    const pg = await startCluster(), site = await preview({ build: { outDir: folder }, preview: { port: Number(PORT) + 1 } });
+    try { for (const job of each(['friends-on'])) { const db = await pg.database(), fake = await fakeServer(db, back); await meet(db, fake, site.resolvedUrls.local[0], job); await fake.stop(); } } finally { await site.close(); await pg.stop(); rmSync(folder, { recursive: true, force: true }); }
+  }
+}
 await browser.close(); await server.close();
 console.log(bad ? `${bad} lỗi` : 'Không có lỗi', `- ảnh ở ${OUT}/`);
 process.exit(bad ? 1 : 0);

@@ -1,0 +1,184 @@
+// Friends: the only place that talks to the server (docs/specs/3.md). Nothing here runs, and the library is not fetched, until the visitor has turned friends on.
+// Every call answers with a code from supabase/migrations/20261231000002_functions.sql, plus 'net' when no usable answer came back.
+import { reactive, watch } from 'vue';
+import { store, ui, linked, socialOn, start, toast, uuid, wipe } from '../store.js';
+import { i18n } from '../i18n/index.js';
+import { RULES, owed } from './economy.js'; import { config } from './config.js'; import { modelOf } from './flowers.js'; import { cleanName, cleanNick } from './nickname.js';
+import { captchaToken } from './captcha.js'; import { logEvent } from './log.js';
+
+export const on = socialOn;
+const KEY = 'lacquan.friends'; // the sign-in code, written by the library
+const disk = {
+  getItem: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+  setItem: (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage is off */ } },
+  removeItem: (k) => { try { localStorage.removeItem(k); } catch { /* storage is off */ } },
+};
+// In memory only: the list of friends is never written to disk. net: the last answer about the list arrived.
+const nobody = () => ({ people: [], gifts: 0, open: true, known: false, net: true });
+export const circle = reactive(nobody());
+
+// Too many sign-in renewals at once must not look like a refused sign-in, because the library would then throw the account away.
+async function send(url, o) {
+  const r = await fetch(url, { ...o, signal: o?.signal ?? AbortSignal.timeout(15000) });
+  return r.status === 429 && String(url).includes('/auth/v1/token') ? new Response('{}', { status: 503 }) : r;
+}
+let client = null;
+async function connect() {
+  if (navigator.onLine === false) throw new Error('offline');
+  client ??= import('@supabase/supabase-js').then(({ createClient }) => createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_KEY, { global: { fetch: send }, auth: { storageKey: KEY, storage: disk, persistSession: true, autoRefreshToken: false, detectSessionInUrl: false } }));
+  try { return await client; } catch (e) { client = null; logEvent({ event: 'library', code: 'net' }); throw e; }
+}
+async function call(fn, args) {
+  const began = Date.now(); let status = 0;
+  try {
+    const c = await connect(), { data: { session }, error } = await c.auth.getSession();
+    if (session) {
+      let r = await c.rpc(fn, args);
+      if (r.status === 401 && !(await c.auth.refreshSession()).error) r = await c.rpc(fn, args); // this device's clock is wrong
+      if (!r.error && typeof r.data?.code === 'string') return r.data;
+      status = r.status;
+    } else if (!error) return { code: 'signed_out', here: true }; // here: this device lost its sign-in, the server was not asked
+  } catch { /* no connection: told below */ }
+  logEvent({ event: fn, code: 'net', status, ms: Date.now() - began });
+  return { code: 'net' };
+}
+// One at a time, so answers about seeds are used in the order the server gave them.
+let line = Promise.resolve();
+const alone = (job) => { const p = line.then(job); line = p.catch(() => {}); return p; };
+
+// The server's wallet, plus what it has not heard of yet, plus the seeds that only this device knows.
+function settle(w, first) {
+  const s = store.social, due = owed(s.ops, (id) => config.value.flowers.find((f) => f.id === id)?.price ?? 1), later = w.day > store.wallet.day;
+  Object.assign(store.wallet, { day: w.day, seeds: Math.max(0, w.seeds + due.seeds) + s.old, jar: w.jar + due.jar, challenge: w.challenge + due.challenge, ads: w.ads + due.ads });
+  if (later && !first) { ui.out = false; toast(i18n.global.t('newDay')); }
+}
+// The account is out of reach for good. Everything on this device stays, and friends can be turned on again.
+function lost(r) {
+  if (!['signed_out', 'no_profile'].includes(r.code)) return false;
+  if (r.code === 'signed_out') disk.removeItem(KEY);
+  if (store.social) { store.social = null; toast(i18n.global.t('lostLink')); }
+  return true;
+}
+const ask = async (fn, args) => { if (!linked()) return { code: 'off' }; const r = await call(fn, args); return linked() ? (lost(r), r) : { code: 'off' }; };
+
+let timer = 0, due = Infinity, wake = 0; // due: when the timer rings; wake: the server said to wait until then
+function quiet() { clearTimeout(timer); due = Infinity; }
+function again(ms) { const at = Date.now() + ms; if (at < due) { quiet(); due = at; timer = setTimeout(() => { due = Infinity; catchUp(); }, ms); } }
+export const flush = () => alone(async () => {
+  while (linked()?.ops.length && Date.now() >= wake) {
+    const sent = store.social.ops.slice(0, 20).map((o) => ({ ...o })), r = await ask('sync_seeds', { p_ops: sent });
+    if (!linked()) return;
+    if (r.wallet) { const done = new Set(sent.slice(0, r.n).map((o) => o.id)); store.social.ops = store.social.ops.filter((o) => !done.has(o.id)); settle(r.wallet); }
+    if (r.code === 'ok' && r.n) continue;
+    const ms = r.code === 'hour' ? r.wait * 1000 + 1000 : r.code === 'net' ? 60000 : 600000;
+    if (r.code !== 'net') wake = Date.now() + ms;
+    again(ms); return;
+  }
+  if (linked()?.ops.length) again(wake - Date.now());
+});
+// Flower codes only, whatever is in the saved copy. The count of gardens and flowers says whether anything is new.
+const mark = () => `${store.past.length}:${store.bed.length}`;
+export const saveGarden = () => alone(async () => {
+  if (!linked() || store.social.kept === mark()) return;
+  const now = mark(), r = await ask('save_garden', { p_bed: store.bed.map((id) => `F${String(modelOf(id) + 1).padStart(2, '0')}`) });
+  if (!linked()) return;
+  if (r.code === 'ok' || r.code === 'bad_bed') store.social.kept = now; else again(r.code === 'net' ? 60000 : 600000);
+});
+function catchUp() { flush(); saveGarden(); }
+
+export const refresh = () => alone(async () => {
+  const r = await ask('my_state');
+  if (r.code !== 'ok') { circle.net = r.code !== 'net'; return r; }
+  settle(r.wallet); Object.assign(circle, { people: r.people, gifts: r.gifts_today, open: r.profile.garden_open, known: true, net: true });
+  if (store.name !== r.profile.name || store.nick !== r.profile.nickname) Object.assign(store, { name: r.profile.name, nick: r.profile.nickname }); // a change whose answer never arrived
+  return r;
+});
+// Half a surrogate pair cannot be stored, and the error would put the name in the server's log.
+const shaped = (nick) => /^[a-z][a-z0-9._]{3,19}$/.test(cleanNick(nick)); // anything else never leaves this device
+const nameOf = (x) => cleanName(x).replace(/\p{Cs}/gu, '');
+
+export const turnOn = (nick) => alone(async () => {
+  if (linked()) return { code: 'ok' };
+  if (!shaped(nick)) return { code: 'bad_nick' };
+  let r;
+  for (const last of [false, true]) {
+    try {
+      const { auth } = await connect(), { data, error } = await auth.getSession();
+      if (error) return { code: 'net' };
+      if (!data.session) {
+        let captcha; try { captcha = await captchaToken(); } catch { logEvent({ event: 'captcha', code: 'refused' }); return { code: 'refused' }; }
+        const { error: no } = await auth.signInAnonymously({ options: { captchaToken: captcha } });
+        if (no) { const code = no.status >= 400 && no.status < 500 ? 'refused' : 'net'; logEvent({ event: 'signin', code, status: no.status }); return { code }; }
+      }
+    } catch { return { code: 'net' }; }
+    r = await call('create_profile', { p_name: nameOf(store.name), p_nickname: cleanNick(nick), p_seeds: Math.min(store.wallet.seeds, RULES.startSeeds) });
+    if (r.code !== 'signed_out' || last) break;
+    disk.removeItem(KEY); // the sign-in of an account that no longer exists: start over, once
+  }
+  if (r.code !== 'ok') return r;
+  if (!store.ready || linked()) return { code: 'off' }; // wiped, or turned on, in another tab meanwhile
+  Object.assign(store, { name: r.profile.name, nick: r.profile.nickname, social: { old: Math.max(0, store.wallet.seeds - r.wallet.seeds), ops: [], kept: '' } });
+  settle(r.wallet, true); circle.open = r.profile.garden_open;
+  opened = true; saveGarden(); refresh();
+  return { code: 'ok' };
+});
+
+const act = (fn, args, then) => alone(async () => { const r = await ask(fn, args); if (r.code === 'ok') then?.(r); return r; });
+const drop = (id) => { circle.people = circle.people.filter((p) => p.id !== id); };
+export const invite = async (nick) => { if (!shaped(nick)) return { code: 'bad_nick' }; const r = await act('ask_friend', { p_nickname: cleanNick(nick) }); if (r.code === 'ok') refresh(); return r; };
+export const setOpen = (open) => act('set_garden_open', { p_open: open }, (r) => { circle.open = r.garden_open; });
+export async function answer(id, yes) { const r = await act('answer_friend', { p_id: id, p_yes: yes }, () => { if (!yes) drop(id); }); if (r.code === 'none') drop(id); if (r.code === 'ok' && yes) await refresh(); return r; }
+export async function block(id, report) { const r = await act('block_user', { p_id: id, p_report: report }, () => drop(id)); if (r.code === 'none') drop(id); return r; }
+export const visit = (id) => act('visit_garden', { p_id: id });
+
+// A gift keeps its number until the server has answered, so sending it again never takes a second seed.
+const gifts = new Map();
+export async function give(id) {
+  await flush();
+  return alone(async () => {
+    const op = gifts.get(id) || uuid(); gifts.set(id, op);
+    const r = await ask('give_seed', { p_to: id, p_op: op }), p = circle.people.find((x) => x.id === id);
+    if (r.code !== 'net') gifts.delete(id);
+    if (r.code === 'ok') settle(r.wallet);
+    if (p && ['ok', 'already'].includes(r.code)) p.given_today = true;
+    if (r.code === 'none') drop(id);
+    return r.code === 'no_seeds' && store.social.old ? { code: 'old' } : r;
+  });
+}
+// What to say after giving a seed, as a function, so it changes with the language. Used by the list of friends and by a friend's garden.
+export const giftSay = (t, r, x) => () => ({ ok: () => t('gave', { x }), already: () => t('giveAlready', { x }), new: () => t('giveNew', { n: r.days }, r.days), give_max: () => t('giveMax'), receive_max: () => t('giveFull', { x }), no_seeds: () => t('giveNone'), old: () => t('oldSeeds'), none: () => t('personGone') }[r.code] || (() => t('noNet')))();
+// The nickname first, because it is the one that can be refused. Nothing changes here before the server agrees.
+export const rename = (name, nick) => alone(async () => {
+  const now = { name: store.name, nick: store.nick }; let r = { code: 'ok' };
+  if (!shaped(nick)) return { code: 'bad_nick' };
+  if (cleanNick(nick) !== now.nick) { r = await ask('change_nickname', { p_nickname: cleanNick(nick) }); if (r.code !== 'ok') return r; now.nick = r.nickname; }
+  if (nameOf(name) !== now.name) { r = await ask('change_name', { p_name: nameOf(name) }); if (r.code === 'ok') now.name = r.name; }
+  if (linked()) start(now.name, now.nick);
+  return r;
+});
+// The server goes first: without a sign-in nobody could delete that part any more. Also when an account was made but friends never got turned on.
+export const erase = () => alone(async () => {
+  if (on && (store.social || disk.getItem(KEY))) {
+    const r = await call('delete_account');
+    if (r.here && store.social) { lost(r); return 'lost'; }
+    if (!['ok', 'signed_out'].includes(r.code)) return 'net';
+    disk.removeItem(KEY);
+  }
+  wipe(); return 'ok';
+});
+
+// Asks again when a new day has begun on the server, which goes by Vietnamese time. Every 10 minutes at most, in case this device's clock is ahead.
+let asked = 0, opened = false;
+function daily() {
+  if (!linked() || Date.now() - asked < 600000 || new Date(Date.now() + 25200000).toISOString().slice(0, 10) <= store.wallet.day) return;
+  asked = Date.now(); refresh();
+}
+const open = () => { if (linked()) { refresh(); catchUp(); } };
+export function tick() { if (opened) daily(); else { opened = true; open(); } }
+
+if (on) {
+  globalThis.addEventListener?.('online', open);
+  let soon = 0, bed = 0;
+  watch(() => ui.acts, () => { if (!linked()) return; clearTimeout(soon); soon = setTimeout(flush, 1000); clearTimeout(bed); bed = setTimeout(saveGarden, 5000); });
+  watch(() => !!store.social, (is) => { if (!is) { Object.assign(circle, nobody()); gifts.clear(); quiet(); wake = 0; } }, { flush: 'sync' });
+}

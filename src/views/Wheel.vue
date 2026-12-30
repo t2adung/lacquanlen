@@ -13,7 +13,7 @@ const phase = computed(() => (spinning.value ? 'spin' : isOpen(store.turn) ? 'op
 const task = computed(() => tasks().find((x) => x.id === store.turn.id)?.words || ['', '']);
 const say = computed(() => ({ idle: [t('secret', { n: tasks().length }), t('spinAsk'), t('spinHint')], spin: [t('spinning'), t('suspense'), ''], open: [t('challenge'), task.value[0], task.value[1]], done: [t('challenge'), task.value[0], t(got.value ? 'earned2' : 'doneToday')] })[phase.value]);
 function spin() {
-  if (spinning.value || performance.now() - spunAt < 800 || !useSeed(RULES.spinCost)) return; // with reduced motion there is no spin to wait for, so a double press would pay twice
+  if (spinning.value || performance.now() - spunAt < 800 || !useSeed(RULES.spinCost, 'spin')) return; // with reduced motion there is no spin to wait for, so a double press would pay twice
   spunAt = performance.now();
   spinning.value = true; ended.value = ''; newTurn(store, ids.value); const slot = Math.floor(Math.random() * 8);
   dur.value = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 3200;
