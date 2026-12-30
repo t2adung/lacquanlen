@@ -43,10 +43,10 @@ async function save() {
         <small id="ten-loi" aria-live="polite" :class="{ red: red(badName) }">{{ nameSay }}</small>
         <label for="nick">{{ $t('nickname') }} <span v-if="!linked()">{{ $t('nickNote') }}</span></label><div class="at"><i aria-hidden="true">@</i><input id="nick" v-model="nick" maxlength="21" autocomplete="off" autocapitalize="none" spellcheck="false" :placeholder="$t('nickPh')" aria-describedby="nick-loi" :aria-invalid="!!(nick && badNick)" @input="typed" @blur="follow"></div>
         <small id="nick-loi" aria-live="polite" :class="{ red: red(badNick) || line }">{{ nickSay }}</small>
-        <div v-if="offers.length" class="chips" role="group" :aria-label="$t('suggest')"><button v-for="s in offers" :key="s" type="button" @click="nick = s">@{{ s }}</button></div>
-        <button class="pri" type="submit" data-main :disabled="!ok || busy">{{ $t(first ? 'begin' : 'save') }}</button>
+        <div v-if="offers.length" class="chips" role="group" :aria-label="$t('suggest')"><button v-for="s in offers" :key="s" type="button" @click="nick = s; $refs.submit.focus()">@{{ s }}</button></div>
+        <button ref="submit" class="pri" type="submit" data-main :disabled="!ok" :aria-disabled="busy || null">{{ $t(first ? 'begin' : 'save') }}</button>
       </form>
-      <template v-if="first"><p class="fine">{{ $t('startNote') }}</p><button class="link quiet" @click="go('privacy')">{{ $t('privacy') }}</button></template>
+      <template v-if="first"><p class="fine">{{ $t(socialOn ? 'startOn' : 'startNote') }}</p><button class="link quiet" @click="go('privacy')">{{ $t('privacy') }}</button></template>
     </div>
   </div>
 </template>

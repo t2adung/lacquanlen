@@ -31,3 +31,6 @@ TRANG THAI: ĐANG LÀM
 - **Trang riêng tư và liên hệ (2.3):** điền email và tên người vận hành, duyệt nội dung (chưa có người am hiểu pháp luật xem), quyết định giữ thư người dùng bao lâu.
 - **Cloudflare:** kiểm tra Web Analytics và các tính năng tự chèn mã đang tắt; xem log ghi gì, giữ bao lâu.
 - **Thử bảng chia sẻ ảnh trên iPhone và Android thật.**
+- **Đặt lịch `select app.purge_old();` mỗi ngày trên Supabase trước khi đặt hai biến `VITE_SUPABASE_*`.** Thiếu lịch này thì trang riêng tư nói sai về thời hạn giữ dữ liệu.
+- **Khi đã có người bật kết bạn thì đừng gỡ hai biến đó:** nút xóa lúc ấy chỉ xóa trên máy, không xóa trên máy chủ.
+- **Duyệt câu chữ mới** của màn Bạn bè, thăm vườn và phần riêng tư khi bật kết bạn trong `src/i18n/vi.js`, `en.js`.

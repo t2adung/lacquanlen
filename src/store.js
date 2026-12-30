@@ -1,7 +1,7 @@
 import { computed, nextTick, reactive, watch } from 'vue';
 import { localDay, newWallet, refill, spend, earn, hold, RULES } from './services/economy.js';
 import { showRewarded } from './services/ads.js';
-import { isOpen, levelOf, migrate, progress } from './services/flowers.js'; import { splitNames, cleanName, cleanNick } from './services/nickname.js'; import { config } from './services/config.js'; import { isTurn, noTurn } from './services/wheel.js'; import { change, choose, i18n } from './i18n/index.js';
+import { levelOf, migrate } from './services/flowers.js'; import { splitNames, cleanName, cleanNick } from './services/nickname.js'; import { config } from './services/config.js'; import { isTurn, noTurn } from './services/wheel.js'; import { change, choose, i18n } from './i18n/index.js';
 
 const KEY = 'lacquan.v2', OLD = 'lacquan.v1';
 // Friends exist only in a build that knows a server. `social` stays null until the visitor turns friends on (docs/specs/3.md):
@@ -39,7 +39,7 @@ function load() {
 }
 export const store = reactive(load());
 // Short-lived things: never written to disk.
-export const ui = reactive({ day: localDay(), acts: 0, visit: null, view: 'home', out: false, gift: false, note: false, toast: '', calm: false, pick: '', draft: { jar: '', garden: '', name: '', nick: '', own: false } });
+export const ui = reactive({ day: localDay(), acts: 0, visit: null, joining: false, view: 'home', out: false, gift: false, note: false, toast: '', calm: false, pick: '', draft: { jar: '', garden: '', name: '', nick: '', own: false } });
 const dropNames = () => Object.assign(ui.draft, { name: '', nick: '', own: false });
 const dropDrafts = () => { ui.pick = ''; ui.visit = null; Object.assign(ui.draft, { jar: '', garden: '' }); dropNames(); };
 
@@ -81,21 +81,27 @@ export const today = computed(() => (linked() ? ui.day : store.wallet.day));
 export const uuid = () => globalThis.crypto.randomUUID?.() ?? '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16)); // the second way is for pages without https
 const full = (s) => { if (s.ops.length < 100) return false; toast(i18n.global.t('needNet')); return true; };
 const queue = (s, kind, flower) => { s.ops.push(flower ? { id: uuid(), kind, flower } : { id: uuid(), kind }); };
-const growing = () => { const all = config.value.flowers; return isOpen(ui.pick, store.level, all) ? ui.pick : progress(store.flowers, store.level, all).id; }; // the flower the garden plants now
+// While friends are being turned on, what happens to seeds is noted here, so the server hears of it afterwards. null: not turning on.
+export const heard = { ops: null };
+const note = () => linked() || (heard.ops && heard);
+// The library keeps the sign-in code under this name. An account can exist before friends are on: the nickname was taken, or the answer got lost.
+export const FRIENDS = 'lacquan.friends';
+export const hasAccount = () => { if (linked() || heard.ops || ui.joining) return true; try { return !!localStorage.getItem(FRIENDS); } catch { return false; /* storage is off */ } };
 
 export function newDay() { ui.day = localDay(); if (linked()) return 0; const n = store.ready ? refill(store.wallet, localDay()) : 0; if (n) ui.out = false; return n; }
 
 // Returns true when a seed was spent; otherwise opens the "out of seeds" sheet.
-export function useSeed(n = 1, kind = 'plant', flower = growing()) {
+// kind: 'plant' with the flower, or 'spin'.
+export function useSeed(n, kind, flower) {
   newDay(); const s = linked(), old = s && s.old >= n;
   if (s && !old && full(s)) return false;
   if ((s && !old && store.wallet.seeds - s.old < n) || !spend(store.wallet, n)) { ui.out = true; return false; }
-  if (old) s.old -= n; else if (s) queue(s, kind, kind === 'plant' ? flower : '');
+  if (old) s.old -= n; else if (note()) queue(note(), kind, flower);
   ui.acts += 1; return true;
 }
 export function reward(kind) {
   newDay(); const s = linked(); if (s && full(s)) return 0;
-  const n = earn(store.wallet, kind); if (n && s) { queue(s, kind); ui.acts += 1; }
+  const n = earn(store.wallet, kind); if (n && note()) { queue(note(), kind); ui.acts += 1; }
   return n;
 }
 // Minutes until the next plant or jar note is allowed; 0 means go; -1 means a double press to ignore.
@@ -108,7 +114,7 @@ export function start(name, nick) {
   store.name = cleanName(name); store.nick = cleanNick(nick);
   if (!store.ready) { store.wallet = newWallet(localDay()); store.ready = true; ui.gift = true; }
 }
-export function wipe() { const lang = store.lang; Object.assign(store, fresh(), { lang }); dropDrafts(); erased = true; dropOld(); go('home'); }
+export function wipe() { const lang = store.lang; Object.assign(store, fresh(), { lang }); heard.ops = null; dropDrafts(); erased = true; dropOld(); go('home'); }
 export function removeNote(d) { store.jar.splice(store.jar.findIndex((n) => n.d === d), 1); erased = true; dropOld(); }
 export function exportJar() { return JSON.stringify({ app: 'lacquan', v: 1, jar: store.jar }); }
 export function importJar(text) {

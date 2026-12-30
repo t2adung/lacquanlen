@@ -7,7 +7,7 @@ import { bed, json, lit } from './harness.js';
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
 const typed = (k, v) => (k === 'p_bed' ? bed(v) : k === 'p_ops' ? json(v) : v);
 // db: from cluster.database(). calls: everything that arrived. rule(name, body): change it to make trouble for a call:
-// 'lost' (nothing arrives), 'mute' (it is done, but the answer is lost), a number (that status, nothing done), or a promise to wait for first.
+// 'lost' (nothing arrives), 'mute' (it is done, but the answer is lost), a number (that status, nothing done), { status, out } (this answer, nothing done; a string is sent as it is), or a promise to wait for first.
 export async function fakeServer(db, port = 0) {
   const life = { seconds: 3600 }, renew = new Map(), me = { calls: [], rule: () => undefined, life };
   const session = (id) => {
@@ -29,9 +29,9 @@ export async function fakeServer(db, port = 0) {
     me.calls.push({ name, body, text });
     const rule = await me.rule(name, body);
     if (rule === 'lost') { req.socket.destroy(); return; }
-    const [status, out] = typeof rule === 'number' ? [rule, {}] : await answer(name, body, req.headers.authorization || '');
+    const [status, out] = typeof rule === 'number' ? [rule, {}] : rule?.status ? [rule.status, rule.out] : await answer(name, body, req.headers.authorization || '');
     if (rule === 'mute') { req.socket.destroy(); return; }
-    res.writeHead(status, { ...cors, 'content-type': 'application/json' }).end(JSON.stringify(out));
+    res.writeHead(status, { ...cors, 'content-type': 'application/json' }).end(typeof out === 'string' ? out : JSON.stringify(out));
   });
   await new Promise((ok) => server.listen(port, '127.0.0.1', ok));
   me.url = `http://127.0.0.1:${server.address().port}`;

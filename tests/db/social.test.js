@@ -396,10 +396,15 @@ describe.skipIf(why)('máy chủ kết bạn (PostgreSQL thật)', { timeout: 60
     expect(codes(await db.overlap([an, 'check_nickname', 'ten.khac'], [[an, 'check_nickname', 'ten.khac']]))).toEqual(['ok', 'slow']);
   });
 
-  test('hàm dọn chỉ xóa dòng đếm quá 1 ngày và chỉ chủ gọi được', async () => {
-    const an = await user(); await db.admin(`insert into app.hits values ('${an}', 'check', now() - interval '25 hours'), ('${an}', 'check', now() - interval '23 hours')`);
-    for (const role of ['anon', 'authenticated']) await expect(db.as(an, 'select app.purge_hits()', role), role).rejects.toThrow('42501');
-    expect(await db.admin('set role postgres; select app.purge_hits()')).toEqual(['1']); expect(await count('hits')).toBe(1);
+  test('hàm dọn hằng ngày xóa đúng phần quá hạn của mọi người, kể cả người không quay lại, và chỉ chủ gọi được', async () => {
+    const an = await join('an.nho'), binh = await join('binh.nho'); await db.admin(`delete from app.hits;
+      insert into app.hits values ('${an}', 'check', now() - interval '25 hours'), ('${an}', 'check', now() - interval '23 hours');
+      insert into app.seed_ops values ('${an}', gen_random_uuid(), 'spin', now() - interval '30 days 1 hour'), ('${binh}', gen_random_uuid(), 'jar', now() - interval '31 days'), ('${an}', gen_random_uuid(), 'spin', now() - interval '29 days 23 hours');
+      insert into app.nick_holds values ('ten.cu', '${an}', now() - interval '1 minute'), ('ten.moi', '${an}', now() + interval '1 minute')`);
+    const before = [await count('profiles'), await count('wallets'), await count('gardens')];
+    for (const role of ['anon', 'authenticated']) await expect(db.as(an, 'select app.purge_old()', role), role).rejects.toThrow('42501');
+    expect(await db.admin('set role postgres; select app.purge_old()')).toEqual(['4']); expect([await count('hits'), await count('seed_ops'), await db.value('select string_agg(nickname, $$,$$) from app.nick_holds')]).toEqual([1, 1, 'ten.moi']);
+    expect([await count('profiles'), await count('wallets'), await count('gardens')]).toEqual(before); expect(await db.admin('set role postgres; select app.purge_old()')).toEqual(['0']);
   });
 
   // Makes strangers who each have an invitation waiting for this person.

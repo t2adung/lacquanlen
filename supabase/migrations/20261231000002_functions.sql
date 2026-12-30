@@ -61,9 +61,16 @@ begin
   return true;
 end $$;
 
--- hit() only tidies up after people who come back. The owner schedules this one, see docs/specs/3.md part 10.
-create function app.purge_hits() returns bigint language sql volatile set search_path = '' as $$
-  with gone as (delete from app.hits where at < now() - interval '1 day' returning 1) select count(*) from gone
+-- The other functions only tidy up after people who come back. The owner runs this one every day, see docs/specs/3.md part 10:
+-- the privacy page promises these times. Rows somebody is using are skipped, so it never waits; they go the next day.
+create function app.purge_old() returns bigint language sql volatile set search_path = '' as $$
+  with hits as (delete from app.hits where ctid = any (array(
+      select h.ctid from app.hits h where h.at < now() - interval '1 day' for update skip locked)) returning 1),
+    ops as (delete from app.seed_ops where (user_id, id) in (
+      select o.user_id, o.id from app.seed_ops o where o.at < now() - interval '30 days' for update skip locked) returning 1),
+    holds as (delete from app.nick_holds where nickname in (
+      select n.nickname from app.nick_holds n where n.until <= now() for update skip locked) returning 1)
+  select (select count(*) from hits) + (select count(*) from ops) + (select count(*) from holds)
 $$;
 
 -- Names: the same rules as src/services/nickname.js (docs/specs/1.11.md), plus the stricter ones in docs/specs/3.md.

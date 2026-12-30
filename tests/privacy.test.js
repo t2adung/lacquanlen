@@ -41,7 +41,7 @@ describe('what the privacy page promises', () => {
   it('three keys on this device, and a fourth once friends are on: the sign-in code', () => {
     expect(using(/\blocalStorage\b/), why).toEqual(['services/config.js', 'services/social.js', 'store.js']);
     expect([...new Set(src.flatMap(([, text]) => text.match(/'lacquan\.[\w.]+'/g) || []))].sort(), why).toEqual(["'lacquan.config.v1'", "'lacquan.friends'", "'lacquan.v1'", "'lacquan.v2'"]);
-    for (const [f, text] of src) for (const m of text.matchAll(/localStorage\.(?:get|set|remove)Item\(([^,)]+)/g)) expect(['KEY', 'OLD', 'k'], `${f}: ${why}`).toContain(m[1]);
+    for (const [f, text] of src) for (const m of text.matchAll(/localStorage\.(?:get|set|remove)Item\(([^,)]+)/g)) expect(['KEY', 'OLD', 'FRIENDS', 'k'], `${f}: ${why}`).toContain(m[1]);
   });
   it('exactly these fields', async () => {
     const { store } = await import('../src/store.js'), keys = (o) => Object.keys(o).sort();
