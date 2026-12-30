@@ -1,14 +1,14 @@
 <script setup>
 import { computed } from 'vue';
-import { store } from '../store.js';
+import { lang } from '../i18n/index.js';
 import { logo, BOX, INK } from '../services/logo.js';
 import Bloom from './Bloom.vue';
-const L = computed(() => logo(store.lang));
+const L = computed(() => logo(lang.value));
 const end = computed(() => L.value.letters.length * 0.07 + 0.3);
 const late = (d) => ({ animationDelay: `${(end.value + d).toFixed(2)}s` });
 </script>
 <template>
-  <svg :key="store.lang" class="logo" role="img" :aria-label="$t('brand')" :viewBox="BOX.join(' ')">
+  <svg :key="lang" class="logo" role="img" :aria-label="$t('brand')" :viewBox="BOX.join(' ')">
     <path v-for="(d, i) in L.letters" :key="i" :d="d" class="letter" :style="{ animationDelay: `${i * 0.07}s` }" />
     <g v-for="(b, i) in L.blooms" :key="`b${i}`" class="grow" :style="late(i * 0.12)"><g class="spin"><Bloom v-bind="b" /></g></g>
     <path v-for="(f, i) in L.leaves" :key="f.side" class="leaf" :class="f.side" :style="late(0.1 + i * 0.1)" :d="f.d" />

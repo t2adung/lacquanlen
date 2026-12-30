@@ -1,0 +1,1 @@
+{ "name": "Stay positive!", "short_name": "Stay positive!", "start_url": "./", "display": "standalone", "background_color": "#f6f8f6", "theme_color": "#d3e7f1", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }

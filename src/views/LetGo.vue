@@ -1,7 +1,7 @@
 <script setup>
 import { nextTick, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { store } from '../store.js'; import { lists } from '../i18n/lists.js';
+import { lists } from '../i18n/index.js';
 import TopBar from '../components/TopBar.vue';
 import b0 from '../assets/bubble0.webp'; import b1 from '../assets/bubble1.webp'; import b2 from '../assets/bubble2.webp'; import b3 from '../assets/bubble3.webp';
 // Nothing on this screen is saved or sent, on purpose.
@@ -20,7 +20,7 @@ async function pop(b, e) {
   const c = ['#a9cbe0', '#c5b8e0', '#efb9b0', '#ecd592'];
   list.value = list.value.filter((q) => q.id !== b.id); bits.value = []; await nextTick();
   bits.value = Array.from({ length: 22 }, (_, i) => { const a = i / 22 * 6.283, d = 24 + (i % 4) * 12, s = 5 + (i % 3) * 3; return { k: `${b.id}-${i}`, style: { left: `${x + Math.cos(a) * size * 0.42 - s / 2}px`, top: `${y + Math.sin(a) * size * 0.42 - s / 2}px`, width: `${s}px`, height: `${s}px`, background: c[(i + b.s) % 4], '--dx': `${Math.cos(a) * d}px`, '--dy': `${Math.sin(a) * d - 26}px` } }; });
-  const ch = lists[store.lang].cheers; said.value = list.value.length ? ch[b.id % ch.length] : t('clear');
+  const ch = lists.value.cheers; said.value = list.value.length ? ch[b.id % ch.length] : t('clear');
 }
 </script>
 <template>

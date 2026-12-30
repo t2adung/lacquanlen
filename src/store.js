@@ -1,10 +1,10 @@
 import { nextTick, reactive, watch } from 'vue';
 import { localDay, newWallet, refill, spend, earn, hold, RULES } from './services/economy.js';
 import { showRewarded } from './services/ads.js';
-import { levelOf, migrate } from './services/flowers.js'; import { splitNames, cleanName, cleanNick } from './services/nickname.js'; import { config } from './services/config.js';
+import { levelOf, migrate } from './services/flowers.js'; import { splitNames, cleanName, cleanNick } from './services/nickname.js'; import { config } from './services/config.js'; import { change, choose, i18n } from './i18n/index.js';
 
 const KEY = 'lacquan.v2', OLD = 'lacquan.v1';
-const fresh = () => ({ v: 2, lang: (navigator.language || 'vi').toLowerCase().startsWith('vi') ? 'vi' : 'en', ready: false, name: '', nick: '', wallet: newWallet(localDay()), flowers: {}, level: 1, bed: [], past: [], jar: [], noteDay: '', note: Math.floor(Math.random() * 1000), deck: [], alerts: { daily: false, rest: false, time: '08:00', sent: {} } });
+const fresh = () => ({ v: 2, lang: choose('', '', navigator.language), ready: false, name: '', nick: '', wallet: newWallet(localDay()), flowers: {}, level: 1, bed: [], past: [], jar: [], noteDay: '', note: Math.floor(Math.random() * 1000), deck: [], alerts: { daily: false, rest: false, time: '08:00', sent: {} } });
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; /* broken, or storage is off */ } };
 const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch { return false; /* private mode: play on without saving */ } };
 const dropOld = () => { try { localStorage.removeItem(OLD); } catch { /* storage is off */ } };
@@ -44,14 +44,22 @@ globalThis.addEventListener?.('storage', (e) => {
   // A tab still running the old app wrote v1: keep its new jar notes, unless words were erased here since.
   if (e.key === OLD && e.newValue) { if (erased) dropOld(); else addNotes(read(OLD)?.jar || []); }
 });
-watch(() => store.lang, (l) => { document.documentElement.lang = l; }, { immediate: true });
 
 let toastTimer = 0;
 export function toast(text) { ui.toast = text; clearTimeout(toastTimer); toastTimer = setTimeout(() => { ui.toast = ''; }, 3200); }
 
+// The language buttons. The choice is saved only once its words are here; from then on `?lang=` in the address no longer counts.
+let picked = false;
+function dropParam() { const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(history.state, '', u); } }
+export async function setLang(code) {
+  const done = await change(code);
+  if (done) { store.lang = code; picked = true; dropParam(); } else if (done === false) toast(i18n.global.t('langFail'));
+}
+
 const views = ['home', 'explore', 'garden', 'gaze', 'flowers', 'jar', 'let-go', 'wheel', 'seeds', 'friends', 'me', 'alerts', 'share', 'nickname', 'rules', 'backup'];
 export function go(view) { if (location.hash.slice(1) !== view) location.hash = view; else route(); }
 export function route() {
+  if (picked) dropParam(); // the Back button may bring an older address
   const v = location.hash.slice(1);
   ui.view = views.includes(v) ? v : 'home';
   Object.assign(ui, { out: false, calm: false });

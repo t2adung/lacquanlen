@@ -6,17 +6,19 @@ import { existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright-core';
 import { preview } from 'vite';
-import { messages } from '../src/i18n/messages.js';
+import vi from '../src/i18n/vi.js';
+import en from '../src/i18n/en.js';
 
+const messages = { vi: vi.messages, en: en.messages };
 const { PORT = 4179, DIST = 'dist', OUT = 'anh-chup' } = process.env;
 const chrome = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/opt/pw-browsers/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((p) => p && existsSync(p));
 const sizes = [[360, 640], [390, 844], [820, 1180], [1440, 900]];
 const views = ['home', 'explore', 'garden', 'gaze', 'flowers', 'jar', 'let-go', 'wheel', 'seeds', 'friends', 'me', 'alerts', 'nickname', 'rules', 'backup'];
-const passes = ['first', 'calm', 'share', 'share-save', 'share-empty', 'past']; // no data yet; resting for 40 seconds; a browser that can send pictures, one that cannot, a garden with no flowers; a garden of 1,000 flowers put away
+const passes = ['first', 'calm', 'share', 'share-save', 'share-empty', 'out', 'past']; // no data yet; resting for 40 seconds; a browser that can send pictures, one that cannot, a garden with no flowers; no seeds left, seen after a press on the wheel; a garden of 1,000 flowers put away
 // The main button of each screen, marked data-main, and the text it carries.
 const main = { home: 'enterGarden', garden: 'plant', flowers: 'plantThis', jar: 'drop', 'let-go': 'blow', wheel: 'spin', first: 'begin', nickname: 'save', share: 'shareGo', 'share-save': 'savePic', 'share-empty': 'giftGo' };
 // Words each screen must show, and words it must not.
-const says = { me: ['Mây Nhỏ', '@maynho'], friends: ['Mây Nhỏ', '@maynho', 'nickLocal'], first: ['showName', 'nickname', 'startNote'], nickname: ['nickLocal'], share: ['showNick', 'savePic', 'shareSafe'], 'share-save': ['shareNo', 'shareSafe'], 'share-empty': ['gazeEmpty'] };
+const says = { me: ['Mây Nhỏ', '@maynho'], friends: ['Mây Nhỏ', '@maynho', 'nickLocal'], first: ['showName', 'nickname', 'startNote'], nickname: ['nickLocal'], share: ['showNick', 'savePic', 'shareSafe'], 'share-save': ['shareNo', 'shareSafe'], 'share-empty': ['gazeEmpty'], out: ['outTitle', 'outText', 'outAd', 'outJar', 'tomorrow'] };
 const never = { me: ['#1234'], friends: ['#1234'], 'share-save': ['shareGo'], 'share-empty': ['showNick', 'shareGo', 'savePic'] };
 const still = ['home', 'garden', 'jar', 'let-go', 'wheel']; // never scroll at 360×640
 const only = process.argv.slice(2), odd = only.filter((v) => ![...views, ...passes].includes(v));
@@ -27,7 +29,7 @@ const joys = {
   vi: ['Cà phê sáng nay rất ngon', 'Mẹ gọi điện hỏi thăm', 'Được khen ở chỗ làm', 'Trời mát, đi bộ về nhà', 'Con mèo nằm cạnh cả buổi', 'Ăn tối cùng cả nhà', 'Ngủ một giấc thật sâu'],
   en: ['The coffee was perfect today', 'Mom called to say hi', 'Got praised at work', 'Walked home in cool air', 'The cat sat with me all day', 'Dinner with the whole family', 'Slept really well'],
 };
-const sample = (lang, planted) => ({ v: 1, lang, ready: true, nick: 'Mây Nhỏ', tag: '1234', planted, jar: joys[lang].map((t, i) => ({ t, d: `2026-03-${10 + i}T09:20:00.000Z` })), wallet: { seeds: 6, day: new Date().toLocaleDateString('sv'), jar: 0, challenge: 0, ads: 0 } });
+const sample = (lang, planted, seeds = 6) => ({ v: 1, lang, ready: true, nick: 'Mây Nhỏ', tag: '1234', planted, jar: joys[lang].map((t, i) => ({ t, d: `2026-03-${10 + i}T09:20:00.000Z` })), wallet: { seeds, day: new Date().toLocaleDateString('sv'), jar: 0, challenge: 0, ads: 0 } });
 
 // Runs inside the page. Returns the problems found, in Vietnamese.
 function inspect({ view, width, height, need, fixed }) {
@@ -103,19 +105,20 @@ async function shoot({ lang, size: [width, height], list }) {
   let at = `${lang} ${width}×${height}`;
   try {
     page.on('pageerror', (e) => say(`${at}: ${e.message}`));
-    if (list[0] !== 'first') await page.addInitScript((s) => { if (!localStorage.getItem('lacquan.v1') && !localStorage.getItem('lacquan.v2')) localStorage.setItem('lacquan.v1', JSON.stringify(s)); }, sample(lang, { past: 1028, 'share-empty': 0 }[list[0]] ?? 28));
+    if (list[0] !== 'first') await page.addInitScript((s) => { if (!localStorage.getItem('lacquan.v1') && !localStorage.getItem('lacquan.v2')) localStorage.setItem('lacquan.v1', JSON.stringify(s)); }, sample(lang, { past: 1028, 'share-empty': 0 }[list[0]] ?? 28, list[0] === 'out' ? 0 : 6));
     if (list[0].startsWith('share')) await page.addInitScript((can) => { navigator.canShare = can ? () => true : undefined; navigator.share = can ? async () => {} : undefined; }, list[0] === 'share');
     await page.goto(url);
+    await page.waitForSelector('.app', { timeout: 10000 }); // drawn once the language file is here
     for (const v of list) {
       at = `${lang} ${width}×${height} ${v}`;
-      if (v !== 'first') await page.evaluate((h) => { location.hash = h; }, { calm: 'garden', past: 'flowers', 'share-save': 'share', 'share-empty': 'share' }[v] || v);
+      if (v !== 'first') await page.evaluate((h) => { location.hash = h; }, { calm: 'garden', past: 'flowers', 'share-save': 'share', 'share-empty': 'share', out: 'wheel' }[v] || v);
       await page.waitForTimeout(350);
       await page.evaluate(() => document.fonts.ready);
       // A canvas means a 3D scene: wait until it is built, then give it time to draw.
       const built = await page.waitForFunction(() => { const c = document.querySelector('.stage canvas'); return !c || (c.__garden && c.classList.contains('on')); }, null, { timeout: 60000 }).catch(() => null);
       if (!built) say(`${at}: cảnh 3D không dựng được`);
       // The right screen, not Home after a wrong address, and a scene where there must be one.
-      const want = { first: 'nickname', calm: 'garden', past: 'flowers', 'share-save': 'share', 'share-empty': 'share' }[v] || v;
+      const want = { first: 'nickname', calm: 'garden', past: 'flowers', 'share-save': 'share', 'share-empty': 'share', out: 'wheel' }[v] || v;
       if (!await page.locator(`.app.v-${want}`).count()) say(`${at}: không tới được màn ${want}`);
       if (['garden', 'gaze'].includes(want) && !await page.locator('.stage canvas').count()) say(`${at}: không có cảnh 3D`);
       if (main[v] && !messages[lang][main[v]]) say(`${at}: thiếu chữ của nút chính "${main[v]}"`);
@@ -125,7 +128,8 @@ async function shoot({ lang, size: [width, height], list }) {
         if (size !== '960×1280') say(`${at}: ảnh chia sẻ ${size}, cần 960×1280`);
         const h = (await pic.boundingBox().catch(() => null))?.height || 0; if (h < 160) say(`${at}: ảnh chia sẻ cao ${h}px, cần 160`);
       }
-      const text = await page.locator('.stage').innerText();
+      if (v === 'out') await page.locator('[data-main]').click();
+      const text = await page.locator(v === 'out' ? '.sheet' : '.stage').innerText();
       for (const k of says[v] || []) if (!text.includes(messages[lang][k] || k)) say(`${at}: thiếu chữ "${messages[lang][k] || k}"`);
       for (const k of never[v] || []) if (text.split('\n').some((x) => (k === '#1234' ? x.includes(k) : x.trim() === messages[lang][k]))) say(`${at}: thừa chữ "${messages[lang][k] || k}"`);
       if (v === 'calm') await page.getByRole('button', { name: messages[lang].rest, exact: true }).click({ timeout: 60000 });
@@ -149,7 +153,7 @@ const run = async (jobs, n) => { await Promise.all(Array.from({ length: n }, asy
 const each = (list) => (list.length ? ['vi', 'en'].flatMap((lang) => sizes.map((size) => ({ lang, size, list }))) : []);
 // Four visitors at a time: the 3D garden is drawn by the CPU here, so more would only slow each other down. The garden of 1,000 comes last, two at a time.
 await run([...each(views.filter(wanted)), ...each(['first'].filter(wanted)), ...each(['calm'].filter(wanted))], 4);
-for (const v of ['share', 'share-save', 'share-empty'].filter(wanted)) await run(each([v]), 2);
+for (const v of ['share', 'share-save', 'share-empty', 'out'].filter(wanted)) await run(each([v]), 2);
 await run(each(['past'].filter(wanted)), 2);
 await browser.close(); await server.close();
 console.log(bad ? `${bad} lỗi` : 'Không có lỗi', `- ảnh ở ${OUT}/`);

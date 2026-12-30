@@ -21,7 +21,7 @@ function tick() {
   if (newDay()) toast(t('newDay'));
   const a = store.alerts, now = new Date(), hm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`, day = store.wallet.day;
   if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
-  if (a.daily && hm === a.time && a.sent.daily !== day) { a.sent.daily = day; const n = notes(store.lang); notify('daily', n[now.getDate() % n.length][0]); }
+  if (a.daily && hm === a.time && a.sent.daily !== day) { a.sent.daily = day; const n = notes(); notify('daily', n[now.getDate() % n.length][0]); }
   if (a.rest && hm === '15:00' && a.sent.rest !== day) { a.sent.rest = day; notify('rest', t('eyeText')); }
 }
 let timer = 0;

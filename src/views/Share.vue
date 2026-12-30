@@ -2,10 +2,10 @@
 import { computed, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { store, go, toast } from '../store.js'; import { modelOf } from '../services/flowers.js'; import { shareImage, canSend, send } from '../services/shareImage.js';
-import TopBar from '../components/TopBar.vue';
-const { t } = useI18n(), named = ref(false), file = ref(null), url = ref(''), bad = ref(false), busy = ref(false), flip = ref(null);
+import { lang } from '../i18n/index.js'; import TopBar from '../components/TopBar.vue';
+const { t, n: num } = useI18n(), named = ref(false), file = ref(null), url = ref(''), bad = ref(false), busy = ref(false), flip = ref(null);
 const n = computed(() => store.bed.length), can = computed(() => canSend(file.value || undefined));
-const job = computed(() => ({ kinds: store.bed.map(modelOf), lang: store.lang, line: t('shareLine', { n: n.value }, n.value), nick: named.value ? store.nick : '' }));
+const job = computed(() => ({ kinds: store.bed.map(modelOf), lang: lang.value, line: t('shareLine', { n: num(n.value) }, n.value), nick: named.value ? store.nick : '' }));
 let last = 0;
 function drop() { last += 1; if (url.value) URL.revokeObjectURL(url.value); url.value = ''; file.value = null; bad.value = false; }
 // The preview is the very file that will be sent. Only the latest request counts.

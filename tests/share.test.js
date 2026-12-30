@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { canSend, send } from '../src/services/shareImage.js';
-import { messages } from '../src/i18n/messages.js';
+import viFile from '../src/i18n/vi.js'; import enFile from '../src/i18n/en.js';
+const messages = { vi: viFile.messages, en: enFile.messages };
 
 const file = new File(['x'], 'lacquanlen.jpg', { type: 'image/jpeg' });
 const phone = (share, can = true) => ({ share: vi.fn(share), canShare: vi.fn(() => can) });

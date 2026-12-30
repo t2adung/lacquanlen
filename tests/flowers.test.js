@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { levelOf, isOpen, progress, plantFlower, migrate, modelOf } from '../src/services/flowers.js';
 import { FLOWERS } from '../src/services/gardenField.js';
-import { messages } from '../src/i18n/messages.js';
+import viFile from '../src/i18n/vi.js'; import enFile from '../src/i18n/en.js';
 import bundled from '../server/config.json';
+const messages = { vi: viFile.messages, en: enFile.messages };
 
 const list = bundled.flowers, sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
 const tally = (s) => { const o = {}; [...s.past.map((p) => p.bed), s.bed].flat().forEach((id) => { o[id] = (o[id] || 0) + 1; }); return o; };

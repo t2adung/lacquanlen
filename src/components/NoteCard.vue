@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { store, ui } from '../store.js';
 import { notes } from '../services/config.js';
 import Sheet from './Sheet.vue'; import star from '../assets/star0.webp';
-const all = computed(() => notes(store.lang)), note = computed(() => all.value[store.note % all.value.length]);
+const all = computed(() => notes()), note = computed(() => all.value[store.note % all.value.length]);
 </script>
 <template>
   <Sheet center class="note" :label="$t('noteCard')" @close="ui.note = false">

@@ -4,7 +4,7 @@ const tag = String(1000 + Math.floor(Math.random() * 9000)); // the same digits 
 <script setup>
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { store, start, go } from '../store.js'; import { checkName, checkNickname, makeNick } from '../services/nickname.js'; import { lists } from '../i18n/lists.js';
+import { store, start, go } from '../store.js'; import { checkName, checkNickname, makeNick } from '../services/nickname.js'; import { lists } from '../i18n/index.js';
 import LogoMark from '../components/LogoMark.vue'; import LangSwitch from '../components/LangSwitch.vue'; import TopBar from '../components/TopBar.vue'; import phone from '../assets/garden-phone.webp'; import web from '../assets/garden-web.webp';
 const { t } = useI18n(), first = !store.ready, name = ref(store.name), nick = ref(store.nick), n = ref(Math.floor(Math.random() * 8));
 const badName = computed(() => checkName(name.value)), badNick = computed(() => checkNickname(nick.value));
@@ -17,7 +17,7 @@ let own = !first;
 const follow = () => { if (!own) nick.value = name.value.trim() ? makeNick(name.value, tag) : ''; };
 watch(name, follow);
 function typed(e) { if (first) own = !!e.target.value.trim(); }
-function suggest() { const l = lists[store.lang].names; name.value = l[n.value++ % l.length]; }
+function suggest() { const l = lists.value.names; name.value = l[n.value++ % l.length]; }
 function save() { if (ok.value) { start(name.value, nick.value); go(first ? 'home' : 'me'); } }
 </script>
 <template>

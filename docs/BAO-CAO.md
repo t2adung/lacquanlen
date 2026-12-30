@@ -18,7 +18,7 @@ TRANG THAI: ĐANG LÀM
 - **Vườn ở cỡ 1024×768:** 27 trên 28 bông thấy được; các cỡ khác đã đo đều đủ.
 
 ## Cần chủ dự án làm
-- **Duyệt sửa `CLAUDE.md`:** file còn ghi khóa `lacquan.v1` và `garden3d.js`. Đề xuất: `lacquan.v2` (tự chuyển từ `lacquan.v1`), thêm `flowers.js` là luật hoa lên cấp, bỏ nhắc `garden3d.js`.
+- **Duyệt sửa `CLAUDE.md`:** (1) khóa lưu là `lacquan.v2`, tự chuyển từ `lacquan.v1`; (2) thêm `flowers.js` là luật hoa lên cấp, bỏ nhắc `garden3d.js`; (3) thay dòng `messages.js`, `lists.js` bằng: `src/i18n/vi.js`, `en.js`: mọi câu chữ, mỗi ngôn ngữ một file, luôn đủ cả hai; `src/i18n/index.js`: tải và đổi ngôn ngữ; màn hình dùng `lang` (đang hiện), không dùng `store.lang` (đã lưu); số hạt, số bông viết qua `$n()`.
 - **Trả lời 2 câu:** Trang chủ dùng ảnh tĩnh có được không? Có bỏ quảng cáo ở "Thả nỗi lo" không?
 - **Thử trên điện thoại thật:** máy chạy vẽ 3D bằng CPU nên chưa đo được độ mượt; Safari và Firefox chưa thử.
 - **Câu hỏi về 1.11:** khi có tên miền, có in địa chỉ web lên ảnh chia sẻ không? Nickname bắt buộc bắt đầu bằng chữ có được không?

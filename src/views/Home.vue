@@ -1,7 +1,7 @@
 <script setup>
 import { onMounted, onUnmounted, watch } from 'vue';
 import { store, ui, go } from '../store.js';
-import { notes } from '../services/config.js';
+import { notes } from '../services/config.js'; import { lang } from '../i18n/index.js';
 import LogoMark from '../components/LogoMark.vue'; import Icon from '../components/Icon.vue'; import Seed from '../components/Seed.vue'; import LangSwitch from '../components/LangSwitch.vue';
 import phone from '../assets/garden-phone.webp'; import web from '../assets/garden-web.webp'; import jar from '../assets/jar-tile.webp'; import bub from '../assets/bubbles-tile.webp'; import whe from '../assets/wheel-tile.webp';
 const games = [['jar', jar, 'jar', 'sand'], ['let-go', bub, 'letgo', 'sky'], ['wheel', whe, 'wheel', 'lilac']];
@@ -9,7 +9,7 @@ const games = [['jar', jar, 'jar', 'sand'], ['let-go', bub, 'letgo', 'sky'], ['w
 // It follows wallet.day, because the new day may begin just after this screen opens, or while it stays open past midnight.
 let late = 0;
 watch(() => store.wallet.day, (d) => {
-  if (store.noteDay && store.noteDay !== d) { clearTimeout(late); late = setTimeout(() => { if (!ui.gift && !ui.note) { store.note = (store.note + 1) % notes(store.lang).length; ui.note = true; } }, 3400); }
+  if (store.noteDay && store.noteDay !== d) { clearTimeout(late); late = setTimeout(() => { if (!ui.gift && !ui.note) { store.note = (store.note + 1) % notes().length; ui.note = true; } }, 3400); }
   store.noteDay = d;
 }, { immediate: true });
 onUnmounted(() => clearTimeout(late));
@@ -23,9 +23,9 @@ onUnmounted(() => drop(wait));
   <div class="home">
     <div class="hero"><picture><source media="(min-width:900px),(min-width:600px) and (max-height:900px)" :srcset="web"><img :src="phone" alt=""></picture>
       <div class="frame">
-        <div class="brand"><h1><LogoMark /></h1><p :key="store.lang" class="slogan">{{ $t('slogan') }}</p></div>
+        <div class="brand"><h1><LogoMark /></h1><p :key="lang" class="slogan">{{ $t('slogan') }}</p></div>
         <div class="corner on-phone"><button class="round white" :aria-label="$t('alerts')" @click="go('alerts')"><Icon name="bell" /></button></div>
-        <div class="corner on-web"><button class="pill" :aria-label="$t('seedsN', { n: store.wallet.seeds }, store.wallet.seeds)" @click="go('seeds')"><Seed />{{ $t('seedsShort', { n: store.wallet.seeds }, store.wallet.seeds) }}</button><LangSwitch short /></div>
+        <div class="corner on-web"><button class="pill" :aria-label="$t('seedsN', { n: $n(store.wallet.seeds) }, store.wallet.seeds)" @click="go('seeds')"><Seed />{{ $t('seedsShort', { n: $n(store.wallet.seeds) }, store.wallet.seeds) }}</button><LangSwitch short /></div>
       </div>
       <button class="enter" data-main @click="go('garden')">{{ $t('enterGarden') }}</button>
     </div>

@@ -1,7 +1,8 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { createI18n } from 'vue-i18n';
-import { messages } from '../src/i18n/messages.js';
+import viFile from '../src/i18n/vi.js'; import enFile from '../src/i18n/en.js';
 import { meadow } from '../src/services/gardenField.js';
+const messages = { vi: viFile.messages, en: enFile.messages };
 
 let marks, stage;
 beforeAll(async () => { // the screen file also loads the store, which looks for a browser

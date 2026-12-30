@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { checkName, checkNickname, cleanName, makeNick, splitNames } from '../src/services/nickname.js';
-import { lists } from '../src/i18n/lists.js';
+import viFile from '../src/i18n/vi.js'; import enFile from '../src/i18n/en.js';
+const lists = { vi: viFile.lists, en: enFile.lists };
 
 const all = (check, list, code) => { for (const n of list) expect(check(n), JSON.stringify(n)).toBe(code); };
 describe('display name', () => {

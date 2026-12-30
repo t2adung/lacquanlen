@@ -8,7 +8,7 @@ import glass from '../assets/jar.webp'; import s0 from '../assets/star0.webp'; i
 const { t } = useI18n(), src = [s0, s1, s2, s3, s4], cols = [24, 65, 106, 147, 184];
 const said = ref(''), now = ref(null), shakes = ref(0), fresh = ref(''), input = ref(null);
 const stars = computed(() => store.jar.slice(-25).map((n, i) => { const r = Math.floor(i / 5), c = i % 5; return { k: n.d, src: src[(i * 3 + r) % 5], style: { left: `calc(${cols[c] + (r % 2 ? 4 : -2)} * var(--u))`, top: `calc(${268 - r * 37 - (c % 2) * 6} * var(--u))`, '--r': `${(i * 47) % 50 - 25}deg` } }; }));
-const label = computed(() => said.value || (now.value ? tellDate(now.value.d, store.lang) : t('jarYours')));
+const label = computed(() => said.value || (now.value ? tellDate(now.value.d) : t('jarYours')));
 const text = computed(() => now.value?.t || t(store.jar.length ? 'jarHint' : 'jarNone'));
 function drop() {
   const x = ui.draft.jar.trim();
