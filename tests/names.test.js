@@ -50,6 +50,9 @@ describe('saved names', () => {
   it('moves what an older tab writes', async () => {
     disk.set('lacquan.v2', JSON.stringify({ ...v2, name: 'Mây Nhỏ', nick: 'maynho' })); const { store } = await open();
     disk.set('lacquan.v2', JSON.stringify({ ...v2, nick: 'Đỗ An', tag: '1234' })); hear({ key: 'lacquan.v2' }); expect(store).toMatchObject({ name: 'Đỗ An', nick: 'doan' }); expect(store).not.toHaveProperty('tag');
+    // The older app keeps `name` without knowing it: after a rename there, and after wiping and signing up again there.
+    for (const [nick, tag, name, id] of [['Đỗ An', '5678', 'Đỗ An', 'doan'], ['Bơ', '4321', 'Bơ', 'bo4321']]) { disk.set('lacquan.v2', JSON.stringify({ ...v2, name: 'Mây Nhỏ', nick, tag })); hear({ key: 'lacquan.v2' }); expect(store).toMatchObject({ name, nick: id }); }
+    disk.set('lacquan.v2', JSON.stringify({ ...v2, name: 'Mây Nhỏ', nick: 'maynho', tag: '' })); hear({ key: 'lacquan.v2' }); expect(store).toMatchObject({ name: 'Mây Nhỏ', nick: 'maynho' });
   });
   it('signs up with both names, stored clean', async () => { const { store, start } = await open(); start('  Mây  Nhỏ ', '@MayNho'); expect(store).toMatchObject({ name: 'Mây Nhỏ', nick: 'maynho', ready: true }); });
 });

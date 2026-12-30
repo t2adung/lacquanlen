@@ -3,7 +3,7 @@ import { computed, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { store, go, toast } from '../store.js'; import { modelOf } from '../services/flowers.js'; import { shareImage, canSend, send } from '../services/shareImage.js';
 import TopBar from '../components/TopBar.vue';
-const { t } = useI18n(), named = ref(false), file = ref(null), url = ref(''), bad = ref(false), busy = ref(false);
+const { t } = useI18n(), named = ref(false), file = ref(null), url = ref(''), bad = ref(false), busy = ref(false), flip = ref(null);
 const n = computed(() => store.bed.length), can = computed(() => canSend(file.value || undefined));
 const job = computed(() => ({ kinds: store.bed.map(modelOf), lang: store.lang, line: t('shareLine', { n: n.value }, n.value), nick: named.value ? store.nick : '' }));
 let last = 0;
@@ -22,9 +22,11 @@ async function share() {
   if (said) toast(t(said));
 }
 function savePic() {
-  if (!file.value) return;
+  if (busy.value || !file.value) return;
   Object.assign(document.createElement('a'), { href: url.value, download: file.value.name }).click(); toast(t('saving'));
 }
+// The button goes away once pressed, so the keyboard moves to the switch above it.
+function again() { flip.value?.focus(); make(); }
 </script>
 <template>
   <div class="page slim fit"><TopBar :title="$t('share')" back="me" />
@@ -32,13 +34,13 @@ function savePic() {
     <div v-else class="duo give">
       <div class="pic"><div>
         <img v-if="url" :src="url" :alt="$t('sharePic')">
-        <p v-else role="status">{{ $t(bad ? 'shareBad' : 'shareWait') }}</p>
-        <button v-if="bad" class="sec small" @click="make">{{ $t('retry') }}</button>
+        <p v-else aria-hidden="true">{{ $t(bad ? 'shareBad' : 'shareWait') }}</p>
+        <button v-if="bad" class="sec small" @click="again">{{ $t('retry') }}</button>
       </div></div>
-      <div class="col">
-        <button class="flip" role="switch" :aria-checked="named" @click="named = !named"><span>{{ $t('showNick') }}</span><i class="switch" /></button>
-        <button v-if="can" class="pri" data-main :disabled="!file || busy" @click="share">{{ $t('shareGo') }}</button>
-        <button :class="can ? 'sec' : 'pri'" :data-main="can ? null : ''" :disabled="!file || busy" @click="savePic">{{ $t('savePic') }}</button>
+      <div class="col"><span class="unseen" role="status">{{ $t(bad ? 'shareBad' : url ? 'sharePic' : 'shareWait') }}</span>
+        <button ref="flip" class="flip" role="switch" :aria-checked="named" @click="named = !named"><span>{{ $t('showNick') }}</span><i class="switch" /></button>
+        <button v-if="can" class="pri" data-main :disabled="!file" :aria-disabled="busy || null" @click="share">{{ $t('shareGo') }}</button>
+        <button :class="can ? 'sec' : 'pri'" :data-main="can ? null : ''" :disabled="!file" :aria-disabled="busy || null" @click="savePic">{{ $t('savePic') }}</button>
         <p v-if="!can" class="fine">{{ $t('shareNo') }}</p>
         <p class="fine">{{ $t('shareSafe') }}</p>
       </div>

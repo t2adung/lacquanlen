@@ -41,6 +41,7 @@ export function makeNick(name, tag) {
 export function splitNames({ tag, ...s }) {
   if (!s.ready) return { ...s, name: '', nick: '' };
   const text = (v) => (typeof v === 'string' ? v : ''), was = text(s.nick);
-  const name = [text(s.name), was].find((n) => !checkName(n)) || '', nick = checkNickname(was) ? makeNick(name || was, tag) : cleanNick(was);
+  // A four-digit tag means an older app has just set this name, so it wins over the `name` that app carried along unread.
+  const name = (/^\d{4}$/.test(tag) ? [was, text(s.name)] : [text(s.name), was]).find((n) => !checkName(n)) || '', nick = checkNickname(was) ? makeNick(name || was, tag) : cleanNick(was);
   return { ...s, name: cleanName(name) || nick, nick };
 }
