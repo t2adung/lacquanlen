@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>10 loài hoa và cách mở</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#24332d}a:hover{color:#4b7060}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1120px; box-sizing: border-box; padding: 56px 64px; background: #f6f8f6; color: #24332d; font-family: Lexend, sans-serif; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 48px">
+<div>
+<h1 style="margin: 0; font-weight: 600; font-size: 44px; line-height: 1.15; letter-spacing: -0.8px">Mỗi việc tốt nở một bông hoa</h1>
+<p style="margin: 12px 0 0; font-size: 19px; line-height: 1.5; color: #53625b">Trồng đủ số bông của loài này thì mở được loài kế tiếp.</p>
+</div>
+<div style="flex: none; display: flex; align-items: center; gap: 14px; background: #e8f0e7; border-radius: 28px; padding: 12px 24px 12px 16px">
+<img alt="" src="/_blob/1580adedabc131bdb617671fa3b365ed" width="64" height="64">
+<div style="font-weight: 500; font-size: 17px; line-height: 1.4">10 bông cúc trắng<br><span style="font-weight: 400; color: #46564e">mở ra oải hương</span></div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 20px">
+<sc-for list="{{flowers}}" as="f" hint-placeholder-count="10">
+<div style="display: flex; flex-direction: column">
+<div style="position: relative; height: 212px; border-radius: 28px; background: {{f.bg}}; overflow: hidden; display: flex; justify-content: center; align-items: flex-end">
+<img alt="{{f.name}}" src="{{f.src}}" style="width: 200px; height: 200px; display: block">
+<div style="position: absolute; left: 14px; top: 14px; min-width: 34px; height: 34px; box-sizing: border-box; border-radius: 17px; background: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px">{{f.level}}</div>
+</div>
+<div style="margin-top: 14px; font-weight: 600; font-size: 20px; line-height: 1.25">{{f.name}}</div>
+<div style="margin-top: 5px; min-height: 44px; font-size: 15px; line-height: 1.45; color: #46564e">{{f.how}}</div>
+<div style="margin-top: 5px; font-size: 14px; line-height: 1.45; color: #53625b">{{f.total}}</div>
+</div>
+</sc-for>
+</div>
+<div style="margin-top: auto; border-top: 1px solid #d9e2db; padding-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; font-size: 16px; line-height: 1.5">
+<div><div style="font-weight: 600">Trồng lại thoải mái</div><div style="margin-top: 4px; color: #53625b">Loài đã mở thì trồng thêm bao nhiêu bông cũng được.</div></div>
+<div><div style="font-weight: 600">Mỗi bông cần 1 hạt giống</div><div style="margin-top: 4px; color: #53625b">Có 5 hạt miễn phí mỗi ngày, chơi thêm thì có thêm hạt.</div></div>
+<div><div style="font-weight: 600">Không bao giờ tụt cấp</div><div style="margin-top: 4px; color: #53625b">Nghỉ vài hôm, hoa vẫn còn nguyên trong vườn.</div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1120}}'>
+class Component extends DCLogic {
+renderVals() {
+const b = (id) => '/_blob/' + id;
+const list = [
+['Cúc trắng', b('1580adedabc131bdb617671fa3b365ed'), '#dcebd9'],
+['Oải hương', b('a22061ae28a1dd45556f9650de2ee0b2'), '#efebf7'],
+['Cosmos hồng', b('617deae234e6a3496eab989240a173c6'), '#f8e9ec'],
+['Tulip cam', b('2530a23a2adecf8bc32eae5899e45235'), '#fbeae1'],
+['Mao lương mơ', b('d6e78e58f13a5148dae10d3f50d71530'), '#e6eff5'],
+['Phong quỳ xanh', b('64f0ad3e0451307f8229e5cb67e6456d'), '#fbf3dc'],
+['Cosmos tím', b('18375bdb4b5a6884f35925e3e75e724d'), '#e8f0e7'],
+['Tulip vàng', b('a965638636cdf49597f8a565d361ee12'), '#e3edf4'],
+['Mao lương hồng', b('36043b25e361b3cac3915016113fcabf'), '#eaf1e6'],
+['Phong quỳ san hô', b('05814650232745626b883da1d40b7aa7'), '#f1ecf8']
+];
+return {
+flowers: list.map(([name, src, bg], i) => ({
+name, src, bg, level: i + 1,
+how: i ? 'Mở khi đủ ' + i * 10 + ' bông ' + list[i - 1][0].charAt(0).toLowerCase() + list[i - 1][0].slice(1) : 'Có ngay từ đầu',
+total: i ? 'Tổng cộng ' + 5 * i * (i + 1) + ' việc tốt' : 'Trồng bông đầu tiên hôm nay'
+}))
+};
+}
+}
+</script>
+</body>
+</html>

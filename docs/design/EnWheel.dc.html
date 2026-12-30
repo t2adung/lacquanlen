@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fun wheel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Lexend:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#24332d}a:hover{color:#4b7060}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #4b7060;outline-offset:3px}
+input::placeholder{color:#66756d;opacity:1}
+@keyframes mo{from{transform:scale(.7);opacity:0}70%{transform:scale(1.06)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f7f6fa; color: #24332d; font-family: Lexend, sans-serif; display: flex; flex-direction: column; position: relative; overflow: hidden">
+<div style="flex: 1; min-height: 0; padding: 16px 24px 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="height: 44px; flex: none; display: flex; align-items: center; gap: 6px">
+<a href="EnExplore.dc.html" aria-label="Back" style="width: 44px; height: 44px; margin-left: -12px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<h1 style="margin: 0; flex: 1; font-weight: 500; font-size: 20px; line-height: 1.2">Fun wheel</h1>
+<a href="EnSeeds.dc.html" aria-label="{{seeds}} seeds" style="height: 44px; padding: 0 14px 0 10px; border-radius: 22px; background: rgba(255, 255, 255, .85); display: flex; align-items: center; gap: 6px; font-weight: 500; font-size: 15px; text-decoration: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 32 32" style="flex: none"><path d="M16 14c-6.500 0-9.500 4-9.500 8.500S10.500 30 16 30s9.500-3 9.500-7.500S22.500 14 16 14z" fill="#c98f55"></path><path d="M11.500 20.500c.6-1.700 1.800-2.700 3.300-3.100" stroke="#f3dcbf" stroke-width="2" stroke-linecap="round" fill="none"></path><path d="M16 15c0-7 3.500-11 11-12 .2 7-3.500 12-11 12z" fill="#7fa873"></path><path d="M16 15c0-5-2.800-8-8.500-8.800C7.500 11.500 10.500 15 16 15z" fill="#5f8f5b"></path></svg>{{seeds}}</a></div>
+<div style="width: 342px; height: 358px; flex: none; position: relative">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 16px; width: 342px; height: 342px; box-sizing: border-box; border: 14px solid #ffffff; border-radius: 50%; box-shadow: 0 10px 30px rgba(60, 50, 90, .13); background: conic-gradient(from -22.5deg, #f3c1ba 0 45deg, #f5e5b8 45deg 90deg, #b9d4e6 90deg 135deg, #cfc4e8 135deg 180deg, #f3c1ba 180deg 225deg, #f5e5b8 225deg 270deg, #b9d4e6 270deg 315deg, #cfc4e8 315deg 360deg); transform: rotate({{angle}}deg); transition: transform {{dur}}ms cubic-bezier(.12,.7,.1,1)">
+<sc-for list="{{slices}}" as="s" hint-placeholder-count="8">
+<div style="position: absolute; left: 112px; top: 142px; width: 90px; height: 30px; display: flex; align-items: center; justify-content: center; color: #24332d; font: 500 22px/1 Lexend, sans-serif; transform: rotate({{s.a}}deg) translateY(-112px)">{{s.short}}</div>
+</sc-for>
+</div>
+<svg aria-hidden="true" width="30" height="34" viewBox="0 0 30 34" style="position: absolute; left: 156px; top: 0"><path d="M5 5h20L15 28z" fill="#2f4a3f" stroke="#2f4a3f" stroke-width="6" stroke-linejoin="round"></path></svg>
+<div aria-hidden="true" style="position: absolute; left: 143px; top: 159px; width: 56px; height: 56px; border-radius: 50%; background: #ffffff; box-shadow: 0 4px 12px rgba(60, 50, 90, .16)"></div>
+</div>
+<div aria-live="polite" style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 8px">
+<div style="font-size: 14px; color: #53625b">{{label}}</div>
+<div style="font-weight: 500; font-size: 26px; line-height: 1.25; letter-spacing: -0.3px; text-wrap: balance; animation: {{pop}} .6s ease-out">{{task}}</div>
+<div style="font-size: 15px; line-height: 1.45; color: #53625b">{{hint}}</div>
+</div>
+<div style="flex: none; display: flex; gap: 10px">
+<sc-if value="{{claim}}" hint-placeholder-val="{{ false }}"><button onClick="{{finish}}" style="height: 52px; flex: none; box-sizing: border-box; border: 1px solid #9fb0a5; border-radius: 26px; background: #ffffff; color: #24332d; font: 500 16px Lexend, sans-serif; cursor: pointer; flex: 1; padding: 0; display: flex; align-items: center; justify-content: center; gap: 6px; background: #e8f0e7">Done +2 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 32 32" style="flex: none"><path d="M16 14c-6.500 0-9.500 4-9.500 8.500S10.500 30 16 30s9.500-3 9.500-7.500S22.500 14 16 14z" fill="#c98f55"></path><path d="M11.500 20.500c.6-1.700 1.800-2.700 3.300-3.100" stroke="#f3dcbf" stroke-width="2" stroke-linecap="round" fill="none"></path><path d="M16 15c0-7 3.500-11 11-12 .2 7-3.500 12-11 12z" fill="#7fa873"></path><path d="M16 15c0-5-2.800-8-8.500-8.800C7.500 11.500 10.500 15 16 15z" fill="#5f8f5b"></path></svg></button></sc-if>
+<button onClick="{{spin}}" style="height: 52px; flex: none; border: 0; border-radius: 26px; background: #2f4a3f; color: #ffffff; font: 500 16px Lexend, sans-serif; cursor: pointer; flex: 1; padding: 0; display: flex; align-items: center; justify-content: center; gap: 6px">Spin −1 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 32 32" style="flex: none"><path d="M16 14c-6.500 0-9.500 4-9.500 8.500S10.500 30 16 30s9.500-3 9.500-7.500S22.500 14 16 14z" fill="#c98f55"></path><path d="M11.500 20.500c.6-1.700 1.800-2.700 3.300-3.100" stroke="#f3dcbf" stroke-width="2" stroke-linecap="round" fill="none"></path><path d="M16 15c0-7 3.500-11 11-12 .2 7-3.500 12-11 12z" fill="#7fa873"></path><path d="M16 15c0-5-2.800-8-8.500-8.800C7.500 11.500 10.500 15 16 15z" fill="#5f8f5b"></path></svg></button>
+</div>
+</div>
+<div style="height: 66px; flex: none; border-top: 1px solid #d9e2db; box-sizing: border-box; background: #ffffff; display: flex; align-items: center; justify-content: center"><div style="width: 320px; height: 50px; box-sizing: border-box; border: 1px dashed #87938c; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #53625b">Google ad 320 × 50</div></div>
+<nav aria-label="Main menu" style="height: 64px; flex: none; box-sizing: border-box; border-top: 1px solid #d9e2db; background: #ffffff; padding: 0 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+<a href="EnHome.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 12px; font-weight: 400; color: #53625b"><span style="width: 52px; height: 28px; border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"></path></svg></span>Home</a>
+<a href="EnExplore.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 12px; font-weight: 500; color: #2f4a3f"><span style="width: 52px; height: 28px; border-radius: 14px; background: #dfebdf; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.500" height="6.500" rx="2"></rect><rect x="13.500" y="4" width="6.500" height="6.500" rx="2"></rect><rect x="4" y="13.500" width="6.500" height="6.500" rx="2"></rect><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="2"></rect></svg></span>Explore</a>
+<a href="EnFamily.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 12px; font-weight: 400; color: #53625b"><span style="width: 52px; height: 28px; border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.500" r="3.500"></circle><path d="M3 19.500c0-3.300 2.600-5.500 6-5.500s6 2.200 6 5.500M16 5.300a3.500 3.500 0 0 1 0 6.400M17.500 14.400c2.100.7 3.500 2.500 3.500 5.100"></path></svg></span>Friends</a>
+<a href="EnMe.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 12px; font-weight: 400; color: #53625b"><span style="width: 52px; height: 28px; border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.500" r="4"></circle><path d="M4.500 20c0-3.600 3.200-6 7.500-6s7.500 2.400 7.500 6"></path></svg></span>Me</a>
+</nav>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; z-index: 5; inset: 0; background: rgba(36, 51, 45, .42); display: flex; align-items: flex-end">
+<div role="dialog" aria-modal="true" aria-label="Out of seeds" style="width: 100%; box-sizing: border-box; background: #ffffff; border-radius: 30px 30px 0 0; padding: 26px 24px 26px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px">
+<svg aria-hidden="true" width="76" height="76" viewBox="0 0 32 32" style="flex: none"><path d="M16 14c-6.500 0-9.500 4-9.500 8.500S10.500 30 16 30s9.500-3 9.500-7.500S22.500 14 16 14z" fill="#c98f55"></path><path d="M11.500 20.500c.6-1.700 1.800-2.700 3.300-3.100" stroke="#f3dcbf" stroke-width="2" stroke-linecap="round" fill="none"></path><path d="M16 15c0-7 3.500-11 11-12 .2 7-3.500 12-11 12z" fill="#7fa873"></path><path d="M16 15c0-5-2.800-8-8.500-8.800C7.500 11.500 10.500 15 16 15z" fill="#5f8f5b"></path></svg>
+<div style="font-weight: 500; font-size: 22px; line-height: 1.3; text-wrap: balance">You’re out of seeds</div>
+<div style="font-size: 15px; line-height: 1.5; color: #53625b; text-wrap: balance">You get 5 free seeds tomorrow morning. To keep playing now, pick one.</div>
+<div style="width: 100%; margin-top: 10px; display: flex; flex-direction: column; gap: 10px"><button onClick="{{watch}}" style="height: 52px; flex: none; border: 0; border-radius: 26px; background: #2f4a3f; color: #ffffff; font: 500 16px Lexend, sans-serif; cursor: pointer; ">Watch a 30-second ad for 5 seeds</button><a href="EnJar.dc.html" style="height: 52px; box-sizing: border-box; border: 1px solid #9fb0a5; border-radius: 26px; display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 16px; text-decoration: none">Save a good thing for 1 seed</a><button onClick="{{later}}" style="height: 44px; border: 0; background: transparent; color: #53625b; font: 500 15px Lexend, sans-serif; cursor: pointer">Tomorrow is fine</button></div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { angle: 0, pick: 0, spinning: false, done: false, got: false, dur: 0, seeds: 3, empty: false }; }
+componentWillUnmount() { clearTimeout(this.timer); }
+renderVals() {
+const items = [
+['Do your worst dance', 'The worse it is, the louder the cheers.'],
+['Draw a cat with your other hand', 'Name it and show everyone.'],
+['Compliment someone near you', 'Be specific and look them in the eye.'],
+['Sing one line like a robot', 'Any song, as long as it buzzes.'],
+['Stand like a superhero', 'Hold it for 20 seconds. No laughing.'],
+['Find 3 yellow things', 'First one done picks the snack.'],
+['Tell your funniest story this week', 'Listeners must ask a question.'],
+['Walk like a rewinding movie', 'Clear some space first.']];
+const s = this.state, idle = !s.done && !s.spinning;
+return {
+angle: s.angle, dur: s.dur, seeds: s.seeds, empty: s.empty, slices: items.map((t, i) => ({ short: '?', a: i * 45 })), pop: s.done && !s.spinning ? 'mo' : 'none',
+label: idle ? '8 secret challenges' : s.spinning ? 'Spinning' : 'Two-minute challenge',
+task: idle ? 'Spin for a surprise' : s.spinning ? 'Here it comes' : items[s.pick][0],
+hint: idle ? 'Whatever comes up, you do. Just two minutes' : s.spinning ? 'Whatever it lands on, you do.' : s.got ? 'Nice one! You earned 2 seeds.' : items[s.pick][1],
+claim: s.done && !s.spinning && !s.got, finish: () => this.setState({ got: true, seeds: s.seeds + 2 }),
+later: () => this.setState({ empty: false }), watch: () => this.setState({ empty: false, seeds: s.seeds + 5 }),
+spin: () => {
+if (this.state.spinning) return;
+if (this.state.seeds < 1) { this.setState({ empty: true }); return; }
+const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, pick = (this.state.pick + 1 + Math.floor(Math.random() * 7)) % 8;
+const now = this.state.angle, angle = now - (now % 360) + 1440 + (360 - pick * 45) % 360, dur = still ? 0 : 3200;
+this.setState({ angle, dur, pick, spinning: true, got: false, seeds: this.state.seeds - 1 });
+this.timer = setTimeout(() => this.setState({ spinning: false, done: true }), dur + 50);
+}
+};
+}
+}
+</script>
+</body>
+</html>

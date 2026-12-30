@@ -1,0 +1,40 @@
+// Đọc content/noi-dung-duyet.xlsx, chỉ lấy dòng "Duyệt", ghi server/config.json.
+// Dùng: npm run content   |   npm run content -- --all  (lấy cả dòng chờ duyệt, chỉ để xem thử)
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import ExcelJS from 'exceljs';
+import { checkConfig } from '../src/services/checkConfig.js';
+
+const all = process.argv.includes('--all'), out = new URL('../server/config.json', import.meta.url);
+const file = process.argv.slice(2).find((a) => a.endsWith('.xlsx')) || new URL('../content/noi-dung-duyet.xlsx', import.meta.url).pathname;
+const book = new ExcelJS.Workbook();
+await book.xlsx.readFile(file);
+
+const text = (v) => { const x = v && typeof v === 'object' ? (v.richText ? v.richText.map((t) => t.text).join('') : v.result ?? v.text ?? '') : v; return typeof x === 'string' ? x.trim() : x ?? ''; };
+function read(name) {
+  const ws = book.getWorksheet(name), heads = [], rows = [];
+  if (!ws) throw new Error(`Thiếu sheet "${name}"`);
+  ws.getRow(4).eachCell((c, i) => { heads[i] = text(c.value); });
+  ws.eachRow((r, n) => {
+    if (n < 5) return;
+    const o = {}; heads.forEach((h, i) => { o[h] = text(r.getCell(i).value); });
+    if (o['Mã'] && (o['Trạng thái'] === 'Duyệt' || (all && o['Trạng thái'] !== 'Bỏ'))) rows.push(o);
+  });
+  return rows;
+}
+const num = (o, k) => { const n = Number(o[k]); if (o[k] === '' || !Number.isInteger(n) || n < 0) throw new Error(`${o['Mã']}: "${k}" phải là số nguyên từ 0 trở lên`); return n; };
+const old = JSON.parse(readFileSync(out, 'utf8'));
+const keep = (rows, prev, what) => { if (rows.length) return rows; console.log(`- ${what}: chưa có dòng nào "Duyệt", giữ nội dung cũ`); return prev; };
+
+const next = {
+  quotes: keep(read('Trich dan').map((o) => ({ id: o['Mã'], topic: o['Chủ đề'], vi: o['Tiếng Việt'], en: o['Tiếng Anh (nguyên văn)'], ...(o['Tác giả'] ? { by: o['Tác giả'], work: o['Tác phẩm'], part: o['Chương'] } : {}) })), old.quotes, 'Trích dẫn'),
+  flowers: keep(read('Hoa').map((o) => ({ id: o['Mã'], level: num(o, 'Cấp'), vi: o['Tên tiếng Việt'], en: o['Tên tiếng Anh'], need: o['Số bông cần để lên cấp'] === '' ? null : num(o, 'Số bông cần để lên cấp'), price: num(o, 'Hạt giống mỗi bông') })), old.flowers, 'Hoa'),
+  challenges: keep(read('Thu thach').map((o) => ({ id: o['Mã'], group: o['Nhóm'], vi: [o['Thử thách (tiếng Việt)'], o['Gợi ý (tiếng Việt)']], en: [o['Thử thách (tiếng Anh)'], o['Gợi ý (tiếng Anh)']], who: { 'Một mình': 'alone', 'Cùng người khác': 'together' }[o['Làm với ai']] || 'any', quiet: o['Độ ồn'] === 'Yên lặng', minutes: num(o, 'Số phút') })), old.challenges, 'Thử thách'),
+  economy: { ...old.economy, ...Object.fromEntries(read('Luat hat giong').map((o) => [o['Mã'], num(o, 'Giá trị')])) },
+};
+const version = createHash('sha256').update(JSON.stringify(next)).digest('hex').slice(0, 12);
+const config = { schema: 1, version, ...next };
+const bad = checkConfig(config);
+if (bad) throw new Error(`Nội dung chưa hợp lệ: ${bad}`);
+writeFileSync(out, `${JSON.stringify(config, null, 1)}\n`);
+console.log(`Xong. Phiên bản ${version}: ${config.quotes.length} câu, ${config.flowers.length} loài hoa, ${config.challenges.length} thử thách.`);

@@ -1,0 +1,61 @@
+<script setup>
+import { computed, onMounted, onUnmounted } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { store, ui, go, newDay, toast, watchAd } from './store.js';
+import { RULES } from './services/economy.js';
+import { player, finish } from './services/ads.js';
+import { notes } from './services/config.js';
+import GardenScene from './components/GardenScene.vue'; import AdSlot from './components/AdSlot.vue'; import Sheet from './components/Sheet.vue'; import Seed from './components/Seed.vue'; import Icon from './components/Icon.vue'; import NoteCard from './components/NoteCard.vue';
+import Home from './views/Home.vue'; import Explore from './views/Explore.vue'; import Garden from './views/Garden.vue'; import Jar from './views/Jar.vue'; import LetGo from './views/LetGo.vue'; import Wheel from './views/Wheel.vue'; import Seeds from './views/Seeds.vue'; import Friends from './views/Friends.vue'; import Me from './views/Me.vue'; import Alerts from './views/Alerts.vue'; import Nickname from './views/Nickname.vue'; import Rules from './views/Rules.vue'; import Backup from './views/Backup.vue';
+const { t } = useI18n();
+const views = { home: Home, explore: Explore, garden: Garden, jar: Jar, 'let-go': LetGo, wheel: Wheel, seeds: Seeds, friends: Friends, me: Me, alerts: Alerts, nickname: Nickname, rules: Rules, backup: Backup };
+const view = computed(() => (store.ready ? ui.view : 'nickname'));
+const tabs = [['home', 'home'], ['explore', 'explore'], ['friends', 'friends'], ['me', 'me']];
+const tab = computed(() => ({ home: 'home', friends: 'friends', me: 'me', alerts: 'me', nickname: 'me', rules: 'me', backup: 'me' })[view.value] || 'explore');
+const scenic = computed(() => view.value === 'home' || view.value === 'garden');
+
+async function adForSeeds() { const n = await watchAd(); ui.out = false; if (n) toast(t('got5')); }
+function notify(kind, body) { try { new Notification(t('brand'), { body, icon: './icon.svg', tag: kind }); } catch { /* not allowed here */ } }
+function tick() {
+  if (newDay()) toast(t('newDay'));
+  const a = store.alerts, now = new Date(), hm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`, day = store.wallet.day;
+  if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+  if (a.daily && hm === a.time && a.sent.daily !== day) { a.sent.daily = day; const n = notes(store.lang); notify('daily', n[now.getDate() % n.length][0]); }
+  if (a.rest && hm === '15:00' && a.sent.rest !== day) { a.sent.rest = day; notify('rest', t('eyeText')); }
+}
+let timer = 0;
+const seen = () => { if (!document.hidden) tick(); };
+onMounted(() => { tick(); timer = setInterval(tick, 20000); document.addEventListener('visibilitychange', seen); });
+onUnmounted(() => { clearInterval(timer); document.removeEventListener('visibilitychange', seen); });
+</script>
+<template>
+  <div class="app" :class="`v-${view}`">
+    <main class="stage">
+      <GardenScene v-if="scenic" :mode="view" />
+      <component :is="views[view]" />
+    </main>
+    <template v-if="store.ready && !ui.calm">
+      <AdSlot />
+      <nav :aria-label="$t('menu')"><div><button v-for="[id, icon] in tabs" :key="id" :aria-current="tab === id ? 'page' : null" @click="go(id)"><span><Icon :name="icon" /></span>{{ $t(id) }}</button></div></nav>
+    </template>
+
+    <Sheet v-if="ui.gift" :label="$t('giftLabel')" @close="ui.gift = false">
+      <Seed class="big pop" /><h2>{{ $t('giftTitle') }}</h2><p>{{ $t('giftText') }}</p>
+      <div class="stack"><button class="pri" @click="ui.gift = false; go('garden')">{{ $t('giftGo') }}</button></div>
+    </Sheet>
+    <Sheet v-if="ui.out" :label="$t('outTitle')" @close="ui.out = false">
+      <Seed class="big" /><h2>{{ $t('outTitle') }}</h2><p>{{ $t('outText') }}</p>
+      <div class="stack">
+        <button v-if="store.wallet.ads < RULES.adMax" class="pri" @click="adForSeeds">{{ $t('outAd') }}</button>
+        <button v-if="store.wallet.jar < RULES.jarMax" class="sec" @click="go('jar')">{{ $t('outJar') }}</button>
+        <button class="plain" @click="ui.out = false">{{ $t('tomorrow') }}</button>
+      </div>
+    </Sheet>
+    <NoteCard v-if="ui.note" />
+    <Sheet v-if="player.open" center :label="$t('sampleAd')" @close="finish(player.left <= 0)">
+      <div class="adplay"><small>{{ $t('sampleAd') }}</small><b>{{ player.left > 0 ? player.left : '✓' }}</b><p>{{ $t('sampleText') }}</p></div>
+      <div class="stack"><button class="pri" :disabled="player.left > 0" @click="finish(true)">{{ player.left > 0 ? $t('wait', { n: player.left }) : $t('claim') }}</button><button v-if="player.left > 0" class="plain" @click="finish(false)">{{ $t('skip') }}</button></div>
+    </Sheet>
+    <div class="toast" role="status"><span v-if="ui.toast">{{ ui.toast }}</span></div>
+  </div>
+</template>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hạt giống</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Lexend:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#24332d}a:hover{color:#4b7060}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #4b7060;outline-offset:3px}
+input::placeholder{color:#66756d;opacity:1}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f6f8f6; color: #24332d; font-family: Lexend, sans-serif; display: flex; flex-direction: column; position: relative; overflow: hidden">
+<div style="flex: 1; min-height: 0; padding: 16px 24px 12px; display: flex; flex-direction: column; gap: 12px">
+<div style="height: 44px; flex: none; display: flex; align-items: center; gap: 6px">
+<a href="KhamPha.dc.html" aria-label="Quay lại" style="width: 44px; height: 44px; margin-left: -12px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<h1 style="margin: 0; flex: 1; font-weight: 500; font-size: 20px; line-height: 1.2">Hạt giống</h1>
+</div>
+<div style="background: #e8f0e7; border-radius: 24px; padding: 18px 20px; display: flex; align-items: center; gap: 16px"><svg aria-hidden="true" width="52" height="52" viewBox="0 0 32 32" style="flex: none"><path d="M16 14c-6.500 0-9.500 4-9.500 8.500S10.500 30 16 30s9.500-3 9.500-7.500S22.500 14 16 14z" fill="#c98f55"></path><path d="M11.500 20.500c.6-1.700 1.800-2.700 3.300-3.100" stroke="#f3dcbf" stroke-width="2" stroke-linecap="round" fill="none"></path><path d="M16 15c0-7 3.500-11 11-12 .2 7-3.500 12-11 12z" fill="#7fa873"></path><path d="M16 15c0-5-2.800-8-8.500-8.800C7.500 11.500 10.500 15 16 15z" fill="#5f8f5b"></path></svg><div aria-live="polite"><div style="font-weight: 500; font-size: 26px; line-height: 1.2">{{seeds}} hạt</div><div style="margin-top: 2px; font-size: 14px; color: #46564e">Mỗi sáng có thêm 5 hạt miễn phí</div></div></div>
+<div>
+<a href="HuNiemVui.dc.html" style="height: 56px; width: 100%; box-sizing: border-box; padding: 0; border: 0; border-top: 1px solid #d9e2db; background: transparent; color: #24332d; font: 400 16px Lexend, sans-serif; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; height: 50px; border-top: 0; font-size: 15px; text-decoration: none"><span>Cất một điều vui vào hũ</span><b style="font-weight: 500">+1</b></a>
+<a href="VongQuay.dc.html" style="height: 56px; width: 100%; box-sizing: border-box; padding: 0; border: 0; border-top: 1px solid #d9e2db; background: transparent; color: #24332d; font: 400 16px Lexend, sans-serif; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; height: 50px; font-size: 15px; text-decoration: none"><span>Làm xong một thử thách</span><b style="font-weight: 500">+2</b></a>
+<button onClick="{{ask}}" style="height: 56px; width: 100%; box-sizing: border-box; padding: 0; border: 0; border-top: 1px solid #d9e2db; background: transparent; color: #24332d; font: 400 16px Lexend, sans-serif; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; height: 56px; font-size: 15px"><span>Xem một quảng cáo<span style="display: block; font-size: 12px; color: #53625b">{{left}}</span></span><b style="font-weight: 500">+5</b></button>
+</div>
+<h2 style="margin: 4px 0 0; font-weight: 500; font-size: 17px; line-height: 1.3">Đổi lấy hoa hiếm</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{rare}}" as="t" hint-placeholder-count="4">
+<button onClick="{{t.get}}" style="height: 104px; box-sizing: border-box; border: 0; border-radius: 20px; padding: 0 10px 0 0; background: {{t.bg}}; color: #24332d; font: 400 13px/1.35 Lexend, sans-serif; text-align: left; display: flex; align-items: center; overflow: hidden; cursor: pointer"><img alt="" src="{{t.src}}" style="width: 84px; height: 84px; margin: 20px -8px 0 -8px; flex: none"><span><span style="display: block; font-weight: 500; font-size: 14px">{{t.name}}</span><span style="display: block; margin-top: 4px; color: #46564e">{{t.note}}</span></span></button>
+</sc-for>
+</div>
+<p aria-live="polite" style="margin: auto 0 0; font-size: 13px; line-height: 1.45; text-align: center; color: #53625b">{{foot}}</p>
+</div>
+<div style="height: 66px; flex: none; border-top: 1px solid #d9e2db; box-sizing: border-box; background: #ffffff; display: flex; align-items: center; justify-content: center"><div style="width: 320px; height: 50px; box-sizing: border-box; border: 1px dashed #87938c; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #53625b">Quảng cáo Google 320 × 50</div></div>
+<nav aria-label="Menu chính" style="height: 64px; flex: none; box-sizing: border-box; border-top: 1px solid #d9e2db; background: #ffffff; padding: 0 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 12px; font-weight: 400; color: #53625b"><span style="width: 52px; height: 28px; border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"></path></svg></span>Trang chủ</a>
+<a href="KhamPha.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 12px; font-weight: 500; color: #2f4a3f"><span style="width: 52px; height: 28px; border-radius: 14px; background: #dfebdf; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.500" height="6.500" rx="2"></rect><rect x="13.500" y="4" width="6.500" height="6.500" rx="2"></rect><rect x="4" y="13.500" width="6.500" height="6.500" rx="2"></rect><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="2"></rect></svg></span>Khám phá</a>
+<a href="GiaDinh.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 12px; font-weight: 400; color: #53625b"><span style="width: 52px; height: 28px; border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.500" r="3.500"></circle><path d="M3 19.500c0-3.300 2.600-5.500 6-5.500s6 2.200 6 5.500M16 5.300a3.500 3.500 0 0 1 0 6.400M17.500 14.400c2.100.7 3.500 2.500 3.500 5.100"></path></svg></span>Bạn bè</a>
+<a href="Toi.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 12px; font-weight: 400; color: #53625b"><span style="width: 52px; height: 28px; border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.500" r="4"></circle><path d="M4.500 20c0-3.600 3.200-6 7.500-6s7.500 2.400 7.500 6"></path></svg></span>Tôi</a>
+</nav>
+<sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; z-index: 5; inset: 0; background: rgba(36, 51, 45, .42); display: flex; align-items: flex-end">
+<div role="dialog" aria-modal="true" aria-label="Xem quảng cáo nhận hạt" style="width: 100%; box-sizing: border-box; background: #ffffff; border-radius: 30px 30px 0 0; padding: 26px 24px 26px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px">
+<svg aria-hidden="true" width="76" height="76" viewBox="0 0 32 32" style="flex: none"><path d="M16 14c-6.500 0-9.500 4-9.500 8.500S10.500 30 16 30s9.500-3 9.500-7.500S22.500 14 16 14z" fill="#c98f55"></path><path d="M11.500 20.500c.6-1.700 1.800-2.700 3.300-3.100" stroke="#f3dcbf" stroke-width="2" stroke-linecap="round" fill="none"></path><path d="M16 15c0-7 3.500-11 11-12 .2 7-3.500 12-11 12z" fill="#7fa873"></path><path d="M16 15c0-5-2.800-8-8.500-8.800C7.500 11.500 10.500 15 16 15z" fill="#5f8f5b"></path></svg>
+<div style="font-weight: 500; font-size: 22px; line-height: 1.3; text-wrap: balance">Nhận thêm 5 hạt giống</div>
+<div style="font-size: 15px; line-height: 1.5; color: #53625b; text-wrap: balance">Xem một quảng cáo khoảng 30 giây. Không xem cũng không sao, sáng mai bạn vẫn có hạt mới.</div>
+<div style="width: 100%; margin-top: 10px; display: flex; flex-direction: column; gap: 10px"><button onClick="{{yes}}" style="height: 52px; flex: none; border: 0; border-radius: 26px; background: #2f4a3f; color: #ffffff; font: 500 16px Lexend, sans-serif; cursor: pointer; ">Xem và nhận</button><button onClick="{{no}}" style="height: 52px; flex: none; box-sizing: border-box; border: 1px solid #9fb0a5; border-radius: 26px; background: #ffffff; color: #24332d; font: 500 16px Lexend, sans-serif; cursor: pointer; ">Để sau</button></div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { seeds: 12, own: [true, false, false, false], open: false, used: 0, foot: '' }; }
+renderVals() {
+const s = this.state, names = ['Cosmos tím', 'Tulip vàng', 'Mao lương hồng', 'Phong quỳ san hô'], cost = [0, 10, 15, 20], src = ['/_blob/c3c7ef5572c548a2676326e475f35a59', '/_blob/c6549b6cb77e89d49b0af46797f2b181', '/_blob/eb94861871092b8573b46b53fa329a22', '/_blob/9c3d5cb92ece14d2f5c7b0eb092806a9'], bg = ['#efebf7', '#fbf3dc', '#f8e9ea', '#fae9e3'];
+return {
+seeds: s.seeds, open: s.open, no: () => this.setState({ open: false }), left: s.used >= 2 ? 'Hôm nay đủ rồi, mai gặp lại nhé' : 'Còn ' + (2 - s.used) + ' lượt hôm nay',
+ask: () => { if (s.used < 2) this.setState({ open: true }); }, yes: () => this.setState({ open: false, used: s.used + 1, seeds: s.seeds + 5, foot: 'Bạn vừa nhận 5 hạt giống' }), foot: s.foot,
+rare: names.map((name, i) => ({ name, src: src[i], bg: bg[i], note: s.own[i] ? 'Đã có' : cost[i] + ' hạt', get: () => {
+if (s.own[i]) return;
+if (s.seeds < cost[i]) { this.setState({ foot: 'Còn thiếu ' + (cost[i] - s.seeds) + ' hạt nữa' }); return; }
+const own = s.own.slice(); own[i] = true; this.setState({ own, seeds: s.seeds - cost[i], foot: name + ' đã là của bạn' });
+} }))
+};
+}
+}
+</script>
+</body>
+</html>

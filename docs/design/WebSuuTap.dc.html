@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bộ sưu tập hoa web</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Lexend:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#24332d}a:hover{color:#4b7060}
+a:focus-visible,button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #4b7060;outline-offset:2px}
+@media (min-width: 1040px){.khung{max-height:600px}}
+input::placeholder{color:#66756d;opacity:1}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; box-sizing: border-box; color: #24332d; font-family: Lexend, sans-serif; display: flex; flex-direction: column; background: #f6f8f6">
+<div style="flex: 1 0 auto; width: 100%; max-width: 1080px; box-sizing: border-box; margin: 0 auto; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="height: 44px; flex: none; display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 6px"><a href="WebVuonXanh.dc.html" aria-label="Quay lại khu vườn" style="width: 44px; height: 44px; margin-left: -12px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a><h1 style="margin: 0; font-weight: 500; font-size: 24px; line-height: 1.2">Bộ sưu tập hoa</h1></div>
+<div style="height: 44px; padding: 0 16px 0 11px; border-radius: 22px; background: rgba(255, 255, 255, .88); display: flex; align-items: center; gap: 6px; font-weight: 500; font-size: 15px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 32 32"><path d="M16 14c-6.500 0-9.500 4-9.500 8.500S10.500 30 16 30s9.500-3 9.500-7.500S22.500 14 16 14z" fill="#c98f55"></path><path d="M16 15c0-7 3.500-11 11-12 .2 7-3.500 12-11 12z" fill="#7fa873"></path><path d="M16 15c0-5-2.800-8-8.500-8.800C7.500 11.500 10.500 15 16 15z" fill="#5f8f5b"></path></svg>6 hạt</div>
+</div>
+<div class="khung" style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch; gap: 24px">
+<div style="flex: 1 1 300px; min-height: 420px; border-radius: 32px; background: {{cur.bg}}; position: relative; overflow: hidden">
+<img alt="{{cur.name}}" src="{{cur.src}}" style="position: absolute; right: -36px; bottom: 0; width: min(420px, 88%); aspect-ratio: 1; filter: {{cur.look}}">
+<div style="position: absolute; left: 28px; top: 26px"><div style="font-size: 16px; color: #46564e">Cấp {{cur.level}}</div><div style="margin-top: 2px; font-weight: 600; font-size: 32px; line-height: 1.2">{{cur.name}}</div><div style="margin-top: 12px; font-weight: 600; font-size: 44px; line-height: 1.1">{{cur.have}}<span style="font-weight: 400; font-size: 18px; color: #46564e"> {{cur.of}}</span></div></div>
+<div style="position: absolute; left: 28px; bottom: 28px; width: 180px"><div aria-hidden="true" style="height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .85); overflow: hidden"><div style="width: {{cur.pct}}; height: 10px; border-radius: 5px; background: #2f4a3f"></div></div><div style="margin-top: 9px; font-size: 15px; line-height: 1.4">{{cur.hint}}</div></div>
+</div>
+<div style="flex: 2 1 640px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(max(112px, 17%), 1fr)); grid-auto-rows: minmax(190px, 1fr); gap: 14px">
+<sc-for list="{{all}}" as="f" hint-placeholder-count="10"><button onClick="{{f.pick}}" aria-label="{{f.label}}" aria-pressed="{{f.on}}" style="box-sizing: border-box; border: 2px solid {{f.ring}}; border-radius: 24px; padding: 12px 6px 14px; background: {{f.bg}}; color: #24332d; font: 400 14px/1.35 Lexend, sans-serif; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; overflow: hidden"><img alt="" src="{{f.src}}" style="width: 140px; max-width: 100%; aspect-ratio: 1; filter: {{f.look}}"><span style="display: block"><span style="display: block; font-weight: 500; font-size: 15px">{{f.name}}</span><span style="color: #46564e">{{f.count}}</span></span></button></sc-for>
+</div>
+</div>
+</div>
+<div style="height: 66px; flex: none; border-top: 1px solid #d9e2db; box-sizing: border-box; background: #ffffff; display: flex; align-items: center; justify-content: center"><div style="width: 320px; height: 50px; box-sizing: border-box; border: 1px dashed #87938c; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #53625b">Quảng cáo Google 320 × 50</div></div>
+<nav aria-label="Menu chính" style="flex: none; box-sizing: border-box; border-top: 1px solid #d9e2db; background: #ffffff"><div style="max-width: 560px; height: 64px; margin: 0 auto; padding: 0 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))"><a href="WebNhaXanh.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; font-size: 13px; font-weight: 400; color: #53625b"><span style="width: 54px; height: 28px; border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"></path></svg></span>Trang chủ</a><a href="WebVuonXanh.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; font-size: 13px; font-weight: 500; color: #2f4a3f"><span style="width: 54px; height: 28px; border-radius: 14px; background: #dfebdf; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.500" height="6.500" rx="2"></rect><rect x="13.500" y="4" width="6.500" height="6.500" rx="2"></rect><rect x="4" y="13.500" width="6.500" height="6.500" rx="2"></rect><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="2"></rect></svg></span>Khám phá</a><div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; font-size: 13px; font-weight: 400; color: #53625b"><span style="width: 54px; height: 28px; border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.500" r="3.500"></circle><path d="M3 19.500c0-3.300 2.600-5.500 6-5.500s6 2.200 6 5.500M16 5.300a3.500 3.500 0 0 1 0 6.400M17.500 14.400c2.100.7 3.500 2.500 3.500 5.100"></path></svg></span>Bạn bè</div><div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; font-size: 13px; font-weight: 400; color: #53625b"><span style="width: 54px; height: 28px; border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.500" r="4"></circle><path d="M4.500 20c0-3.600 3.200-6 7.500-6s7.500 2.400 7.500 6"></path></svg></span>Tôi</div></div></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.list = [['Cúc trắng', '/_blob/1580adedabc131bdb617671fa3b365ed', '#dcebd9'], ['Oải hương', '/_blob/a22061ae28a1dd45556f9650de2ee0b2', '#efebf7'], ['Cosmos hồng', '/_blob/617deae234e6a3496eab989240a173c6', '#f8e9ec'], ['Tulip cam', '/_blob/2530a23a2adecf8bc32eae5899e45235', '#fbeae1'], ['Mao lương mơ', '/_blob/d6e78e58f13a5148dae10d3f50d71530', '#e6eff5'], ['Phong quỳ xanh', '/_blob/64f0ad3e0451307f8229e5cb67e6456d', '#fbf3dc'], ['Cosmos tím', '/_blob/18375bdb4b5a6884f35925e3e75e724d', '#e8f0e7'], ['Tulip vàng', '/_blob/a965638636cdf49597f8a565d361ee12', '#e3edf4'], ['Mao lương hồng', '/_blob/36043b25e361b3cac3915016113fcabf', '#eaf1e6'], ['Phong quỳ san hô', '/_blob/05814650232745626b883da1d40b7aa7', '#f1ecf8']];
+this.state = { at: 4 };
+}
+low(t) { return t.charAt(0).toLowerCase() + t.slice(1); }
+renderVals() {
+const L = this.list, i = this.state.at, n = [10, 20, 30, 40, 28], open = n.length, need = (i + 1) * 10, have = n[i] || 0, isOpen = i < open, going = i === open - 1, shade = 'grayscale(1) opacity(.45)';
+return {
+cur: { name: L[i][0], src: L[i][1], bg: L[i][2], level: i + 1, look: isOpen ? 'none' : shade, have, of: going ? '/ ' + need + ' bông' : 'bông', pct: Math.min(100, have / need * 100) + '%',
+hint: !isOpen ? 'Cần ' + i * 10 + ' bông ' + this.low(L[i - 1][0]) : going ? 'Còn ' + (need - have) + ' bông nữa là mở ' + this.low(L[i + 1][0]) : 'Trồng thêm bao nhiêu cũng được' },
+all: L.map((f, k) => ({ name: f[0], src: f[1], bg: f[2], on: k === i, ring: k === i ? '#2f4a3f' : 'transparent', look: k < open ? 'none' : shade, count: k < open ? n[k] + ' bông' : 'Cấp ' + (k + 1), label: f[0] + (k < open ? ', ' + n[k] + ' bông' : ', chưa mở'), pick: () => this.setState({ at: k }) }))
+};
+}
+}
+</script>
+</body>
+</html>

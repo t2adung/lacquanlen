@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ngắm cả vườn trên điện thoại</title>
+<script src="./support.js"></script>
+<script src="/_blob/6a3db2651d48b3ef30325230adf8ec26"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#24332d}a:hover{color:#4b7060}
+a:focus-visible,button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #4b7060;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: linear-gradient(#74bff0, #aedbf6 40%, #e0f2fb 66%); color: #24332d; font-family: Lexend, sans-serif">
+<img alt="" src="/_blob/ac2ec2e4f63356f6bc3ffb652b36b3fe" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; opacity: {{still}}">
+<canvas ref="{{canvasRef}}" tabindex="0" onKeyDown="{{turn}}" aria-label="Vườn hoa 3D, kéo hoặc dùng phím mũi tên để nhìn quanh" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; cursor: grab"></canvas>
+<div style="position: absolute; left: 24px; right: 24px; top: 16px">
+<a href="DtVuon.dc.html" aria-label="Quay lại khu vườn" style="width: 44px; height: 44px; margin-left: -8px; border-radius: 22px; background: rgba(255, 255, 255, .8); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div aria-live="polite" style="margin-top: 18px; font-weight: 600; font-size: 42px; line-height: 1.1; letter-spacing: -0.8px">{{count}} bông hoa</div>
+<div style="margin-top: 4px; font-size: 16px; color: #23413a">{{stage}}</div>
+</div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 0px; box-sizing: border-box; background: #ffffff; border-radius: 28px; padding: 14px 20px 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 12px 36px rgba(36, 51, 45, .2)">
+<label for="so" style="font-size: 15px; font-weight: 500">Xem vườn lớn lên</label>
+<input id="so" type="range" min="1" max="1000" step="1" value="{{count}}" onChange="{{slide}}" style="width: 100%; height: 44px; margin: 0; accent-color: #2f4a3f; cursor: pointer">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{marks}}" as="m" hint-placeholder-count="4"><button onClick="{{m.go}}" aria-pressed="{{m.on}}" style="height: 44px; border: 1px solid #9fb0a5; border-radius: 22px; background: {{m.bg}}; color: {{m.ink}}; font: 500 15px Lexend, sans-serif; cursor: pointer">{{m.n}}</button></sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { count: 1000, ready: false };
+this.canvasRef = (el) => { if (el === this.el) return; this.drop(); this.el = el; if (el) this.start(); };
+}
+start() {
+if (!this.el) return;
+if (!window.JoyField) { this.wait = setTimeout(() => this.start(), 120); return; }
+try { this.garden = window.JoyField.mount(this.el, { count: this.state.count, hw: 1.3, clear: true, trees: 0.85, clouds: [[2.2, 5.6, -20, 0.5]], onFrame: () => this.setState({ ready: true }) }); } catch (e) { this.garden = null; }
+}
+drop() { clearTimeout(this.wait); if (this.garden) this.garden.dispose(); this.garden = null; }
+componentWillUnmount() { this.drop(); }
+go(count) { this.setState({ count }); if (this.garden) this.garden.grow(count); }
+renderVals() {
+const n = this.state.count;
+return {
+canvasRef: this.canvasRef, still: this.state.ready ? 0 : 1, count: n,
+stage: n < 30 ? 'Những bông đầu tiên bên lối đi' : n < 150 ? 'Từng khóm hoa hiện ra' : n < 500 ? 'Hoa phủ hai bên lối đi' : 'Cả một cánh đồng hoa',
+slide: (e) => this.go(Number(e.target.value)),
+turn: (e) => { const d = e.key === 'ArrowLeft' ? -0.2 : e.key === 'ArrowRight' ? 0.2 : 0; if (d && this.garden) { e.preventDefault(); this.garden.turn(d); } },
+marks: [10, 100, 450, 1000].map((k) => ({ n: k, on: k === n, bg: k === n ? '#2f4a3f' : '#ffffff', ink: k === n ? '#ffffff' : '#24332d', go: () => this.go(k) }))
+};
+}
+}
+</script>
+</body>
+</html>

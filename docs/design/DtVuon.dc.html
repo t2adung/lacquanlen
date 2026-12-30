@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Khu vườn trên điện thoại</title>
+<script src="./support.js"></script>
+<script src="/_blob/6a3db2651d48b3ef30325230adf8ec26"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#24332d}a:hover{color:#4b7060}
+a:focus-visible,button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #4b7060;outline-offset:2px}
+input::placeholder{color:#66756d;opacity:1}
+@keyframes no{from{transform:scale(.7)}60%{transform:scale(1.06)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #24332d; font-family: Lexend, sans-serif; display: flex; flex-direction: column; position: relative; overflow: hidden">
+<div style="height: 470px; flex: none; position: relative; overflow: hidden; background: linear-gradient(#74bff0, #aedbf6 40%, #e0f2fb 66%)">
+<img alt="" src="/_blob/1aff6711ed52f02041638b4948631bf8" style="position: absolute; left: 0; top: 0; width: 390px; height: 470px; opacity: {{still}}">
+<canvas ref="{{canvasRef}}" tabindex="0" onKeyDown="{{turn}}" aria-label="Vườn hoa 3D, kéo hoặc dùng phím mũi tên để nhìn quanh" style="position: absolute; left: 0; top: 0; width: 390px; height: 470px; cursor: grab"></canvas>
+<div style="position: absolute; left: 24px; right: 24px; top: 14px; display: flex; align-items: flex-start; justify-content: space-between">
+<div><h1 style="margin: 0; font-weight: 600; font-size: 30px; line-height: 1.15; letter-spacing: -0.4px">{{total}} bông hoa</h1>
+<div style="margin-top: 2px; font-size: 14px; color: #23413a">Khu vườn của bạn</div></div>
+<div style="height: 44px; padding: 0 14px 0 10px; border-radius: 22px; background: rgba(255, 255, 255, .88); display: flex; align-items: center; gap: 6px; font-weight: 500; font-size: 15px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 32 32"><path d="M16 14c-6.500 0-9.500 4-9.500 8.500S10.500 30 16 30s9.500-3 9.500-7.500S22.500 14 16 14z" fill="#c98f55"></path><path d="M16 15c0-7 3.500-11 11-12 .2 7-3.500 12-11 12z" fill="#7fa873"></path><path d="M16 15c0-5-2.800-8-8.500-8.800C7.500 11.500 10.500 15 16 15z" fill="#5f8f5b"></path></svg>{{seeds}} hạt</div>
+</div>
+<a href="DtNgam.dc.html" style="position: absolute; right: 16px; bottom: 16px; height: 44px; padding: 0 18px; border-radius: 22px; background: rgba(255, 255, 255, .92); display: flex; align-items: center; font-weight: 500; font-size: 15px; text-decoration: none">Ngắm cả vườn</a>
+</div>
+<div style="flex: 1; min-height: 0; padding: 14px 24px 12px; display: flex; flex-direction: column; gap: 12px">
+<a href="DtHoa.dc.html" aria-label="Xem 10 loài hoa" style="height: 48px; flex: none; display: flex; align-items: center; gap: 12px; text-decoration: none">
+<span aria-hidden="true" style="width: 48px; height: 48px; flex: none; border-radius: 16px; background: {{bg}}; overflow: hidden"><img alt="" src="{{src}}" style="width: 48px; height: 48px"></span>
+<span style="flex: 1; min-width: 0"><span style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 500"><span>{{name}}</span><span>{{progress}}</span></span>
+<span aria-hidden="true" style="display: block; margin-top: 7px; height: 8px; border-radius: 4px; background: #e0e9e1; overflow: hidden"><span style="display: block; width: {{pct}}; height: 8px; border-radius: 4px; background: #2f4a3f"></span></span></span>
+</a>
+<label for="viec" aria-live="polite" style="font-size: 15px; font-weight: 500; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{message}}</label>
+<div style="display: flex; gap: 10px">
+<input id="viec" maxlength="60" autocomplete="off" value="{{text}}" onChange="{{type}}" placeholder="Gọi điện cho mẹ" style="flex: 1; min-width: 0; width: 0; height: 52px; box-sizing: border-box; border: 1px solid #87938c; border-radius: 16px; padding: 0 16px; font: 400 16px Lexend, sans-serif; color: #24332d; background: #ffffff">
+<button onClick="{{plant}}" style="width: 104px; height: 52px; flex: none; border: 0; border-radius: 16px; background: #2f4a3f; color: #ffffff; font: 500 16px Lexend, sans-serif; cursor: pointer">Nở hoa</button>
+</div>
+<div role="group" aria-label="Gợi ý" style="display: flex; gap: 8px">
+<sc-for list="{{ideas}}" as="t" hint-placeholder-count="4"><button onClick="{{t.use}}" style="height: 34px; box-sizing: border-box; border: 1px solid #d9e2db; border-radius: 17px; padding: 0 11px; background: #ffffff; color: #53625b; font: 400 13px/1 Lexend, sans-serif; white-space: nowrap; cursor: pointer">{{t.label}}</button></sc-for>
+</div>
+</div>
+<div style="height: 66px; flex: none; border-top: 1px solid #d9e2db; box-sizing: border-box; background: #ffffff; display: flex; align-items: center; justify-content: center"><div style="width: 320px; height: 50px; box-sizing: border-box; border: 1px dashed #87938c; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #53625b">Quảng cáo Google 320 × 50</div></div>
+<nav aria-label="Menu chính" style="height: 64px; flex: none; box-sizing: border-box; border-top: 1px solid #d9e2db; background: #ffffff; padding: 0 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))"><div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; font-weight: 400; color: #53625b"><span style="width: 54px; height: 28px; border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"></path></svg></span>Trang chủ</div><div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; font-weight: 500; color: #2f4a3f"><span style="width: 54px; height: 28px; border-radius: 14px; background: #dfebdf; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.500" height="6.500" rx="2"></rect><rect x="13.500" y="4" width="6.500" height="6.500" rx="2"></rect><rect x="4" y="13.500" width="6.500" height="6.500" rx="2"></rect><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="2"></rect></svg></span>Khám phá</div><div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; font-weight: 400; color: #53625b"><span style="width: 54px; height: 28px; border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.500" r="3.500"></circle><path d="M3 19.500c0-3.300 2.600-5.500 6-5.500s6 2.200 6 5.500M16 5.300a3.500 3.500 0 0 1 0 6.400M17.500 14.400c2.100.7 3.500 2.500 3.500 5.100"></path></svg></span>Bạn bè</div><div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; font-weight: 400; color: #53625b"><span style="width: 54px; height: 28px; border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.500" r="4"></circle><path d="M4.500 20c0-3.600 3.200-6 7.500-6s7.500 2.400 7.500 6"></path></svg></span>Tôi</div></nav>
+<sc-if value="{{won}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(36, 51, 45, .42); display: flex; align-items: flex-end">
+<div role="dialog" aria-modal="true" aria-label="Mở loài hoa mới" style="width: 100%; box-sizing: border-box; background: #ffffff; border-radius: 30px 30px 0 0; padding: 24px 24px 26px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px">
+<div style="width: 190px; height: 190px; border-radius: 50%; background: {{bg}}; overflow: hidden"><img alt="" src="{{src}}" style="width: 190px; height: 190px; animation: no .6s ease-out"></div>
+<div style="margin-top: 6px; font-weight: 600; font-size: 23px; line-height: 1.3">Bạn đã mở {{name}}</div>
+<div style="font-size: 15px; line-height: 1.5; color: #53625b">Đủ 30 bông thì mở tulip cam.</div>
+<button onClick="{{close}}" style="margin-top: 10px; width: 100%; height: 52px; border: 0; border-radius: 26px; background: #2f4a3f; color: #ffffff; font: 500 16px Lexend, sans-serif; cursor: pointer">Trồng bông đầu tiên</button>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { total: 28, seeds: 6, text: '', last: '', ready: false, won: false };
+this.canvasRef = (el) => { if (el === this.el) return; this.drop(); this.el = el; if (el) this.start(); };
+}
+start() {
+if (!this.el) return;
+if (!window.JoyField) { this.wait = setTimeout(() => this.start(), 120); return; }
+try { this.garden = window.JoyField.mount(this.el, { count: this.state.total, hw: 1.6, clear: true, trees: 0.85, clouds: [[2.6, 4.9, -20, 0.5], [-2.4, 4.6, -22, 0.42]], onFrame: () => this.setState({ ready: true }) }); } catch (e) { this.garden = null; }
+}
+drop() { clearTimeout(this.wait); if (this.garden) this.garden.dispose(); this.garden = null; }
+componentWillUnmount() { this.drop(); }
+renderVals() {
+const s = this.state, two = s.total < 30, have = two ? s.total - 10 : s.total - 30, need = two ? 20 : 30;
+return {
+canvasRef: this.canvasRef, still: s.ready ? 0 : 1, total: s.total, seeds: s.seeds, text: s.text, won: s.won, close: () => this.setState({ won: false }),
+name: two ? 'Oải hương' : 'Cosmos hồng', src: two ? '/_blob/a22061ae28a1dd45556f9650de2ee0b2' : '/_blob/617deae234e6a3496eab989240a173c6', bg: two ? '#efebf7' : '#f8e9ec',
+progress: have + '/' + need + ' bông', pct: have / need * 100 + '%', message: s.last || 'Bạn vừa làm được việc tốt nào?',
+type: (e) => this.setState({ text: e.target.value }),
+turn: (e) => { const d = e.key === 'ArrowLeft' ? -0.2 : e.key === 'ArrowRight' ? 0.2 : 0; if (d && this.garden) { e.preventDefault(); this.garden.turn(d); } },
+ideas: ['Uống nước', 'Vươn vai', 'Mỉm cười', 'Ra nắng'].map((label) => ({ label, use: () => this.setState({ text: label }) })),
+plant: () => {
+const t = s.text.trim();
+if (!t) { this.setState({ last: 'Gõ một việc, hoặc chọn gợi ý bên dưới' }); return; }
+const now = Date.now(), times = (this.state.times || []).filter((x) => now - x < 3600000);
+if (now - (times[times.length - 1] || 0) < 800) return;
+const wait = times.length < 10 ? 0 : Math.ceil((times[0] + 3600000 - now) / 60000);
+if (wait) { this.setState({ last: 'Đủ 10 bông giờ này rồi, còn ' + wait + ' phút nhé' }); return; }
+if (s.seeds < 1) { this.setState({ last: 'Hết hạt giống rồi, mai có thêm 5 hạt' }); return; }
+const total = s.total + 1;
+if (this.garden) this.garden.grow(total);
+this.setState({ total, seeds: s.seeds - 1, times: times.concat(now), text: '', last: 'Đã nở hoa: ' + t });
+if (total === 30) setTimeout(() => this.setState({ won: true, last: '' }), 1300);
+}
+};
+}
+}
+</script>
+</body>
+</html>

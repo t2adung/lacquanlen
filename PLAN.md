@@ -1,0 +1,109 @@
+# Lạc quan lên! / Stay positive! – Kế hoạch
+
+App giải trí nhẹ nhàng, tích cực, toàn cầu, từ 14 tuổi. Làm web trước, sau đó đóng gói thành app Android và iOS từ cùng một mã nguồn.
+
+## Hiện trạng (30/12/2026)
+
+Đã có bản thử chạy được: Vue 3 + Vite + vue-i18n + three.js, 13 màn hình, tiếng Việt và tiếng Anh, vườn hoa 3D, hạt giống, logo động.
+Đã kiểm tra: 6 bài test logic đạt; chơi thử tự động đủ luồng ở 390×844, 360×640 và 820×1180. Ở máy tính 1440×900 mới xem 2 màn đầu.
+Chưa có: máy chủ, kết bạn thật, quảng cáo thật, app điện thoại, tên miền.
+
+## Quyết định đã chốt
+
+| Việc | Chọn |
+|---|---|
+| Menu | Chung cho cả app: Trang chủ, Khám phá, Bạn bè, Tôi. Trò mới thêm vào Khám phá |
+| Tài khoản | Ẩn danh. Không email, mật khẩu, số điện thoại, năm sinh |
+| Tên | Tên hiển thị: được trùng. Nickname: duy nhất, 4–20 ký tự a–z, số, dấu chấm, gạch dưới. Kết bạn bằng nickname |
+| Dữ liệu | Nằm trên máy người dùng. Nỗi lo không lưu ở đâu cả. Hũ niềm vui chỉ nằm trên máy |
+| Nhật ký (log) | Chỉ ghi lỗi kỹ thuật và số đếm. Cấm ghi chữ người dùng gõ. Xóa sau 30 ngày |
+| Chia sẻ | Chỉ ảnh khu vườn, qua bảng chia sẻ của máy. Mặc định ẩn nickname |
+| Bạn bè | Hai bên cùng đồng ý, tặng hạt giống và thăm vườn, không chat, có chặn và báo cáo |
+| Tặng hạt giống | Trừ vào hạt của người tặng. Mỗi bạn 1 hạt/ngày, tối đa tặng 3 và nhận 3 hạt/ngày; nick mới chờ 3 ngày mới được tặng (chờ duyệt trong Excel) |
+| Hoa | Mỗi việc tốt nở 1 bông. 10 bông loài 1 mở loài 2, 20 bông loài 2 mở loài 3, rồi 30, 40… Loài đã mở thì trồng thêm thoải mái. Thay cho kiểu đổi hoa hiếm bằng hạt |
+| Vườn | Hiển thị được tới 1000 bông (`src/services/gardenField.js`, luôn dùng `clear: true`): trời xanh, cây có thân cành lá, cỏ xanh phủ tới chân đồi |
+| Web | Nội dung nằm trong khung cố định 1080 px giữa trang; riêng cảnh vườn phủ hết chiều ngang |
+| Chống spam | Mỗi 60 phút tối đa 10 bông hoa và 10 lần thả hũ. Phím Enter trong ô nhập không trồng, không thả. Bấm dồn dưới 0,8 giây chỉ tính một lần. Đã có trong mã: `hold()` ở `economy.js` |
+| Ngôn ngữ | Mặc định theo trình duyệt: máy tiếng Việt thì vi, còn lại en. Người dùng đổi bằng nút VI/EN, lựa chọn lưu trên máy. Không tự dịch chữ người dùng viết |
+| Địa chỉ | https://lacquanlen.bibeli.net |
+| Nội dung | Trích dẫn, hoa, thử thách, luật hạt giống nằm trong `content/noi-dung-duyet.xlsx`; app tải từ API lúc khởi động |
+| Thăm vườn | Chỉ bạn bè. Thấy hoa, không thấy việc đã ghi. Chủ vườn tắt được |
+| Hạt giống | Lần đầu tặng 10, mỗi ngày +5. Trồng −1, quay −1. Hũ +1 (3 lần/ngày), thử thách +2 (3 lần/ngày), quảng cáo +5 (2 lần/ngày) |
+| Luôn miễn phí | Thả nỗi lo, viết vào hũ, ngắm vườn 40 giây |
+| Quảng cáo thưởng | Chỉ chạy khi người dùng tự bấm |
+| Giao diện | Vườn phủ ngang, logo thẳng có chuyển động, slogan nhỏ hơn logo, vòng quay giấu thử thách |
+
+## Giai đoạn 1: Hoàn thiện bản web
+
+Lỗi đã thấy khi chạy thử:
+
+- [ ] 1.1 Ô "Thả nỗi lo" cao bất thường ở Trang chủ và Khám phá, đẩy nút "Vào khu vườn" lệch khỏi ảnh vườn trên điện thoại. Class `.sky` của ô trùng với `.sky` của màn Thả nỗi lo (`min-height: 340px`).
+- [ ] 1.2 Ngắm vườn 40 giây: bảng nhịp thở nhảy lên đầu trang. `.garden` dùng `space-between`, khi ẩn thanh tiêu đề thì chỉ còn một phần tử.
+- [ ] 1.3 Màn chào: logo đè lên hoa nên khó đọc.
+- [ ] 1.4 Màn hình rộng: hoa và cỏ chỉ phủ phần giữa, hai bên trống; slogan đè lên cây.
+- [ ] 1.5 Máy tính bảng: ô nhập và nút của Hũ niềm vui, Vòng quay bị kéo quá rộng.
+- [ ] 1.6 Máy 360×640: Hũ, Vòng quay, Thả nỗi lo phải cuộn mới thấy nút chính.
+- [ ] 1.7 Tiêu đề màn đổi Nickname to hơn các màn khác.
+- [ ] 1.8 Kiểm tra nốt: mọi màn ở 1440×900, tiếng Anh ở mọi cỡ, độ mượt của vườn trên Android tầm trung, bàn phím ảo che ô nhập.
+
+- [ ] 1.9 Duyệt `content/noi-dung-duyet.xlsx` rồi chạy `npm run content`. Vòng quay đã rút kiểu xáo bài; còn thiếu nút đổi 1 lần miễn phí.
+- [ ] 1.10 Hoa lên cấp: chọn loài khi trồng, đếm bông theo loài, màn Bộ sưu tập, thay `garden3d.js` bằng `gardenField.js`. Chuyển dữ liệu cũ (`planted`, `rare`) sang cách đếm mới.
+
+- [ ] 1.11 Cập nhật mã theo thiết kế mới: bỏ năm sinh, tách tên hiển thị và nickname, thêm màn Chia sẻ khu vườn. Bản web không có máy chủ thì chưa kiểm tra trùng được, nên phải ghi rõ nickname chỉ được giữ khi có mạng ở Giai đoạn 3.
+
+- [ ] 1.12 Ngôn ngữ: tách `messages.js` thành `src/i18n/vi.js` và `en.js`, mỗi máy chỉ tải ngôn ngữ đang dùng; ngày và số dùng `Intl`; `?lang=en` trên link mở đúng ngôn ngữ; tiêu đề trang đổi theo ngôn ngữ. Thêm ngôn ngữ mới chỉ cần thêm một file; thiếu câu nào thì hiện tiếng Anh. Test: hai file cùng bộ khóa, không câu nào trống, chữ tiếng Anh không làm tràn nút ở 360 px.
+- [ ] 1.13 Dựng lại giao diện web và điện thoại theo `docs/design/` (xem bảng đối chiếu trong `docs/DEM.md`).
+
+Xong khi: `npm test` đạt; nút chính luôn thấy được ở 360×640 mà không cuộn.
+
+## Giai đoạn 2: Đưa lên mạng
+
+- [ ] 2.0 API cấu hình: web và `/api/config` cùng nằm trên Cloudflare Pages (`functions/api/config.js`), đọc `server/config.json`. Bản cho Vercel vẫn còn trong `server/` nếu muốn dùng; gói Vercel Hobby không cho dùng thương mại.
+- [ ] 2.1 Repo Git, chạy test và build tự động mỗi pull request.
+- [ ] 2.2 Cloudflare Pages (gói miễn phí dùng được cho mục đích thương mại; Vercel Hobby thì không).
+- [ ] 2.3 Tên miền `lacquanlen.bibeli.net`, trang chính sách riêng tư, trang liên hệ.
+- [ ] 2.4 Mời 5–10 người chơi thử, ghi lại chỗ họ bối rối.
+
+Xong khi: người lạ mở link, tự chơi được mà không cần hướng dẫn.
+
+## Giai đoạn 3: Kết bạn (cần máy chủ)
+
+- [ ] 3.1 Supabase: đăng nhập ẩn danh kèm CAPTCHA.
+- [ ] 3.2 Bảng `profiles`, `friendships`, `seed_gifts`, `gardens`, `reports`. Bật phân quyền theo dòng (RLS) cho mọi bảng.
+- [ ] 3.3 Giới hạn số lời mời và số hạt tặng mỗi ngày ở máy chủ. Không gợi ý người lạ; phải gõ đúng nickname.
+- [ ] 3.4 Lọc nickname lại ở máy chủ, danh sách từ theo từng ngôn ngữ.
+- [ ] 3.5 Xóa tài khoản là xóa sạch trên máy chủ. Cập nhật trang Riêng tư.
+- [ ] 3.6 Thăm vườn: máy chủ chỉ lưu số khóm hoa và loại hoa hiếm, không lưu chữ người dùng gõ. Khi có tặng hạt, số hạt phải do máy chủ giữ.
+- [ ] 3.7 Nickname duy nhất: cột `nickname` viết thường, có ràng buộc UNIQUE; máy chủ lưu là bước quyết định, kiểm tra khi đang gõ chỉ để gợi ý. Hai người bấm cùng lúc thì một người nhận lỗi và được gợi ý tên khác. Giữ lại tên cấm (admin, support). Đổi tối đa 1 lần mỗi 30 ngày; nickname cũ khóa 90 ngày để tránh giả danh. Giới hạn số lần kiểm tra mỗi phút.
+- [ ] 3.8 Log: danh sách trường được phép ghi, có test chặn nội dung người dùng lọt vào log.
+
+Xong khi: có test chứng minh một tài khoản không đọc hay sửa được dữ liệu của người khác.
+
+## Giai đoạn 4: App điện thoại
+
+- [ ] 4.1 Capacitor: Android trước, iOS sau. Chốt `appId` trước khi lên cửa hàng, vì sau đó không đổi được.
+- [ ] 4.2 Thông báo hằng ngày bằng Local Notifications. Android 13 trở lên phải xin quyền.
+- [ ] 4.3 Xác thực app thật bằng Play Integrity và App Attest, kiểm tra ở máy chủ.
+- [ ] 4.4 Google Play: tài khoản cá nhân mới cần 12 người thử trong 14 ngày.
+- [ ] 4.5 Khóa hũ niềm vui bằng vân tay hoặc khuôn mặt, tùy chọn. Mã hóa dữ liệu trên máy.
+
+## Giai đoạn 5: Quảng cáo thật
+
+- [ ] 5.1 Web: AdSense ở footer (`VITE_ADSENSE_CLIENT`, `VITE_ADSENSE_SLOT`). Cần tên miền thật và được duyệt.
+- [ ] 5.2 App: AdMob, thay hàm `showRewarded()` trong `src/services/ads.js`.
+- [ ] 5.3 Hỏi sự đồng ý về quảng cáo ở châu Âu. Rà lại chính sách tại thời điểm làm.
+- [ ] 5.4 Khai báo độ tuổi từ 14 trên cửa hàng, vì app không hỏi năm sinh.
+
+## Chi phí
+
+| Khoản | Mức |
+|---|---|
+| Google Play | 25 USD, một lần |
+| Apple Developer | 99 USD/năm, chỉ khi làm iOS |
+| Tên miền | khoảng 10–15 USD/năm (ước tính) |
+| Cloudflare Pages, Supabase | 0 đồng ở gói miễn phí lúc đầu |
+
+## Chờ chủ dự án quyết định
+
+1. Bỏ banner ở màn "Thả nỗi lo"? Đề xuất: bỏ, vì người dùng đang viết điều khó chịu.
+2. Android trước hay cả hai? Đề xuất: Android trước.

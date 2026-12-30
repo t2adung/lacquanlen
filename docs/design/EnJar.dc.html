@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Joy jar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Lexend:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#24332d}a:hover{color:#4b7060}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #4b7060;outline-offset:3px}
+input::placeholder{color:#66756d;opacity:1}
+@keyframes roi{from{transform:translateY(-240px) rotate(-120deg)}75%{transform:translateY(0) rotate(8deg)}88%{transform:translateY(-8px)}}
+@keyframes lac{20%{transform:rotate(-4deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+@keyframes lac2{20%{transform:rotate(-4deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f6f8f6; color: #24332d; font-family: Lexend, sans-serif; display: flex; flex-direction: column; position: relative; overflow: hidden">
+<div style="flex: 1; min-height: 0; padding: 16px 24px 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="height: 44px; flex: none; display: flex; align-items: center; gap: 6px">
+<a href="EnExplore.dc.html" aria-label="Back" style="width: 44px; height: 44px; margin-left: -12px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<h1 style="margin: 0; flex: 1; font-weight: 500; font-size: 20px; line-height: 1.2">Joy jar</h1>
+<a href="EnSeeds.dc.html" aria-label="{{seeds}} seeds" style="height: 44px; padding: 0 14px 0 10px; border-radius: 22px; background: rgba(255, 255, 255, .85); display: flex; align-items: center; gap: 6px; font-weight: 500; font-size: 15px; text-decoration: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 32 32" style="flex: none"><path d="M16 14c-6.500 0-9.500 4-9.500 8.500S10.500 30 16 30s9.500-3 9.500-7.500S22.500 14 16 14z" fill="#c98f55"></path><path d="M11.500 20.500c.6-1.700 1.800-2.700 3.300-3.100" stroke="#f3dcbf" stroke-width="2" stroke-linecap="round" fill="none"></path><path d="M16 15c0-7 3.500-11 11-12 .2 7-3.500 12-11 12z" fill="#7fa873"></path><path d="M16 15c0-5-2.800-8-8.500-8.800C7.500 11.500 10.500 15 16 15z" fill="#5f8f5b"></path></svg>{{seeds}}</a></div>
+<div style="height: 324px; flex: none; position: relative">
+<div style="position: absolute; left: 41px; top: 0; width: 260px; height: 350px; transform-origin: 50% 94%; animation: {{shake}} .9s ease">
+<sc-for list="{{stars}}" as="s" hint-placeholder-count="6">
+<img alt="" src="{{s.src}}" width="54" height="54" style="position: absolute; left: {{s.x}}px; top: {{s.y}}px; transform: rotate({{s.rot}}deg); animation: {{s.anim}} 1s ease-in">
+</sc-for>
+<img alt="" src="/_blob/2082d94d90b2a47e61176f2ecc13e2c9" style="position: absolute; left: 0; top: 0; width: 260px; height: 350px; pointer-events: none">
+</div>
+</div>
+<div aria-live="polite" style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; text-align: center">
+<div style="font-size: 14px; color: #53625b">{{noteLabel}}</div>
+<div style="font-weight: 500; font-size: 20px; line-height: 1.3; overflow-wrap: anywhere; text-wrap: balance">{{note}}</div>
+<sc-if value="{{thank}}" hint-placeholder-val="{{ false }}"><a href="EnFamily.dc.html" style="min-height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 500; text-underline-offset: 4px">Give a friend 1 seed</a></sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="vui" style="font-size: 14px; font-weight: 500">What was good today?</label>
+<input id="vui" maxlength="60" value="{{text}}" onChange="{{type}}" placeholder="The coffee was perfect today" style="height: 52px; flex: none; box-sizing: border-box; border: 1px solid #87938c; border-radius: 16px; padding: 0 16px; font: 400 16px Lexend, sans-serif; color: #24332d; background: #ffffff">
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button onClick="{{add}}" style="height: 52px; flex: none; border: 0; border-radius: 26px; background: #2f4a3f; color: #ffffff; font: 500 16px Lexend, sans-serif; cursor: pointer; ">Drop it in</button>
+<button onClick="{{shakeIt}}" style="height: 52px; flex: none; box-sizing: border-box; border: 1px solid #9fb0a5; border-radius: 26px; background: #ffffff; color: #24332d; font: 500 16px Lexend, sans-serif; cursor: pointer; ">Shake the jar</button>
+</div>
+</div>
+<div style="height: 66px; flex: none; border-top: 1px solid #d9e2db; box-sizing: border-box; background: #ffffff; display: flex; align-items: center; justify-content: center"><div style="width: 320px; height: 50px; box-sizing: border-box; border: 1px dashed #87938c; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #53625b">Google ad 320 × 50</div></div>
+<nav aria-label="Main menu" style="height: 64px; flex: none; box-sizing: border-box; border-top: 1px solid #d9e2db; background: #ffffff; padding: 0 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+<a href="EnHome.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 12px; font-weight: 400; color: #53625b"><span style="width: 52px; height: 28px; border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"></path></svg></span>Home</a>
+<a href="EnExplore.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 12px; font-weight: 500; color: #2f4a3f"><span style="width: 52px; height: 28px; border-radius: 14px; background: #dfebdf; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.500" height="6.500" rx="2"></rect><rect x="13.500" y="4" width="6.500" height="6.500" rx="2"></rect><rect x="4" y="13.500" width="6.500" height="6.500" rx="2"></rect><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="2"></rect></svg></span>Explore</a>
+<a href="EnFamily.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 12px; font-weight: 400; color: #53625b"><span style="width: 52px; height: 28px; border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.500" r="3.500"></circle><path d="M3 19.500c0-3.300 2.600-5.500 6-5.500s6 2.200 6 5.500M16 5.300a3.500 3.500 0 0 1 0 6.400M17.500 14.400c2.100.7 3.500 2.500 3.500 5.100"></path></svg></span>Friends</a>
+<a href="EnMe.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 12px; font-weight: 400; color: #53625b"><span style="width: 52px; height: 28px; border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.500" r="4"></circle><path d="M4.500 20c0-3.600 3.200-6 7.500-6s7.500 2.400 7.500 6"></path></svg></span>Me</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { text: '', shakes: 0, seeds: 3, earned: 0, thank: false, note: 'Drop in something good, or shake for a memory', label: 'Your jar', fresh: -1,
+notes: [{ t: 'Got the laundry in before the rain', d: '2026-03-14T16:20' }, { t: 'We all had breakfast together', d: '2026-05-02T07:30' }, { t: 'A coworker brought me tea', d: '2026-06-18T14:10' }, { t: 'The noodle lady gave me extra', d: '2026-08-09T11:40' }, { t: 'Fixed that stubborn bug', d: '2026-09-22T21:15' }, { t: 'Called grandma, she laughed the whole time', d: '2026-10-11T19:05' }, { t: 'First chili on the plant', d: '2026-12-05T08:10' }] };
+}
+when(iso) {
+const d = new Date(iso), h = d.getHours(), k = h < 11 ? 0 : h < 14 ? 1 : h < 18 ? 2 : 3, pick = (a) => a[(d.getDate() + d.getMonth()) % a.length];
+const part = ['morning', 'midday', 'afternoon', 'evening'][k];
+const mood = pick([['bright', 'fresh', 'light'], ['warm', 'unhurried', 'lazy, lovely'], ['gentle', 'soft', 'easygoing'], ['peaceful', 'quiet', 'cozy']][k]);
+const day = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()];
+const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+return (/^[aeiou]/.test(mood) ? 'An ' : 'A ') + mood + ' ' + day + ' ' + part + ', ' + months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+}
+renderVals() {
+const st = this.state, src = ['/_blob/7d22fe0c0257eb3745b92114efb74eb7', '/_blob/06a5643a02bb34ea63a6e764fbee3b69', '/_blob/bfbdf708bd9fff426028ed21d7a63d45', '/_blob/2035ac7ad72aef464069556de525247f', '/_blob/07bc01a4d8bb262b732b2194dfb617b1'];
+const cols = [24, 65, 106, 147, 184], from = Math.max(0, st.notes.length - 25);
+return {
+text: st.text, seeds: st.seeds, note: st.note, noteLabel: st.label, thank: st.thank,
+shake: st.shakes === 0 ? 'none' : (st.shakes % 2 ? 'lac' : 'lac2'),
+stars: st.notes.slice(from).map((n, i) => { const row = Math.floor(i / 5), c = i % 5; return { src: src[(i * 3 + row) % 5], x: cols[c] + (row % 2 ? 4 : -2), y: 268 - row * 37 - (c % 2) * 6, rot: (i * 47) % 50 - 25, anim: i + from === st.fresh ? 'roi' : 'none' }; }),
+type: (e) => this.setState({ text: e.target.value }),
+add: () => {
+const t = this.state.text.trim();
+if (!t) { this.setState({ label: 'The jar is waiting', note: 'Type something good first', thank: false }); return; }
+const now = Date.now(), times = (this.state.times || []).filter((x) => now - x < 3600000);
+if (now - (times[times.length - 1] || 0) < 800) return;
+const wait = times.length < 10 ? 0 : Math.ceil((times[0] + 3600000 - now) / 60000);
+if (wait) { this.setState({ label: 'The jar is resting', note: '10 notes this hour. Add more in ' + wait + ' min', thank: false }); return; }
+const more = this.state.earned < 3 ? 1 : 0;
+this.setState({ seeds: this.state.seeds + more, earned: this.state.earned + more, notes: this.state.notes.concat({ t, d: new Date().toISOString() }), fresh: this.state.notes.length, times: times.concat(now), text: '', label: more ? 'Dropped in, and you earned 1 seed' : 'Just dropped in', note: t, thank: true });
+},
+shakeIt: () => {
+const a = this.state.notes; let n = a[Math.floor(Math.random() * a.length)];
+if (a.length > 1 && n.t === this.state.note) n = a[(a.indexOf(n) + 1) % a.length];
+this.setState({ shakes: this.state.shakes + 1, fresh: -1, label: this.when(n.d), note: n.t, thank: true });
+}
+};
+}
+}
+</script>
+</body>
+</html>

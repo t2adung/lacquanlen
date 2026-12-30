@@ -1,0 +1,26 @@
+# Lạc quan lên! / Stay positive!
+
+Kế hoạch: `PLAN.md`. Quy trình: `docs/WORKFLOW.md`. Làm một mục mỗi lần.
+
+## Lệnh
+`npm install`, `npm run dev`, `npm test`, `npm run build`, `npm run shots` (sau khi build: chụp mọi màn, 4 cỡ, 2 ngôn ngữ vào `anh-chup/`; `npm run shots garden` chỉ chụp một màn)
+
+## Cấu trúc
+- `src/store.js`: trạng thái, điều hướng bằng hash, lưu localStorage (`lacquan.v1`)
+- `src/services/economy.js`: luật hạt giống, hàm thuần. `ads.js`: nơi duy nhất gọi quảng cáo. `gardenField.js`: vườn mới tới 1000 bông, thay cho `garden3d.js`
+- `src/services/config.js`: nội dung và luật tải từ API `server/api/config.js`, có bản dự phòng `server/config.json` trong app. Không sửa tay file này; sửa Excel rồi chạy `npm run content`
+- `src/i18n/messages.js`, `lists.js`: mọi câu chữ, luôn đủ vi và en
+- `src/views/`: màn hình. `src/components/`: phần dùng chung
+
+- `functions/api/config.js`: API trên Cloudflare Pages
+- `docs/design/`: thiết kế đã duyệt. Mở file `.dc.html` để đọc kích thước, màu, chữ, hành vi; `docs/design/anh/` là ảnh chụp. `docs/DEM.md`: cách chạy khi chủ dự án vắng mặt
+
+## Quy tắc
+- Mọi câu chữ mới phải có đủ vi và en trong `src/i18n/`, không viết thẳng trong file `.vue`.
+- Không thêm chat, tìm người lạ, hay thu thập email, số điện thoại.
+- Nội dung ở "Thả nỗi lo" không được lưu hay gửi. Không ghi bất kỳ chữ nào người dùng gõ vào log.
+- Không nói app "tốt cho não" hay chữa bệnh. Không giả lập tính năng chưa có.
+- Làm theo `docs/design/`. Nội dung web nằm trong khung 1080 px giữa trang, cảnh vườn phủ ngang; slogan nhỏ hơn logo; logo thẳng; vòng quay không lộ thử thách trước khi quay.
+- Nút tối thiểu 44px (chip gợi ý 32px). Tôn trọng `prefers-reduced-motion`.
+- Sửa giao diện xong, xem lại ở 360×640, 390×844, 820×1180, 1440×900, cả hai ngôn ngữ.
+- Không nói "xong" khi chưa có kết quả test hoặc ảnh chụp.
