@@ -31,13 +31,19 @@ async function connect() {
   client ??= import('@supabase/supabase-js').then(({ createClient }) => createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_KEY, { global: { fetch: send }, auth: { storageKey: FRIENDS, storage: disk, persistSession: true, autoRefreshToken: false, detectSessionInUrl: false } }));
   try { return await client; } catch (e) { client = null; logEvent({ event: 'library', code: 'net' }); throw e; }
 }
+// Reads the sign-in and renews it when it is old. One tab at a time: a renewal code works once, so two tabs using the same one would lose the account.
+// The library keeps trying for half a minute; the visitor hears "no connection" after 8 seconds, and the next call finds the result.
+async function signIn(c, how = 'getSession') {
+  const work = () => c.auth[how](), p = navigator.locks ? navigator.locks.request(FRIENDS, work) : work(); let timer = 0;
+  try { return await Promise.race([p, new Promise((_, no) => { timer = setTimeout(() => no(new Error('slow')), 8000); })]); } finally { clearTimeout(timer); p.catch(() => {}); }
+}
 async function call(fn, args) {
   const began = Date.now(); let status = 0;
   try {
-    const c = await connect(), { data: { session }, error } = await c.auth.getSession();
+    const c = await connect(), { data: { session }, error } = await signIn(c);
     if (session) {
       let r = await c.rpc(fn, args);
-      if (r.status === 401 && !(await c.auth.refreshSession()).error) r = await c.rpc(fn, args); // this device's clock is wrong
+      if (r.status === 401 && !(await signIn(c, 'refreshSession')).error) r = await c.rpc(fn, args); // this device's clock is wrong
       if (!r.error && typeof r.data?.code === 'string') return r.data;
       status = r.status;
     } else if (!error) return { code: 'signed_out', here: true }; // here: this device lost its sign-in, the server was not asked
@@ -97,9 +103,9 @@ function catchUp() { flush(); saveGarden(); }
 
 // What was sent but never answered may already be in the server's wallet. So the queue goes first, and while anything is left in it only the list is used.
 export const refresh = () => { flush(); return alone(async () => {
-  const r = await ask('my_state');
+  const had = store.wallet.seeds, r = await ask('my_state');
   if (r.code !== 'ok') { circle.net = r.code !== 'net'; return r; }
-  if (!store.social.ops.length) settle(r.wallet);
+  if (!store.social.ops.length && store.wallet.seeds === had) settle(r.wallet); // another tab may have used seeds, and told the server, meanwhile
   for (const p of r.people) if (p.given_today) gifts.delete(p.id);
   Object.assign(circle, { people: r.people, gifts: r.gifts_today, open: r.profile.garden_open, known: true, net: true });
   if (store.name !== r.profile.name || store.nick !== r.profile.nickname) Object.assign(store, { name: r.profile.name, nick: r.profile.nickname }); // a change whose answer never arrived
@@ -124,7 +130,7 @@ const join = (nick) => alone(async () => {
   let r;
   for (const last of [false, true]) {
     try {
-      const { auth } = await connect(), { data, error } = await auth.getSession();
+      const c = await connect(), { auth } = c, { data, error } = await signIn(c);
       if (error) return { code: 'net' };
       if (!data.session) {
         if (!keeps()) return { code: 'store' };
@@ -153,7 +159,12 @@ const act = (fn, args, then) => alone(async () => { const r = await ask(fn, args
 const drop = (id) => { circle.people = circle.people.filter((p) => p.id !== id); };
 export const invite = async (nick) => { if (!shaped(nick)) return { code: 'bad_nick' }; const r = await act('ask_friend', { p_nickname: cleanNick(nick) }); if (r.code === 'ok') refresh(); return r; };
 export const setOpen = (open) => act('set_garden_open', { p_open: open }, (r) => { circle.open = r.garden_open; });
-export async function answer(id, yes) { const r = await act('answer_friend', { p_id: id, p_yes: yes }, () => { if (!yes) drop(id); }); if (r.code === 'none') drop(id); if (r.code === 'ok' && yes) await refresh(); return r; }
+export async function answer(id, yes) { const r = await act('answer_friend', { p_id: id, p_yes: yes }, () => { if (!yes) drop(id); });
+  if (yes && ['ok', 'none'].includes(r.code)) await refresh();
+  if (r.code !== 'none') return r;
+  if (yes && circle.people.some((p) => p.id === id && p.state === 'friends')) return { code: 'ok' }; // the first press had worked, only its answer was lost
+  drop(id); return r;
+}
 export async function block(id, report) { const r = await act('block_user', { p_id: id, p_report: report }, () => drop(id)); if (r.code === 'none') drop(id); return r; }
 export const visit = (id) => act('visit_garden', { p_id: id });
 

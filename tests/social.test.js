@@ -247,6 +247,20 @@ describe.skipIf(why)('switched on, with the real library and the real SQL', { ti
     const a = await on(); await befriend(a, 'nang.som'); await nextTick(); disk.set(V2, JSON.stringify({ ...saved(), ready: false, social: null })); hear.storage.forEach((f) => f({ key: V2 })); expect([a.linked(), a.soc.circle.people]).toEqual([null, []]); server.calls.length = 0; await a.soc.refresh(); expect(server.calls).toEqual([]);
   });
 
+  it('accepting again after a lost answer finds the friend', async () => {
+    const a = await on(), id = await other('nang.som'); await db.rpc(id, 'ask_friend', 'may.nho'); await a.soc.refresh(); server.rule = (n) => (n === 'answer_friend' ? 'mute' : undefined); expect((await a.soc.answer(id, true)).code).toBe('net');
+    server.rule = () => undefined; expect((await a.soc.answer(id, true)).code).toBe('ok'); expect(a.soc.circle.people).toMatchObject([{ id, state: 'friends' }]);
+    expect((await a.soc.answer(uuid(), true)).code).toBe('none');
+  });
+  it('an old answer never undoes what another tab did meanwhile', async () => {
+    const a = await on(); let go; server.rule = (n) => (n === 'my_state' ? { then: (f) => { go = f; } } : undefined); const p = a.soc.refresh(); await vi.waitFor(() => expect(go).toBeTruthy(), 5000);
+    const old = await db.rpc(a.id, 'my_state'); a.store.wallet.seeds -= 1; go({ status: 200, out: old }); await p; expect(a.store.wallet.seeds).toBe(9);
+  });
+  it('renews the sign-in in one tab at a time, and does not keep the visitor waiting', async () => {
+    const a = await on(), names = []; navigator.locks = { request: (n, f) => { names.push(n); return f(); } }; await a.soc.refresh(); expect(names).toContain(KEY);
+    navigator.locks = { request: () => new Promise(() => {}) }; const began = Date.now(); expect((await a.soc.refresh()).code).toBe('net'); expect(Date.now() - began).toBeLessThan(9500); expect(disk.has(KEY)).toBe(true);
+  });
+
   it('never sends or queues a word that was typed', async () => {
     const mark = 'XƯƠNGRỒNG'; await app({ url: server.url }); expect((await (await import('../src/services/social.js')).turnOn(`ban.toi ${mark}`)).code).toBe('bad_nick'); expect(server.calls).toEqual([]);
     const a = await on(); // let a worry go, the way the screen does it
