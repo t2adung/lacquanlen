@@ -1,12 +1,18 @@
 <script setup>
-import { onMounted, onUnmounted } from 'vue';
+import { onMounted, onUnmounted, watch } from 'vue';
 import { store, ui, go } from '../store.js';
 import { notes } from '../services/config.js';
 import LogoMark from '../components/LogoMark.vue'; import Icon from '../components/Icon.vue'; import Seed from '../components/Seed.vue'; import LangSwitch from '../components/LangSwitch.vue';
 import phone from '../assets/garden-phone.webp'; import web from '../assets/garden-web.webp'; import jar from '../assets/jar-tile.webp'; import bub from '../assets/bubbles-tile.webp'; import whe from '../assets/wheel-tile.webp';
 const games = [['jar', jar, 'jar', 'sand'], ['let-go', bub, 'letgo', 'sky'], ['wheel', whe, 'wheel', 'lilac']];
 // The daily note opens by itself once a day, a moment after the logo has played.
-onMounted(() => { const d = store.wallet.day; if (store.noteDay && store.noteDay !== d) setTimeout(() => { if (ui.view === 'home' && !ui.gift) { store.note = (store.note + 1) % notes(store.lang).length; ui.note = true; } }, 3400); store.noteDay = d; });
+// It follows wallet.day, because the new day may begin just after this screen opens, or while it stays open past midnight.
+let late = 0;
+watch(() => store.wallet.day, (d) => {
+  if (store.noteDay && store.noteDay !== d) { clearTimeout(late); late = setTimeout(() => { if (!ui.gift && !ui.note) { store.note = (store.note + 1) % notes(store.lang).length; ui.note = true; } }, 3400); }
+  store.noteDay = d;
+}, { immediate: true });
+onUnmounted(() => clearTimeout(late));
 // Fetches the 3D code while nothing else happens, so the garden opens sooner. It builds no scene.
 const soon = window.requestIdleCallback || ((f) => setTimeout(f, 2500)), drop = window.cancelIdleCallback || clearTimeout;
 let wait = 0;

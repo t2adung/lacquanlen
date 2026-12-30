@@ -44,6 +44,9 @@ nav button{display:flex;flex-direction:column;align-items:center;justify-content
 .toast{position:absolute;z-index:10;left:16px;right:16px;bottom:146px;display:flex;justify-content:center;pointer-events:none}.toast span{background:var(--ink);color:#fff;border-radius:22px;padding:12px 20px;font-size:15px;text-align:center;animation:rise .3s ease-out}
 @media(min-width:900px){.scrim{align-items:center;padding:24px}.sheet{border-radius:30px;margin:auto}}
 
+/* a phone on its side: no ad, and a thin menu, so there is room for the page itself */
+@media(max-height:480px) and (max-width:959px){.ad{display:none}nav div{height:48px}nav button{flex-direction:row;gap:4px}nav span{width:44px}.toast{bottom:64px}}
+
 /* motion */
 .logo *{transform-box:fill-box}.letter{fill:var(--pri);transform-origin:50% 100%;animation:letter .6s ease-out backwards}.grow{transform-origin:50% 50%;animation:grow .7s ease-out backwards}.spin{transform-origin:50% 50%;animation:spin 5s ease-in-out 2.5s infinite}.leaf{fill:#7fa873;animation:sprout .7s ease-out backwards}.leaf.l{transform-origin:100% 0}.leaf.r{transform-origin:0 0}.leaf.b{transform-origin:0 100%}.fall{transform-origin:50% 100%;animation:fall .7s ease-out backwards}.hop{transform-origin:50% 100%;animation:hop 5s ease-in-out 3s infinite}.pop{animation:pop .7s ease-out}
 @keyframes letter{from{transform:translateY(46px) scale(.6);opacity:0}60%{transform:translateY(-9px) scale(1.04);opacity:1}80%{transform:translateY(3px)}}

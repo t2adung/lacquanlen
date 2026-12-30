@@ -10,6 +10,7 @@ TRANG THAI: ĐANG LÀM
 - **1.13, các màn ngoài vườn:** Trang chủ dùng ảnh ngang cả khi rộng 600–899 px mà thấp, để slogan không đè lên cây.
 - **1.11:** xem `docs/specs/1.11.md`. Đáng chú ý: bỏ nút "Chép link" vì đã chốt chỉ chia sẻ ảnh; không hiện "nickname còn trống" vì chưa có máy chủ để kiểm tra; nickname phải bắt đầu bằng chữ.
 - **3.1–3.8:** xem `docs/specs/3.md`. Đáng chú ý: ví cũ chuyển lên máy chủ tối đa 10 hạt, phần dư chỉ dùng trên máy đó và không tặng được; ngày tính theo giờ Việt Nam.
+- **Điện thoại quay ngang:** ẩn quảng cáo và thu mỏng menu, để còn chỗ cho nội dung.
 
 ## Chưa trọn
 - **Vườn xếp lại chỗ khi vào bằng đường khác (1.10):** sửa ở 1.13, vì do Trang chủ và Vườn dùng chung một cảnh.
