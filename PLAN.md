@@ -68,14 +68,16 @@ Xong khi: người lạ mở link, tự chơi được mà không cần hướng
 
 ## Giai đoạn 3: Kết bạn (cần máy chủ)
 
-- [ ] 3.1 Supabase: đăng nhập ẩn danh kèm CAPTCHA.
-- [ ] 3.2 Bảng `profiles`, `friendships`, `seed_gifts`, `gardens`, `reports`. Bật phân quyền theo dòng (RLS) cho mọi bảng.
-- [ ] 3.3 Giới hạn số lời mời và số hạt tặng mỗi ngày ở máy chủ. Không gợi ý người lạ; phải gõ đúng nickname.
-- [ ] 3.4 Lọc nickname lại ở máy chủ, danh sách từ theo từng ngôn ngữ.
-- [ ] 3.5 Xóa tài khoản là xóa sạch trên máy chủ. Cập nhật trang Riêng tư.
-- [ ] 3.6 Thăm vườn: máy chủ chỉ lưu số khóm hoa và loại hoa hiếm, không lưu chữ người dùng gõ. Khi có tặng hạt, số hạt phải do máy chủ giữ.
-- [ ] 3.7 Nickname duy nhất: cột `nickname` viết thường, có ràng buộc UNIQUE; máy chủ lưu là bước quyết định, kiểm tra khi đang gõ chỉ để gợi ý. Hai người bấm cùng lúc thì một người nhận lỗi và được gợi ý tên khác. Giữ lại tên cấm (admin, support). Đổi tối đa 1 lần mỗi 30 ngày; nickname cũ khóa 90 ngày để tránh giả danh. Giới hạn số lần kiểm tra mỗi phút.
-- [ ] 3.8 Log: danh sách trường được phép ghi, có test chặn nội dung người dùng lọt vào log.
+Mã và kiểm thử 3.1–3.8 đã xong, chạy trên PostgreSQL tạm. **Chưa nối Supabase thật**, nên màn Bạn bè vẫn ghi "chưa mở". Việc cần làm để mở: mục 10 của `docs/specs/3.md`.
+
+- [x] 3.1 Supabase: đăng nhập ẩn danh kèm CAPTCHA.
+- [x] 3.2 Bảng `profiles`, `friendships`, `seed_gifts`, `gardens`, `reports`. Bật phân quyền theo dòng (RLS) cho mọi bảng.
+- [x] 3.3 Giới hạn số lời mời và số hạt tặng mỗi ngày ở máy chủ. Không gợi ý người lạ; phải gõ đúng nickname.
+- [x] 3.4 Lọc nickname lại ở máy chủ, danh sách từ theo từng ngôn ngữ.
+- [x] 3.5 Xóa tài khoản là xóa sạch trên máy chủ. Cập nhật trang Riêng tư.
+- [x] 3.6 Thăm vườn: máy chủ chỉ lưu số khóm hoa và loại hoa hiếm, không lưu chữ người dùng gõ. Khi có tặng hạt, số hạt phải do máy chủ giữ.
+- [x] 3.7 Nickname duy nhất: cột `nickname` viết thường, có ràng buộc UNIQUE; máy chủ lưu là bước quyết định, kiểm tra khi đang gõ chỉ để gợi ý. Hai người bấm cùng lúc thì một người nhận lỗi và được gợi ý tên khác. Giữ lại tên cấm (admin, support). Đổi tối đa 1 lần mỗi 30 ngày; nickname cũ khóa 90 ngày để tránh giả danh. Giới hạn số lần kiểm tra mỗi phút.
+- [x] 3.8 Log: danh sách trường được phép ghi, có test chặn nội dung người dùng lọt vào log.
 
 Xong khi: có test chứng minh một tài khoản không đọc hay sửa được dữ liệu của người khác.
 
