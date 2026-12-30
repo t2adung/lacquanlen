@@ -1,4 +1,4 @@
-TRANG THAI: ĐANG LÀM (chờ lượt chụp cuối)
+TRANG THAI: XONG
 
 # Báo cáo chạy khi chủ dự án vắng mặt
 
