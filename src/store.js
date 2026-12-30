@@ -1,10 +1,10 @@
 import { nextTick, reactive, watch } from 'vue';
 import { localDay, newWallet, refill, spend, earn, hold, RULES } from './services/economy.js';
 import { showRewarded } from './services/ads.js';
-import { levelOf, migrate } from './services/flowers.js'; import { config } from './services/config.js';
+import { levelOf, migrate } from './services/flowers.js'; import { splitNames, cleanName, cleanNick } from './services/nickname.js'; import { config } from './services/config.js';
 
 const KEY = 'lacquan.v2', OLD = 'lacquan.v1';
-const fresh = () => ({ v: 2, lang: (navigator.language || 'vi').toLowerCase().startsWith('vi') ? 'vi' : 'en', ready: false, nick: '', tag: '', wallet: newWallet(localDay()), flowers: {}, level: 1, bed: [], past: [], jar: [], noteDay: '', note: Math.floor(Math.random() * 1000), deck: [], alerts: { daily: false, rest: false, time: '08:00', sent: {} } });
+const fresh = () => ({ v: 2, lang: (navigator.language || 'vi').toLowerCase().startsWith('vi') ? 'vi' : 'en', ready: false, name: '', nick: '', wallet: newWallet(localDay()), flowers: {}, level: 1, bed: [], past: [], jar: [], noteDay: '', note: Math.floor(Math.random() * 1000), deck: [], alerts: { daily: false, rest: false, time: '08:00', sent: {} } });
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; /* broken, or storage is off */ } };
 const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch { return false; /* private mode: play on without saving */ } };
 const dropOld = () => { try { localStorage.removeItem(OLD); } catch { /* storage is off */ } };
@@ -20,11 +20,11 @@ function mend(s) {
   out.alerts = { ...f.alerts, ...out.alerts }; out.alerts.sent = { ...out.alerts.sent };
   out.jar = list(out.jar, (n) => typeof n?.t === 'string' && !Number.isNaN(Date.parse(n.d)));
   out.past = list(out.past, (p) => Array.isArray(p?.bed));
-  return out;
+  return splitNames(out);
 }
 // The v1 copy stays until a later visit has read v2 safely.
 function load() {
-  const s = read(KEY); if (whole(s)) { dropOld(); return mend(s); }
+  const s = read(KEY); if (whole(s)) { dropOld(); const next = mend(s); if ('tag' in s || next.name !== s.name || next.nick !== s.nick) save(next); return next; }
   const old = read(OLD); if (old?.v !== 1) return fresh();
   const next = mend(migrate(old, config.value.flowers)); 
   // No room for both copies: v2 takes the place of v1, or v1 goes back if even that fails.
@@ -33,7 +33,7 @@ function load() {
 }
 export const store = reactive(load());
 // Short-lived things: never written to disk.
-export const ui = reactive({ view: 'home', blocked: false, out: false, gift: false, note: false, toast: '', calm: false, pick: '', draft: { jar: '', garden: '' } });
+export const ui = reactive({ view: 'home', out: false, gift: false, note: false, toast: '', calm: false, pick: '', draft: { jar: '', garden: '' } });
 
 let mute = false, erased = false;
 watch(store, () => { if (!mute) save(store); }, { deep: true });
@@ -49,7 +49,7 @@ watch(() => store.lang, (l) => { document.documentElement.lang = l; }, { immedia
 let toastTimer = 0;
 export function toast(text) { ui.toast = text; clearTimeout(toastTimer); toastTimer = setTimeout(() => { ui.toast = ''; }, 3200); }
 
-const views = ['home', 'explore', 'garden', 'gaze', 'flowers', 'jar', 'let-go', 'wheel', 'seeds', 'friends', 'me', 'alerts', 'nickname', 'rules', 'backup'];
+const views = ['home', 'explore', 'garden', 'gaze', 'flowers', 'jar', 'let-go', 'wheel', 'seeds', 'friends', 'me', 'alerts', 'share', 'nickname', 'rules', 'backup'];
 export function go(view) { if (location.hash.slice(1) !== view) location.hash = view; else route(); }
 export function route() {
   const v = location.hash.slice(1);
@@ -67,9 +67,8 @@ export async function watchAd() {
   if (store.wallet.ads >= RULES.adMax) return 0;
   return (await showRewarded()) ? reward('ad') : 0;
 }
-export function start(nick) {
-  store.nick = nick;
-  store.tag = String(1000 + Math.floor(Math.random() * 9000));
+export function start(name, nick) {
+  store.name = cleanName(name); store.nick = cleanNick(nick);
   if (!store.ready) { store.wallet = newWallet(localDay()); store.ready = true; ui.gift = true; }
 }
 export function wipe() { const lang = store.lang; Object.assign(store, fresh(), { lang }); ui.pick = ''; Object.assign(ui.draft, { jar: '', garden: '' }); erased = true; dropOld(); go('home'); }

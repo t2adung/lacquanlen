@@ -9,6 +9,7 @@ const ask = ref(false);
     <div class="duo tall mine"><NickCard><button class="pri small" @click="go('nickname')">{{ $t('change') }}</button></NickCard>
     <div class="rows">
       <button @click="go('alerts')"><span>{{ $t('alerts') }}</span><Icon name="next" /></button>
+      <button @click="go('share')"><span>{{ $t('share') }}</span><Icon name="next" /></button>
       <div><span>{{ $t('language') }}</span><LangSwitch short /></div>
       <button @click="go('backup')"><span>{{ $t('backup') }}</span><Icon name="next" /></button>
       <button @click="go('rules')"><span>{{ $t('rules') }}</span><Icon name="next" /></button>

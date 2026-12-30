@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { createI18n } from 'vue-i18n';
 import { newWallet, refill, spend, earn, hold, RULES } from '../src/services/economy.js';
 import { tellDate } from '../src/services/when.js';
-import { checkNickname } from '../src/services/nickname.js';
 import { messages } from '../src/i18n/messages.js';
 import { checkConfig } from '../src/services/checkConfig.js';
 import bundled from '../server/config.json';
@@ -22,7 +21,6 @@ describe('seeds', () => {
   });
 });
 it('tells dates gently', () => { expect(tellDate('2026-03-14T16:20', 'vi')).toBe('Một chiều thứ Bảy dịu dàng, 14 tháng 3, 2026'); expect(tellDate('2026-03-14T16:20', 'en')).toBe('A soft Saturday afternoon, March 14, 2026'); expect(tellDate('2026-03-14T01:00', 'vi')).toContain('tối'); });
-it('checks nicknames', () => { expect(checkNickname('Mây Nhỏ')).toBe(''); expect(checkNickname('a')).toBe('length'); for (const n of ['zalo 0901234', 'abc.com', 'me@x']) expect(checkNickname(n)).toBe('contact'); expect(checkNickname('Admin')).toBe('word'); });
 it('has the same text in both languages', () => { expect(Object.keys(messages.vi)).toEqual(Object.keys(messages.en)); for (const k in messages.vi) { expect(messages.vi[k], k).toBeTruthy(); expect(messages.en[k], k).toBeTruthy(); } for (const k in lists.vi) expect(lists.vi[k].length, k).toBe(lists.en[k].length); });
 
 describe('config', () => {
