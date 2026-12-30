@@ -9,11 +9,24 @@ const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch 
 const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch { return false; /* private mode: play on without saving */ } };
 const dropOld = () => { try { localStorage.removeItem(OLD); } catch { /* storage is off */ } };
 const whole = (s) => s?.v === 2 && Number.isInteger(s.level) && s.level > 0 && s.flowers && typeof s.flowers === 'object' && Array.isArray(s.bed) && Array.isArray(s.past);
+// Fills in anything missing or damaged, field by field, so one bad value never breaks a screen.
+const list = (v, ok) => (Array.isArray(v) ? v.filter(ok) : []);
+function mend(s) {
+  const f = fresh(), out = { ...f };
+  for (const k in s) if (!(k in f) || (typeof s[k] === typeof f[k] && s[k] !== null && Array.isArray(s[k]) === Array.isArray(f[k]))) out[k] = s[k];
+  out.wallet = { ...f.wallet, ...out.wallet };
+  for (const k of ['seeds', 'jar', 'challenge', 'ads']) if (!(Number.isInteger(out.wallet[k]) && out.wallet[k] >= 0)) out.wallet[k] = f.wallet[k];
+  if (!/^\d{4}-\d\d-\d\d$/.test(out.wallet.day)) out.wallet.day = f.wallet.day;
+  out.alerts = { ...f.alerts, ...out.alerts }; out.alerts.sent = { ...out.alerts.sent };
+  out.jar = list(out.jar, (n) => typeof n?.t === 'string' && !Number.isNaN(Date.parse(n.d)));
+  out.past = list(out.past, (p) => Array.isArray(p?.bed));
+  return out;
+}
 // The v1 copy stays until a later visit has read v2 safely.
 function load() {
-  const s = read(KEY); if (whole(s)) { dropOld(); return { ...fresh(), ...s }; }
+  const s = read(KEY); if (whole(s)) { dropOld(); return mend(s); }
   const old = read(OLD); if (old?.v !== 1) return fresh();
-  const next = { ...fresh(), ...migrate(old, config.value.flowers) }; 
+  const next = mend(migrate(old, config.value.flowers)); 
   // No room for both copies: v2 takes the place of v1, or v1 goes back if even that fails.
   if (!save(next)) { try { const text = localStorage.getItem(OLD); dropOld(); if (!save(next)) localStorage.setItem(OLD, text); } catch { /* storage is off */ } }
   return next;
@@ -27,7 +40,7 @@ watch(store, () => { if (!mute) save(store); }, { deep: true });
 watch(config, (c) => { store.level = levelOf(store.flowers, c.flowers, store.level); });
 // Another tab saved: take its copy, so two open tabs never overwrite each other. Not saved again here, or the tabs would echo forever.
 globalThis.addEventListener?.('storage', (e) => {
-  if (e.key === KEY) { const s = read(KEY); if (whole(s)) { mute = true; Object.assign(store, fresh(), s); nextTick(() => { mute = false; }); } }
+  if (e.key === KEY) { const s = read(KEY); if (whole(s)) { mute = true; Object.assign(store, mend(s)); nextTick(() => { mute = false; }); } }
   // A tab still running the old app wrote v1: keep its new jar notes, unless words were erased here since.
   if (e.key === OLD && e.newValue) { if (erased) dropOld(); else addNotes(read(OLD)?.jar || []); }
 });
@@ -43,7 +56,7 @@ export function route() {
   ui.view = views.includes(v) ? v : 'home';
   Object.assign(ui, { out: false, calm: false });
 }
-export function newDay() { return store.ready ? refill(store.wallet, localDay()) : 0; }
+export function newDay() { const n = store.ready ? refill(store.wallet, localDay()) : 0; if (n) ui.out = false; return n; }
 
 // Returns true when a seed was spent; otherwise opens the "out of seeds" sheet.
 export function useSeed(n = 1) { newDay(); if (spend(store.wallet, n)) return true; ui.out = true; return false; }

@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onUnmounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { store, ui, go, newDay, useSeed, pace } from '../store.js';
+import { store, ui, go, newDay, useSeed, pace, toast } from '../store.js';
 import { RULES } from '../services/economy.js'; import { config } from '../services/config.js'; import { isOpen, plantFlower, progress } from '../services/flowers.js'; import { usePanel } from '../components/usePanel.js';
 import { lists } from '../i18n/lists.js';
 import TopBar from '../components/TopBar.vue'; import Seed from '../components/Seed.vue'; import Icon from '../components/Icon.vue'; import Sheet from '../components/Sheet.vue'; import FlowerPic from '../components/FlowerPic.vue';
@@ -20,7 +20,7 @@ function plant() {
   if (wait) { if (wait > 0) said.value = t('gardenWait', { n: wait, max: RULES.hourMax }); return; }
   if (!useSeed(f.price)) return;
   const done = plantFlower(store, f.id, list, store.wallet.day); ui.draft.garden = '';
-  said.value = done.archived ? t('newBed') : t('bloomed', { x });
+  said.value = t('bloomed', { x }); if (done.archived) toast(t('newBed'));
   if (done.opened) { ui.pick = ''; opened.value = list.find((k) => k.id === done.opened); }
 }
 const low = (x) => x.charAt(0).toLowerCase() + x.slice(1);

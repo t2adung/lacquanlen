@@ -82,6 +82,16 @@ describe('storage', () => {
     s.store.nick = 'mine'; await nextTick(); expect(read('lacquan.v2').nick).toBe('mine');
     s.removeNote('2026-05-05T10:00'); disk.set('lacquan.v1', more); hear({ key: 'lacquan.v1', newValue: more }); expect(disk.has('lacquan.v1')).toBe(false); expect(s.store.jar.length).toBe(n);
   });
+  it('mends damaged fields and keeps the good ones', async () => {
+    for (const bad of [{ wallet: {} }, { wallet: null }, { wallet: { seeds: 'x', day: 5 } }, { jar: null }, { jar: [null, { t: 5 }, { t: 'ok', d: '2026-01-01T10:00' }] }, { alerts: null }, { deck: 3 }]) {
+      disk.clear(); disk.set('lacquan.v1', JSON.stringify({ ...old(28), ...bad })); const { store } = await open(), k = JSON.stringify(bad);
+      expect(Number.isInteger(store.wallet.seeds), k).toBe(true); expect(store.wallet.day, k).toMatch(/^\d{4}-/); expect(store.jar.every((n) => n.t && n.d), k).toBe(true); expect(store.alerts.time, k).toBeTruthy(); expect(Array.isArray(store.deck), k).toBe(true); expect(store.nick, k).toBe('may.nho'); expect(store.bed.length, k).toBe(28);
+    }
+    disk.clear(); disk.set('lacquan.v2', JSON.stringify({ v: 2, level: 1, flowers: { F01: 1 }, bed: ['F01'], past: [{}, null, { d: '', bed: ['F01'] }] })); expect((await open()).store.past.length).toBe(1);
+  });
+  it('closes the out-of-seeds sheet when a new day brings seeds', async () => {
+    disk.set('lacquan.v1', JSON.stringify(old(28))); const { store, ui, newDay } = await open(); store.ready = true; store.wallet.day = '2020-01-01'; ui.out = true; expect(newDay()).toBe(5); expect(ui.out).toBe(false);
+  });
   it('climbs when a new config asks for less', async () => {
     const { nextTick } = await import('vue'); disk.set('lacquan.v1', JSON.stringify(old(28))); const { store } = await open(); expect(store.level).toBe(2);
     const { config } = await import('../src/services/config.js'), was = config.value; config.value = { ...was, flowers: was.flowers.map((f) => (f.id === 'F02' ? { ...f, need: 10 } : f)) }; await nextTick(); expect(store.level).toBe(3); config.value = was;
