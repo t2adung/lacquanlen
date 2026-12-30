@@ -49,7 +49,7 @@ Lỗi đã thấy khi chạy thử:
 - [ ] 1.9 Excel đã duyệt và nạp ngày 30/12/2026 (205 câu, 10 loài hoa, 40 thử thách, 15 luật). Vòng quay đã rút kiểu xáo bài; còn thiếu nút đổi 1 lần miễn phí.
 - [x] 1.10 Hoa lên cấp: chọn loài khi trồng, đếm bông theo loài, màn Bộ sưu tập, thay `garden3d.js` bằng `gardenField.js`. Chuyển dữ liệu cũ (`planted`, `rare`) sang cách đếm mới.
 
-- [ ] 1.11 Cập nhật mã theo thiết kế mới: bỏ năm sinh, tách tên hiển thị và nickname, thêm màn Chia sẻ khu vườn. Bản web không có máy chủ thì chưa kiểm tra trùng được, nên phải ghi rõ nickname chỉ được giữ khi có mạng ở Giai đoạn 3.
+- [x] 1.11 Cập nhật mã theo thiết kế mới: bỏ năm sinh, tách tên hiển thị và nickname, thêm màn Chia sẻ khu vườn. Bản web không có máy chủ thì chưa kiểm tra trùng được, nên phải ghi rõ nickname chỉ được giữ khi có mạng ở Giai đoạn 3.
 
 - [ ] 1.12 Ngôn ngữ: tách `messages.js` thành `src/i18n/vi.js` và `en.js`, mỗi máy chỉ tải ngôn ngữ đang dùng; ngày và số dùng `Intl`; `?lang=en` trên link mở đúng ngôn ngữ; tiêu đề trang đổi theo ngôn ngữ. Thêm ngôn ngữ mới chỉ cần thêm một file; thiếu câu nào thì hiện tiếng Anh. Test: hai file cùng bộ khóa, không câu nào trống, chữ tiếng Anh không làm tràn nút ở 360 px.
 - [x] 1.13 Dựng lại giao diện web và điện thoại theo `docs/design/` (xem bảng đối chiếu trong `docs/DEM.md`).

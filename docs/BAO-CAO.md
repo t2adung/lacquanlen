@@ -14,6 +14,7 @@ TRANG THAI: ĐANG LÀM
 - **1.12, 1.9, 2.3:** xem `docs/specs/`. Đáng chú ý: `?lang=en` trên link không đổi lựa chọn đã lưu; nút đổi thử thách nằm cạnh nhãn vì thiết kế chưa vẽ.
 
 ## Chưa trọn
+- **Tên hiển thị (1.11):** emoji ghép (ví dụ gia đình) bị tách thành emoji rời; đường dẫn lạ như `bit.ly/x` chưa bị chặn.
 - **Vườn ở cỡ 1024×768:** 27 trên 28 bông thấy được; các cỡ khác đã đo đều đủ.
 
 ## Cần chủ dự án làm
