@@ -4,19 +4,20 @@ const tag = String(1000 + Math.floor(Math.random() * 9000)); // the same digits 
 <script setup>
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { store, start, go } from '../store.js'; import { checkName, checkNickname, makeNick } from '../services/nickname.js'; import { lists } from '../i18n/index.js';
+import { store, ui, start, go } from '../store.js'; import { checkName, checkNickname, makeNick } from '../services/nickname.js'; import { lists } from '../i18n/index.js';
 import LogoMark from '../components/LogoMark.vue'; import LangSwitch from '../components/LangSwitch.vue'; import TopBar from '../components/TopBar.vue'; import phone from '../assets/garden-phone.webp'; import web from '../assets/garden-web.webp';
-const { t } = useI18n(), first = !store.ready, name = ref(store.name), nick = ref(store.nick), n = ref(Math.floor(Math.random() * 8));
+const { t } = useI18n(), first = !store.ready, name = ref(first ? ui.draft.name : store.name), nick = ref(first ? ui.draft.nick : store.nick), n = ref(Math.floor(Math.random() * 8));
 const badName = computed(() => checkName(name.value)), badNick = computed(() => checkNickname(nick.value));
 const red = (bad) => bad === 'contact' || bad === 'word';
 const nameSay = computed(() => (name.value && badName.value ? t({ contact: 'nickContact', word: 'nickWord' }[badName.value] || 'nameHint') : ''));
 const nickSay = computed(() => t({ '': 'nickLocal', contact: 'nickContact', word: 'nickWord' }[badNick.value] || 'nickHint'));
 const ok = computed(() => !badName.value && !badNick.value);
 // The first time, the nickname follows the name until the visitor types one. Emptying the field hands it back.
-let own = !first;
-const follow = () => { if (!own) nick.value = name.value.trim() ? makeNick(name.value, tag) : ''; };
+const own = ref(!first || ui.draft.own);
+const follow = () => { if (!own.value) nick.value = name.value.trim() ? makeNick(name.value, tag) : ''; };
 watch(name, follow);
-function typed(e) { if (first) own = !!e.target.value.trim(); }
+if (first) watch([name, nick, own], () => { Object.assign(ui.draft, { name: name.value, nick: nick.value, own: own.value }); }); // in memory only, for a look at the privacy page and back
+function typed(e) { if (first) own.value = !!e.target.value.trim(); }
 function suggest() { const l = lists.value.names; name.value = l[n.value++ % l.length]; }
 function save() { if (ok.value) { start(name.value, nick.value); go(first ? 'home' : 'me'); } }
 </script>
@@ -32,7 +33,7 @@ function save() { if (ok.value) { start(name.value, nick.value); go(first ? 'hom
         <small id="nick-loi" aria-live="polite" :class="{ red: red(badNick) }">{{ nickSay }}</small>
         <button class="pri" type="submit" data-main :disabled="!ok">{{ $t(first ? 'begin' : 'save') }}</button>
       </form>
-      <p v-if="first" class="fine">{{ $t('startNote') }}</p>
+      <template v-if="first"><p class="fine">{{ $t('startNote') }}</p><button class="link quiet" @click="go('privacy')">{{ $t('privacy') }}</button></template>
     </div>
   </div>
 </template>

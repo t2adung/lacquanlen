@@ -13,12 +13,12 @@ const messages = { vi: vi.messages, en: en.messages };
 const { PORT = 4179, DIST = 'dist', OUT = 'anh-chup' } = process.env;
 const chrome = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/opt/pw-browsers/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((p) => p && existsSync(p));
 const sizes = [[360, 640], [390, 844], [820, 1180], [1440, 900]];
-const views = ['home', 'explore', 'garden', 'gaze', 'flowers', 'jar', 'let-go', 'wheel', 'seeds', 'friends', 'me', 'alerts', 'nickname', 'rules', 'backup'];
-const passes = ['first', 'calm', 'share', 'share-save', 'share-empty', 'out', 'wheel-open', 'wheel-swapped', 'past']; // no data yet; resting for 40 seconds; a browser that can send pictures, one that cannot, a garden with no flowers; no seeds left, seen after a press on the wheel; the longest challenge open, before and after the free swap; a garden of 1,000 flowers put away
+const views = ['home', 'explore', 'garden', 'gaze', 'flowers', 'jar', 'let-go', 'wheel', 'seeds', 'friends', 'me', 'alerts', 'nickname', 'rules', 'backup', 'privacy', 'contact'];
+const passes = ['first', 'first-privacy', 'first-contact', 'calm', 'share', 'share-save', 'share-empty', 'out', 'wheel-open', 'wheel-swapped', 'past']; // no data yet; the two pages open to people who have not signed up; resting for 40 seconds; a browser that can send pictures, one that cannot, a garden with no flowers; no seeds left, seen after a press on the wheel; the longest challenge open, before and after the free swap; a garden of 1,000 flowers put away
 // The main button of each screen, marked data-main, and the text it carries.
 const main = { home: 'enterGarden', garden: 'plant', flowers: 'plantThis', jar: 'drop', 'let-go': 'blow', wheel: 'spin', 'wheel-open': 'spin', 'wheel-swapped': 'spin', first: 'begin', nickname: 'save', share: 'shareGo', 'share-save': 'savePic', 'share-empty': 'giftGo' };
 // Words each screen must show, and words it must not.
-const says = { me: ['Mây Nhỏ', '@maynho'], friends: ['Mây Nhỏ', '@maynho', 'nickLocal'], first: ['showName', 'nickname', 'startNote'], nickname: ['nickLocal'], share: ['showNick', 'savePic', 'shareSafe'], 'share-save': ['shareNo', 'shareSafe'], 'share-empty': ['gazeEmpty'], out: ['outTitle', 'outText', 'outAd', 'outJar', 'tomorrow'], 'wheel-open': ['swap', 'challenge', 'didIt'], 'wheel-swapped': ['challenge', 'didIt'] };
+const says = { me: ['Mây Nhỏ', '@maynho'], friends: ['Mây Nhỏ', '@maynho', 'nickLocal'], first: ['showName', 'nickname', 'startNote', 'privacy'], privacy: ['privacy'], contact: ['contact', 'contactText', 'contactBug', 'contactNote'], 'first-privacy': ['privacy'], 'first-contact': ['contact', 'contactText'], nickname: ['nickLocal'], share: ['showNick', 'savePic', 'shareSafe'], 'share-save': ['shareNo', 'shareSafe'], 'share-empty': ['gazeEmpty'], out: ['outTitle', 'outText', 'outAd', 'outJar', 'tomorrow'], 'wheel-open': ['swap', 'challenge', 'didIt'], 'wheel-swapped': ['challenge', 'didIt'] };
 const never = { me: ['#1234'], friends: ['#1234'], 'share-save': ['shareGo'], 'share-empty': ['showNick', 'shareGo', 'savePic'], wheel: ['swap', 'didIt'], 'wheel-swapped': ['swap'] };
 const still = ['home', 'garden', 'jar', 'let-go', 'wheel', 'wheel-open', 'wheel-swapped']; // never scroll at 360×640
 const only = process.argv.slice(2), odd = only.filter((v) => ![...views, ...passes].includes(v));
@@ -109,20 +109,20 @@ async function shoot({ lang, size: [width, height], list }) {
   let at = `${lang} ${width}×${height}`;
   try {
     page.on('pageerror', (e) => say(`${at}: ${e.message}`));
-    if (list[0] !== 'first') await page.addInitScript((s) => { if (!localStorage.getItem('lacquan.v1') && !localStorage.getItem('lacquan.v2')) localStorage.setItem('lacquan.v1', JSON.stringify(s)); }, { ...sample(lang, { past: 1028, 'share-empty': 0 }[list[0]] ?? 28, list[0] === 'out' ? 0 : 6), turn });
+    if (!list[0].startsWith('first')) await page.addInitScript((s) => { if (!localStorage.getItem('lacquan.v1') && !localStorage.getItem('lacquan.v2')) localStorage.setItem('lacquan.v1', JSON.stringify(s)); }, { ...sample(lang, { past: 1028, 'share-empty': 0 }[list[0]] ?? 28, list[0] === 'out' ? 0 : 6), turn });
     if (list[0].startsWith('share')) await page.addInitScript((can) => { navigator.canShare = can ? () => true : undefined; navigator.share = can ? async () => {} : undefined; }, list[0] === 'share');
-    await page.goto(url);
+    await page.goto(list[0].startsWith('first-') ? `${url}#${list[0].slice(6)}` : url); // straight to the page, as from a link
     await page.waitForSelector('.app', { timeout: 10000 }); // drawn once the language file is here
     for (const v of list) {
       at = `${lang} ${width}×${height} ${v}`;
-      if (v !== 'first') await page.evaluate((h) => { location.hash = h; }, { calm: 'garden', past: 'flowers', 'share-save': 'share', 'share-empty': 'share', out: 'wheel', 'wheel-open': 'wheel', 'wheel-swapped': 'wheel' }[v] || v);
+      if (!v.startsWith('first')) await page.evaluate((h) => { location.hash = h; }, { calm: 'garden', past: 'flowers', 'share-save': 'share', 'share-empty': 'share', out: 'wheel', 'wheel-open': 'wheel', 'wheel-swapped': 'wheel' }[v] || v);
       await page.waitForTimeout(350);
       await page.evaluate(() => document.fonts.ready);
       // A canvas means a 3D scene: wait until it is built, then give it time to draw.
       const built = await page.waitForFunction(() => { const c = document.querySelector('.stage canvas'); return !c || (c.__garden && c.classList.contains('on')); }, null, { timeout: 60000 }).catch(() => null);
       if (!built) say(`${at}: cảnh 3D không dựng được`);
       // The right screen, not Home after a wrong address, and a scene where there must be one.
-      const want = { first: 'nickname', calm: 'garden', past: 'flowers', 'share-save': 'share', 'share-empty': 'share', out: 'wheel', 'wheel-open': 'wheel', 'wheel-swapped': 'wheel' }[v] || v;
+      const want = { first: 'nickname', 'first-privacy': 'privacy', 'first-contact': 'contact', calm: 'garden', past: 'flowers', 'share-save': 'share', 'share-empty': 'share', out: 'wheel', 'wheel-open': 'wheel', 'wheel-swapped': 'wheel' }[v] || v;
       if (!await page.locator(`.app.v-${want}`).count()) say(`${at}: không tới được màn ${want}`);
       if (['garden', 'gaze'].includes(want) && !await page.locator('.stage canvas').count()) say(`${at}: không có cảnh 3D`);
       if (main[v] && !messages[lang][main[v]]) say(`${at}: thiếu chữ của nút chính "${main[v]}"`);
@@ -140,6 +140,7 @@ async function shoot({ lang, size: [width, height], list }) {
       if (v === 'calm') await page.getByRole('button', { name: messages[lang].rest, exact: true }).click({ timeout: 60000 });
       if (await page.evaluate(() => !!document.querySelector('.stage canvas'))) await page.waitForTimeout(1500);
       if (v === 'calm' && await page.locator('.ad,nav').count()) say(`${at}: còn quảng cáo hoặc menu khi đang ngắm`);
+      if (v.startsWith('first') && await page.locator('.ad,nav').count()) say(`${at}: có quảng cáo hoặc menu khi chưa đăng ký`);
       if (v === 'past') {
         const head = page.getByRole('heading', { name: messages[lang].past, exact: true });
         await head.evaluate((h) => h.scrollIntoView({ block: 'start' }), null, { timeout: 10000 });
@@ -157,7 +158,7 @@ async function shoot({ lang, size: [width, height], list }) {
 const run = async (jobs, n) => { await Promise.all(Array.from({ length: n }, async () => { while (jobs.length) await shoot(jobs.shift()); })); };
 const each = (list) => (list.length ? ['vi', 'en'].flatMap((lang) => sizes.map((size) => ({ lang, size, list }))) : []);
 // Four visitors at a time: the 3D garden is drawn by the CPU here, so more would only slow each other down. The garden of 1,000 comes last, two at a time.
-await run([...each(views.filter(wanted)), ...each(['first'].filter(wanted)), ...each(['calm'].filter(wanted))], 4);
+await run([...each(views.filter(wanted)), ...['first', 'first-privacy', 'first-contact'].filter(wanted).flatMap((v) => each([v])), ...each(['calm'].filter(wanted))], 4);
 for (const v of ['share', 'share-save', 'share-empty', 'out', 'wheel-open', 'wheel-swapped'].filter(wanted)) await run(each([v]), 2);
 await run(each(['past'].filter(wanted)), 2);
 await browser.close(); await server.close();

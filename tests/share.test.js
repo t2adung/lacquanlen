@@ -17,4 +17,5 @@ describe('sending the picture', () => {
   });
 });
 it('has no way to reach the jar or the worries', () => { for (const f of ['shareImage', 'snapshot', 'logo']) expect(readFileSync(`src/services/${f}.js`, 'utf8')).not.toMatch(/store\.js|localStorage/); });
-it('no longer asks for a birth year or keeps a tag', () => { for (const f of readdirSync('src', { recursive: true }).filter((n) => /\.(js|vue)$/.test(n))) expect(readFileSync(`src/${f}`, 'utf8'), f).not.toMatch(/birth|năm sinh|store\.tag|ui\.blocked/i); });
+// The privacy page may say that the app does not ask.
+it('no longer asks for a birth year or keeps a tag', () => { for (const f of readdirSync('src', { recursive: true }).filter((n) => /\.(js|vue)$/.test(n))) expect(readFileSync(`src/${f}`, 'utf8').replace(/^ *\['age', .*$/m, ''), f).not.toMatch(/birth|năm sinh|store\.tag|ui\.blocked/i); });

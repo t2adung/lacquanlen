@@ -12,7 +12,9 @@ const ask = ref(false);
       <button @click="go('share')"><span>{{ $t('share') }}</span><Icon name="next" /></button>
       <div><span>{{ $t('language') }}</span><LangSwitch short /></div>
       <button @click="go('backup')"><span>{{ $t('backup') }}</span><Icon name="next" /></button>
+      <button @click="go('privacy')"><span>{{ $t('privacy') }}</span><Icon name="next" /></button>
       <button @click="go('rules')"><span>{{ $t('rules') }}</span><Icon name="next" /></button>
+      <button @click="go('contact')"><span>{{ $t('contact') }}</span><Icon name="next" /></button>
     </div>
     <button class="link danger" @click="ask = true">{{ $t('wipe') }}</button></div>
     <Sheet v-if="ask" :label="$t('wipeTitle')" @close="ask = false"><h2>{{ $t('wipeTitle') }}</h2><p>{{ $t('wipeText') }}</p><div class="stack"><button class="pri" @click="ask = false">{{ $t('keep') }}</button><button class="sec red" @click="wipe">{{ $t('wipeYes') }}</button></div></Sheet>

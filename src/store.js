@@ -34,10 +34,14 @@ function load() {
 }
 export const store = reactive(load());
 // Short-lived things: never written to disk.
-export const ui = reactive({ view: 'home', out: false, gift: false, note: false, toast: '', calm: false, pick: '', draft: { jar: '', garden: '' } });
+export const ui = reactive({ view: 'home', out: false, gift: false, note: false, toast: '', calm: false, pick: '', draft: { jar: '', garden: '', name: '', nick: '', own: false } });
+const dropNames = () => Object.assign(ui.draft, { name: '', nick: '', own: false });
+const dropDrafts = () => { ui.pick = ''; Object.assign(ui.draft, { jar: '', garden: '' }); dropNames(); };
 
 let mute = false, erased = false;
 watch(store, () => { if (!mute) save(store); }, { deep: true });
+// Names signed up, changed or wiped, here or in another tab: half-typed ones are out of date. A wipe takes every half-typed word.
+watch(() => [store.ready, store.name, store.nick].join('|'), () => (store.ready ? dropNames() : dropDrafts()), { flush: 'sync' });
 watch(config, (c) => { store.level = levelOf(store.flowers, c.flowers, store.level); });
 // Another tab saved: take its copy, so two open tabs never overwrite each other. Not saved again here, or the tabs would echo forever.
 globalThis.addEventListener?.('storage', (e) => {
@@ -57,7 +61,7 @@ export async function setLang(code) {
   if (done) { store.lang = code; picked = true; dropParam(); } else if (done === false) toast(i18n.global.t('langFail'));
 }
 
-const views = ['home', 'explore', 'garden', 'gaze', 'flowers', 'jar', 'let-go', 'wheel', 'seeds', 'friends', 'me', 'alerts', 'share', 'nickname', 'rules', 'backup'];
+const views = ['home', 'explore', 'garden', 'gaze', 'flowers', 'jar', 'let-go', 'wheel', 'seeds', 'friends', 'me', 'alerts', 'share', 'nickname', 'rules', 'backup', 'privacy', 'contact'];
 export function go(view) { if (location.hash.slice(1) !== view) location.hash = view; else route(); }
 export function route() {
   if (picked) dropParam(); // the Back button may bring an older address
@@ -80,7 +84,7 @@ export function start(name, nick) {
   store.name = cleanName(name); store.nick = cleanNick(nick);
   if (!store.ready) { store.wallet = newWallet(localDay()); store.ready = true; ui.gift = true; }
 }
-export function wipe() { const lang = store.lang; Object.assign(store, fresh(), { lang }); ui.pick = ''; Object.assign(ui.draft, { jar: '', garden: '' }); erased = true; dropOld(); go('home'); }
+export function wipe() { const lang = store.lang; Object.assign(store, fresh(), { lang }); dropDrafts(); erased = true; dropOld(); go('home'); }
 export function removeNote(d) { store.jar.splice(store.jar.findIndex((n) => n.d === d), 1); erased = true; dropOld(); }
 export function exportJar() { return JSON.stringify({ app: 'lacquan', v: 1, jar: store.jar }); }
 export function importJar(text) {

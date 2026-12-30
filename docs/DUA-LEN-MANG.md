@@ -13,3 +13,9 @@ Gộp pull request vào `main` là bản chính thức tự cập nhật. Mỗi 
 ## Kiểm tra
 - Mở `/api/config`: phải thấy nội dung JSON.
 - Biến môi trường khi cần: `VITE_SUPABASE_URL`, `VITE_SUPABASE_KEY`, `VITE_ADSENSE_CLIENT`, `VITE_ADSENSE_SLOT`. Chỉ đặt khóa công khai, vì mọi biến `VITE_` đều nằm trong mã gửi tới trình duyệt.
+
+## Trước khi mở cho người khác
+1. Điền `EMAIL` và `OWNER` trong `src/services/contact.js`.
+2. Đọc và duyệt trang "Quảng cáo và riêng tư" (`lists.privacy` trong `src/i18n/vi.js`, `en.js`). Đây là mô tả cách app chạy, **chưa có người am hiểu pháp luật xem**. Sửa nội dung thì sửa cả `UPDATED` trong `src/services/contact.js`.
+3. Trên Cloudflare: kiểm tra Web Analytics và các tính năng tự chèn mã đang tắt; nếu bật thì đoạn "Khi mở trang" không còn đúng. Xem Cloudflare ghi log gì, giữ bao lâu, và có đặt cookie bảo vệ không.
+4. Trước khi bật quảng cáo thật (`VITE_ADSENSE_CLIENT`): viết lại mục quảng cáo.

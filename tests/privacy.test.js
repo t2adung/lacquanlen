@@ -1,0 +1,64 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { createSSRApp, nextTick } from 'vue';
+import { renderToString } from 'vue/server-renderer';
+import { sections } from '../src/services/privacy.js'; import { mailto } from '../src/services/contact.js';
+import viFile from '../src/i18n/vi.js'; import enFile from '../src/i18n/en.js';
+
+const files = { vi: viFile, en: enFile };
+let disk, hear;
+beforeEach(() => {
+  disk = new Map(); hear = {}; vi.resetModules(); vi.doUnmock('../src/services/contact.js');
+  vi.stubGlobal('localStorage', { getItem: (k) => disk.get(k) ?? null, setItem: (k, v) => disk.set(k, v), removeItem: (k) => disk.delete(k) });
+  vi.stubGlobal('document', { documentElement: {}, createElement: () => ({}), querySelector: () => null }); vi.stubGlobal('navigator', { language: 'vi' }); vi.stubGlobal('location', { hash: '', search: '', href: 'https://a.b/' });
+  vi.stubGlobal('addEventListener', (k, f) => { hear[k] = f; });
+});
+async function draw(view, code = 'vi') {
+  const { change, i18n } = await import('../src/i18n/index.js'); await change(code);
+  return renderToString(createSSRApp((await import(`../src/views/${view}.vue`)).default).use(i18n));
+}
+
+describe('the privacy page', () => {
+  it('shows what is true for this build', () => {
+    expect(sections()).toEqual(['device', 'unsaved', 'server', 'ads', 'alerts', 'sharing', 'erase', 'age', 'changes']);
+    expect(sections({ social: false, ads: true })).toEqual(sections().map((k) => (k === 'ads' ? 'adsOn' : k)));
+  });
+  it('has every part in both languages, in the same order', () => {
+    const ids = files.vi.lists.privacy.map((s) => s[0]); expect(files.en.lists.privacy.map((s) => s[0])).toEqual(ids);
+    for (const ads of [false, true]) for (const id of sections({ ads })) expect(ids).toContain(id);
+    for (const f of Object.values(files)) for (const s of f.lists.privacy) { expect(s).toHaveLength(3); for (const x of s) expect(x.trim(), s[0]).toBeTruthy(); }
+  });
+  it('names the buttons as they are written', () => { for (const { lists, messages } of Object.values(files)) { const say = (id) => lists.privacy.find((s) => s[0] === id)[2]; expect(say('erase')).toContain(messages.wipe); expect(say('erase')).toContain(messages.me); expect(say('alerts')).toContain(messages.alerts); } });
+  for (const [code, day] of [['vi', '30 tháng 12, 2026'], ['en', 'December 30, 2026']]) it(`is drawn in ${code}`, async () => { vi.doMock('../src/services/contact.js', async (real) => ({ ...await real(), UPDATED: '2026-12-30' })); const html = await draw('Privacy', code); for (const id of sections()) expect(html).toContain(files[code].lists.privacy.find((s) => s[0] === id)[1]); expect(html).toContain(day); expect(html.match(/<section/g)).toHaveLength(9); });
+});
+
+// Fails on anything new that stores or sends data. Then change `lists.privacy` in both languages, UPDATED in contact.js, and this list.
+describe('what the privacy page promises', () => {
+  const src = readdirSync('src', { recursive: true }).filter((f) => /\.(js|vue)$/.test(f)).map((f) => [f.replaceAll('\\', '/'), readFileSync(`src/${f}`, 'utf8')]);
+  const using = (re) => src.filter(([, text]) => re.test(text)).map(([f]) => f).sort();
+  const why = 'new storage or network use: update the privacy page';
+  it('three keys on this device', () => {
+    expect(using(/\blocalStorage\b/), why).toEqual(['services/config.js', 'store.js']);
+    expect([...new Set(src.flatMap(([, text]) => text.match(/'lacquan\.[\w.]+'/g) || []))].sort(), why).toEqual(["'lacquan.config.v1'", "'lacquan.v1'", "'lacquan.v2'"]);
+    for (const [f, text] of src) for (const m of text.matchAll(/localStorage\.(?:get|set|remove)Item\(([^,)]+)/g)) expect(['KEY', 'OLD', 'k'], `${f}: ${why}`).toContain(m[1]);
+  });
+  it('no cookies and no other way to keep or send', () => { expect(using(/document\.cookie|cookieStore|sendBeacon|XMLHttpRequest|WebSocket|EventSource|sessionStorage|indexedDB|serviceWorker|PushManager|\bcaches\./), why).toEqual([]); });
+  it('one fetch, and one outside address: ads, only when switched on', () => { expect(using(/\bfetch\b/), why).toEqual(['services/config.js']); expect(using(/https?:\/\//), why).toEqual(['components/AdSlot.vue']); });
+});
+
+describe('the contact page', () => {
+  it('shows an unfilled address as plain text', async () => { vi.doMock('../src/services/contact.js', async (real) => ({ ...await real(), EMAIL: '[EMAIL]' })); const html = await draw('Contact'); expect(mailto('[EMAIL]')).toBe(''); expect(html).toContain('[EMAIL]'); expect(html).not.toContain('mailto:'); expect(html).not.toContain(`>${viFile.messages.copy}<`); });
+  it('links a real address and offers to copy it', async () => { vi.doMock('../src/services/contact.js', async (real) => ({ ...await real(), EMAIL: 'thu@vi.du' })); const html = await draw('Contact'); expect(html).toContain('href="mailto:thu@vi.du"'); expect(html).toContain(`>${viFile.messages.copy}<`); });
+});
+
+describe('half-typed names', () => {
+  const typed = { name: 'Dở Dang', nick: 'dodang', own: true }, none = { jar: '', garden: '', name: '', nick: '', own: false };
+  const other = async (s, change) => { disk.set('lacquan.v2', JSON.stringify({ ...s.store, ...change })); hear.storage({ key: 'lacquan.v2' }); await nextTick(); };
+  it('come back in the form and are never saved', async () => { const s = await import('../src/store.js'); Object.assign(s.ui.draft, typed); s.store.level = 2; await nextTick(); expect(await draw('Nickname')).toContain('value="Dở Dang"'); expect([...disk.values()].join()).not.toMatch(/dodang|Dở Dang/); });
+  it('go away on sign-up', async () => { const s = await import('../src/store.js'); Object.assign(s.ui.draft, typed); s.start('Mây Nhỏ', 'maynho'); expect(s.ui.draft).toEqual(none); });
+  it('go away when another tab signs up, and every draft goes when it wipes', async () => {
+    const s = await import('../src/store.js'); Object.assign(s.ui.draft, typed, { jar: 'half' });
+    await other(s, { ready: true, name: 'Mây Nhỏ', nick: 'maynho' }); expect(s.ui.draft).toEqual({ ...none, jar: 'half' });
+    await other(s, { ready: false, name: '', nick: '' }); expect(s.ui.draft).toEqual(none);
+  });
+});

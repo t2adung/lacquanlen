@@ -101,7 +101,7 @@ describe('storage', () => {
   it('leaves no copy in v1 after wiping, or deleting one note', async () => {
     const { nextTick } = await import('vue');
     disk.set('lacquan.v1', JSON.stringify(old(28))); let s = await open(); expect(disk.has('lacquan.v1')).toBe(true);
-    s.ui.draft.jar = 'half'; s.wipe(); await nextTick(); expect(s.ui.draft).toEqual({ jar: '', garden: '' }); expect(disk.has('lacquan.v1')).toBe(false); expect(read('lacquan.v2')).toMatchObject({ nick: '', jar: [], bed: [], past: [], flowers: {}, level: 1 });
+    s.ui.draft.jar = 'half'; s.wipe(); await nextTick(); expect(s.ui.draft).toEqual({ jar: '', garden: '', name: '', nick: '', own: false }); expect(disk.has('lacquan.v1')).toBe(false); expect(read('lacquan.v2')).toMatchObject({ nick: '', jar: [], bed: [], past: [], flowers: {}, level: 1 });
     disk.clear(); disk.set('lacquan.v1', JSON.stringify(old(28))); s = await open();
     s.removeNote(s.store.jar[0].d); await nextTick(); expect(disk.has('lacquan.v1')).toBe(false); expect(read('lacquan.v2')).toMatchObject({ nick: 'may.nho', jar: [] });
   });
