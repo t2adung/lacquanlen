@@ -10,6 +10,8 @@ import Home from './views/Home.vue'; import Explore from './views/Explore.vue'; 
 const { t } = useI18n();
 const views = { home: Home, explore: Explore, garden: Garden, gaze: Gaze, flowers: Flowers, jar: Jar, 'let-go': LetGo, wheel: Wheel, seeds: Seeds, friends: Friends, me: Me, alerts: Alerts, share: Share, nickname: Nickname, rules: Rules, backup: Backup };
 const view = computed(() => (store.ready ? ui.view : 'nickname'));
+// Another tab may sign up, rename or wipe while the name form is open here: start the form again, so it never saves old names.
+const form = computed(() => (view.value === 'nickname' ? [store.ready, store.name, store.nick].join('|') : view.value));
 const tabs = [['home', 'home'], ['explore', 'explore'], ['friends', 'friends'], ['me', 'me']];
 const tab = computed(() => ({ home: 'home', friends: 'friends', me: 'me', alerts: 'me', share: 'me', nickname: 'me', rules: 'me', backup: 'me' })[view.value] || 'explore');
 
@@ -30,7 +32,7 @@ onUnmounted(() => { clearInterval(timer); document.removeEventListener('visibili
 <template>
   <div class="app" :class="`v-${view}`">
     <main class="stage">
-      <component :is="views[view]" />
+      <component :is="views[view]" :key="form" />
     </main>
     <template v-if="store.ready && !ui.calm && view !== 'gaze'">
       <AdSlot />

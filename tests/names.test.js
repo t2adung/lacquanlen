@@ -6,7 +6,7 @@ const all = (check, list, code) => { for (const n of list) expect(check(n), JSON
 describe('display name', () => {
   it('takes ordinary names', () => all(checkName, ['Mây Nhỏ', '李明', 'Ab', 'Đ'.repeat(20), '  Mây   Nhỏ ', 'Ma\u0302y', 'Mây ❤️', 'O’Hara', 'Ｍây', 'Lạc Quan', 'Hỗ trợ bạn', 'Badminton', 'Dcm', 'may.nho'], ''));
   it('refuses the wrong length', () => all(checkName, ['', '  ', 'A', 'a'.repeat(21), '\u3164\u3164', '\ufe0f\ufe0f', 'a\u200b'], 'length'));
-  it('refuses links, symbols and phone numbers, in any disguise', () => all(checkName, ['me@x', '<b>', 'abc.com', 'www.x', 'http://x', 'zalo 0901234', 'zalo ０９０１２３４', 'me＠x', '＜b＞', 'abc．com', 'ｗｗｗ.x', 'zalo 090\u200b1234'], 'contact'));
+  it('refuses links, symbols and phone numbers, in any disguise', () => all(checkName, ['me@x', '<b>', 'abc.com', 'www.x', 'http://x', 'zalo 0901234', 'zalo ０９０１２３４', 'zalo ٠٩٠١٢٣٤', '०९०१२३४५', 'me＠x', '＜b＞', 'abc．com', 'ｗｗｗ.x', 'zalo 090\u200b1234'], 'contact'));
   it('refuses blocked words', () => all(checkName, ['Admin', 'FUCK you', 'ĐỊT', 'Đi\u0323t', 'Hỗ trợ', 'Quản trị', 'Lạc quan lên', 'Stay positive', 'Admin1', 'Adm1n', 'Support 24', 'Nhóm Lạc Quan Lên', 'ａｄｍｉｎ', 'Ⓐⓓⓜⓘⓝ', 'ad\u200bmin'], 'word'));
   it('is stored clean', () => { expect(cleanName(' \u202eMa\u0302y\n Nhỏ\u200b ')).toBe('Mây Nhỏ'); });
 });

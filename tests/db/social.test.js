@@ -352,7 +352,7 @@ describe.skipIf(why)('máy chủ kết bạn (PostgreSQL thật)', { timeout: 60
     const an = await join('an.nho');
     const bad = ['A', 'a'.repeat(21), 'me@x', '<b>', 'abc.com', 'www.x', 'http://x', 'zalo 0901234', 'Admin', 'FUCK you', 'ĐỊT', 'Đi\u0323t', 'may\u200bnho', '\u202eohn yam', 'may\nnho', '\u3164\u3164', '\ufe0f\ufe0f', '  ', '', null,
       'Hỗ trợ', 'Quản trị', 'Lạc quan lên', 'Stay positive', 'Admin1', 'HỖ-TRỢ', 'Q u ả n trị!', 'Ho\u0302\u0303 tro\u031b\u0323', 'Adm1n', 'Support 24', 'Nhóm Lạc Quan Lên', 'Stay Positive team', 'staypositive2',
-      'ａｄｍｉｎ', 'Ⓐⓓⓜⓘⓝ', 'zalo ０９０１２３４', 'me＠x', '＜b＞', 'abc．com', 'ｗｗｗ.x', 'ｆｕｃｋ you'];
+      'ａｄｍｉｎ', 'Ⓐⓓⓜⓘⓝ', 'zalo ０９０１２３４', 'zalo ٠٩٠١٢٣٤', '०९०१२३४५', 'me＠x', '＜b＞', 'abc．com', 'ｗｗｗ.x', 'ｆｕｃｋ you'];
     for (const [n, said] of await each(an, 'change_name', bad)) expect(said.code, JSON.stringify(n)).toBe('bad_name');
     const good = new Map([['Mây Nhỏ', 'Mây Nhỏ'], ['李明', '李明'], ['Ab', 'Ab'], ['Đ'.repeat(20), 'Đ'.repeat(20)], ['  Mây   Nhỏ ', 'Mây Nhỏ'], ['Ma\u0302y', 'Mây'], ['Mây ❤️', 'Mây ❤️'], ['O’Hara', 'O’Hara'], ["O'Hara", "O'Hara"], ['Ｍây', 'Ｍây'], ['Lạc Quan', 'Lạc Quan'], ['Trợ Lý Nhỏ', 'Trợ Lý Nhỏ'], ['Hỗ trợ bạn', 'Hỗ trợ bạn'], ['Badminton', 'Badminton'], ['Dcm', 'Dcm']]);
     for (const [n, said] of await each(an, 'change_name', [...good.keys()])) expect(said, n).toEqual({ code: 'ok', name: good.get(n) });

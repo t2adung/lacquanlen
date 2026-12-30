@@ -72,7 +72,8 @@ create function app.has_domain(p text) returns boolean language sql immutable se
 $$;
 
 create function app.digits(p text) returns int language sql immutable set search_path = '' as $$
-  select length(regexp_replace(p, '[^0-9]', '', 'g'))
+  -- digits of any script, as \p{Nd} in src/services/nickname.js
+  select length(regexp_replace(p collate "und-x-icu", '[^[:digit:]]', '', 'g'))
 $$;
 
 -- Null when the text is not a valid display name.

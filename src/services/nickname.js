@@ -9,7 +9,8 @@ const unseen = /[\u0000-\u0008\u000e-\u001f\u007f-\u009f\u00ad\u034f\u061c\u115f
 export const cleanName = (raw) => raw.replace(unseen, '').replace(/\s+/g, ' ').trim().normalize('NFC');
 export const cleanNick = (raw) => raw.trim().replace(/^@/, '').replace(/[A-Z]/g, (c) => c.toLowerCase());
 
-const contact = (t) => /\.(com|net|org|vn|me|io)(?![a-z0-9_])/i.test(t) || t.replace(/[^0-9]/g, '').length >= 6;
+// Digits of any script count: a phone number in Arabic numerals is still a phone number.
+const contact = (t) => /\.(com|net|org|vn|me|io)(?![a-z0-9_])/i.test(t) || t.replace(/\P{Nd}/gu, '').length >= 6;
 const plain = (t) => t.toLowerCase().normalize('NFD').replace(/đ/g, 'd'); // no accents: the marks are dropped with everything else that is not a-z
 const letters = (t) => plain(t).replace(/[^a-z]/g, ''); // "Hỗ trợ!" gives "hotro"
 const unleet = (t) => t.replace(/[013457]/g, (c) => ({ 0: 'o', 1: 'i', 3: 'e', 4: 'a', 5: 's', 7: 't' })[c]); // digits that look like letters
