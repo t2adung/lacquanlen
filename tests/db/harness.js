@@ -105,28 +105,35 @@ export async function startCluster() {
       const at = `select pg_sleep(greatest(0, ${Date.now() / 1000 + 0.35} - extract(epoch from clock_timestamp())));\n`;
       return Promise.all(calls.map(async ([uid, fn, ...args]) => JSON.parse((await as(uid, at + call(fn, args))).at(-1))));
     }
-    // The first call finishes its work but does not commit until every other call is really waiting for its lock.
-    async function overlap([uid, fn, ...args], others) {
-      const p = psql('authenticator', name); let out = '', err = '';
+    // Runs a script, then keeps its transaction open. end() commits and gives back the output.
+    async function hold(role, sql) {
+      const p = psql(role, name); let out = '', err = '';
       const closed = new Promise((done) => p.on('close', done));
       p.stderr.on('data', (d) => { err += d; });
       const ready = new Promise((done, fail) => { p.stdout.on('data', (d) => { out += d; if (out.includes('READY')) done(); }); closed.then(() => fail(new Error(err || 'psql đóng sớm'))); });
-      p.stdin.write(`${login(uid)}begin;\n${call(fn, args)}\n\\echo READY\n`);
-      try {
-        await ready;
-        const rest = Promise.all(others.map(([u, f, ...a]) => rpc(u, f, ...a)));
-        rest.catch(() => {});
-        for (let i = 0; ; i++) {
-          if (Number(await value(`select count(*) from pg_stat_activity where datname = '${name}' and wait_event_type = 'Lock'`)) === others.length) break;
-          if (i > 400) throw new Error('các lời gọi sau không hề chờ khóa');
-          await new Promise((r) => setTimeout(r, 25));
-        }
-        p.stdin.end('commit;\n');
-        await closed;
-        return [JSON.parse(out.split('\n').find((l) => l.startsWith('{'))), ...(await rest)];
-      } finally { p.stdin.end(); await closed; }
+      p.stdin.write(`begin;\n${sql}\n\\echo READY\n`);
+      await ready;
+      return { end: async () => { p.stdin.end('commit;\n'); await closed; return out; } };
     }
-    return { name, admin, as, rpc, value, together, overlap };
+    // Resolves when exactly n connections are really waiting for a lock.
+    async function waiting(n) {
+      for (let i = 0; ; i++) {
+        if (Number(await value(`select count(*) from pg_stat_activity where datname = '${name}' and wait_event_type = 'Lock'`)) === n) return;
+        if (i > 400) throw new Error('các lời gọi sau không hề chờ khóa');
+        await new Promise((r) => setTimeout(r, 25));
+      }
+    }
+    // The first call finishes its work but does not commit until every other call is really waiting for its lock.
+    async function overlap([uid, fn, ...args], others) {
+      const first = await hold('authenticator', login(uid) + call(fn, args));
+      const rest = Promise.all(others.map(([u, f, ...a]) => rpc(u, f, ...a)));
+      rest.catch(() => {});
+      let out; try { await waiting(others.length); } finally { out = await first.end(); }
+      return [JSON.parse(out.split('\n').find((l) => l.startsWith('{'))), ...(await rest)];
+    }
+    // The same call n times, one after another, each in its own transaction.
+    const repeat = async (n, uid, fn, ...args) => (await as(uid, `${call(fn, args)}\n`.repeat(n))).map((l) => JSON.parse(l));
+    return { name, admin, as, rpc, value, together, overlap, hold, waiting, repeat };
   }
   return { database, stop, log: () => readFileSync(logFile, 'utf8') };
 }

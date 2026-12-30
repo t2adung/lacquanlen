@@ -24,15 +24,23 @@ insert into app.flowers (id, price) values
 create table app.nick_words (
   word text not null,
   lang text not null check (lang in ('vi', 'en')),
-  kind text not null check (kind in ('reserved', 'bad')),
+  -- brand: anywhere, in names and nicknames. reserved: names and nicknames, see the functions.
+  -- bad: a whole word. bad_nick: the same, only for nicknames, where Vietnamese has no accents.
+  kind text not null check (kind in ('brand', 'reserved', 'bad', 'bad_nick')),
   primary key (word, lang)
 );
 insert into app.nick_words (word, lang, kind) values
   ('admin', 'en', 'reserved'), ('moderator', 'en', 'reserved'), ('support', 'en', 'reserved'),
-  ('system', 'en', 'reserved'), ('official', 'en', 'reserved'), ('staypositive', 'en', 'reserved'),
-  ('hotro', 'vi', 'reserved'), ('quantri', 'vi', 'reserved'), ('lacquanlen', 'vi', 'reserved'),
+  ('system', 'en', 'reserved'), ('official', 'en', 'reserved'),
+  ('hotro', 'vi', 'reserved'), ('quantri', 'vi', 'reserved'),
+  ('lacquanlen', 'vi', 'brand'), ('staypositive', 'en', 'brand'),
   ('fuck', 'en', 'bad'), ('shit', 'en', 'bad'), ('bitch', 'en', 'bad'), ('nigger', 'en', 'bad'), ('faggot', 'en', 'bad'),
-  ('đụ', 'vi', 'bad'), ('địt', 'vi', 'bad'), ('lồn', 'vi', 'bad'), ('cặc', 'vi', 'bad');
+  ('đụ', 'vi', 'bad'), ('địt', 'vi', 'bad'), ('lồn', 'vi', 'bad'), ('cặc', 'vi', 'bad'),
+  -- Waiting for the owner's approval. Clear phrases only: syllables such as "lon", "cac", "du", "buoi" are everyday words.
+  ('ditme', 'vi', 'bad_nick'), ('ditmemay', 'vi', 'bad_nick'), ('ditconme', 'vi', 'bad_nick'), ('dumemay', 'vi', 'bad_nick'),
+  ('daubuoi', 'vi', 'bad_nick'), ('concac', 'vi', 'bad_nick'), ('matlon', 'vi', 'bad_nick'), ('vailon', 'vi', 'bad_nick'),
+  ('ngulon', 'vi', 'bad_nick'), ('dkm', 'vi', 'bad_nick'), ('dcm', 'vi', 'bad_nick'), ('dmm', 'vi', 'bad_nick'),
+  ('dcmm', 'vi', 'bad_nick'), ('clmm', 'vi', 'bad_nick'), ('vcl', 'vi', 'bad_nick'), ('vkl', 'vi', 'bad_nick');
 
 create table app.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
@@ -56,14 +64,18 @@ create table app.wallets (
   day date not null,
   jar int not null default 0 check (jar >= 0),
   challenge int not null default 0 check (challenge >= 0),
-  ads int not null default 0 check (ads >= 0)
+  ads int not null default 0 check (ads >= 0),
+  -- Gifts given and got on gift_day. Kept here because rows in seed_gifts vanish with the other person's account.
+  gift_day date not null,
+  given int not null default 0 check (given >= 0),
+  got int not null default 0 check (got >= 0)
 );
 
+-- Only what really changed a wallet.
 create table app.seed_ops (
   user_id uuid not null references app.profiles (id) on delete cascade,
   id uuid not null,
   kind text not null check (kind in ('plant', 'spin', 'jar', 'challenge', 'ad')),
-  ok boolean not null,
   at timestamptz not null default now(),
   primary key (user_id, id)
 );

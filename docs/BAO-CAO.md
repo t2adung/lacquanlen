@@ -23,3 +23,4 @@ TRANG THAI: ĐANG LÀM
 - **Câu hỏi về 1.11:** khi có tên miền, có in địa chỉ web lên ảnh chia sẻ không? Nickname bắt buộc bắt đầu bằng chữ có được không?
 - **Câu hỏi về kết bạn:** có cần bỏ chặn và hủy kết bạn không? Có tự xóa tài khoản sau 12 tháng không dùng không? Dùng giờ Việt Nam cho cả người dùng nước ngoài có được không?
 - **Việc cần làm để bật kết bạn thật:** 7 việc ở mục 10 của `docs/specs/3.md`.
+- **Duyệt danh sách từ cấm không dấu cho nickname:** 16 cụm, loại `bad_nick` trong `docs/specs/3.md`. Hệ quả đã biết: tên "Quân Trí" bị chặn vì bỏ dấu trùng với "quản trị".

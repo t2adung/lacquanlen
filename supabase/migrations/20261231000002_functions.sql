@@ -61,6 +61,11 @@ begin
   return true;
 end $$;
 
+-- hit() only tidies up after people who come back. The owner schedules this one, see docs/specs/3.md part 10.
+create function app.purge_hits() returns bigint language sql volatile set search_path = '' as $$
+  with gone as (delete from app.hits where at < now() - interval '1 day' returning 1) select count(*) from gone
+$$;
+
 -- Names: the same rules as src/services/nickname.js (docs/specs/1.11.md), plus the stricter ones in docs/specs/3.md.
 create function app.has_domain(p text) returns boolean language sql immutable set search_path = '' as $$
   select p ~* '\.(com|net|org|vn|me|io)($|[^a-z0-9_])'
@@ -72,7 +77,7 @@ $$;
 
 -- Null when the text is not a valid display name.
 create function app.clean_name(p_raw text) returns text language plpgsql stable set search_path = '' as $$
-declare v text;
+declare v text; k text;
 begin
   if p_raw is null or octet_length(p_raw) > 400 then return null; end if;
   v := btrim(regexp_replace(normalize(p_raw, NFC), '[ \u00a0\u1680\u2000-\u200a\u202f\u205f\u3000]+', ' ', 'g'));
@@ -81,13 +86,30 @@ begin
   if v ~ '[\u0001-\u001f\u007f-\u009f\u00ad\u034f\u061c\u115f\u1160\u17b4\u17b5\u180b-\u180f\u200b-\u200f\u2028-\u202e\u2060-\u206f\u2800\u3164\ufeff\uffa0\ufff9-\ufffb\U000e0000-\U000e0fff]' then return null; end if;
   -- Emoji may carry a variation selector, but a name cannot be made of those alone.
   if v !~ '[^ \ufe00-\ufe0f]' then return null; end if;
-  if v ~ '[@<>]' or v ~* 'https?:|www\.' or app.has_domain(v) or app.digits(v) >= 6 then return null; end if;
-  if app.name_banned(v) then return null; end if;
+  -- Look at the plain form, so that full-width or circled letters and digits hide nothing. The name is kept as typed.
+  k := normalize(v, NFKC);
+  if k ~ '[@<>]' or k ~* 'https?:|www\.' or app.has_domain(k) or app.digits(k) >= 6 then return null; end if;
+  if app.name_banned(k) then return null; end if;
   return v;
 end $$;
 
+-- Digits that look like letters, read as those letters.
+create function app.unleet(p text) returns text language sql immutable set search_path = '' as $$
+  select translate(p, '013457', 'oieast')
+$$;
+
+-- Only a-z is left: "Hỗ trợ!" gives "hotro".
+create function app.letters(p text) returns text language sql immutable set search_path = '' as $$
+  select regexp_replace(translate(normalize(lower(p collate "und-x-icu"), NFD), 'đ', 'd'), '[^a-z]', '', 'g')
+$$;
+
 create function app.name_banned(p text) returns boolean language sql stable set search_path = '' as $$
-  select exists (select from app.nick_words where word = any (regexp_split_to_array(lower(p collate "und-x-icu"), '[ ._-]+')))
+  select exists (
+    select from app.nick_words w, (select app.letters(p) as a, app.letters(app.unleet(p)) as b) f
+    where (w.kind <> 'bad_nick' and w.word = any (regexp_split_to_array(lower(p collate "und-x-icu"), '[ ._-]+')))
+      or (w.kind = 'reserved' and w.word in (f.a, f.b))
+      or (w.kind = 'brand' and (strpos(f.a, w.word) > 0 or strpos(f.b, w.word) > 0))
+  )
 $$;
 
 -- Null when the shape is wrong. Reserved words are a separate check, because those answer "taken".
@@ -101,12 +123,14 @@ begin
 end $$;
 
 create function app.nick_banned(p text) returns boolean language sql stable set search_path = '' as $$
+  with f as (select app.letters(p) as a, app.letters(app.unleet(p)) as b)
   select exists (
-    select from app.nick_words w, (select translate(p, '013457', 'oieast') as t) as plain
-    where (w.kind = 'reserved' and strpos(translate(plain.t, '._', ''), w.word) > 0)
-      or w.word = any (regexp_split_to_array(plain.t, '[._]+'))
+    select from app.nick_words w, f
+    where w.word in (f.a, f.b)
+      or w.word = any (regexp_split_to_array(app.unleet(p), '[._]+'))
       or w.word = any (regexp_split_to_array(p, '[._0-9]+'))
-      or w.word = translate(p, '._0123456789', '')
+      or ((w.kind = 'brand' or w.word = 'moderator') and (strpos(f.a, w.word) > 0 or strpos(f.b, w.word) > 0))
+      or (w.word = 'admin' and (f.a ~ '^admin|admin$' or f.b ~ '^admin|admin$'))
   )
 $$;
 
@@ -185,7 +209,8 @@ begin
   insert into app.profiles (id, name, nickname) values (me, v_name, v_nick) on conflict do nothing;
   if not found then return app.taken(v_nick, me); end if;
   -- The device can claim fewer seeds than a new player gets, never more.
-  insert into app.wallets (user_id, seeds, day) values (me, least(greatest(coalesce(p_seeds, 0), 0), app.rule('startSeeds')), app.today());
+  insert into app.wallets (user_id, seeds, day, gift_day)
+    values (me, least(greatest(coalesce(p_seeds, 0), 0), app.rule('startSeeds')), app.today(), app.today());
   insert into app.gardens (user_id) values (me);
   return app.me(me);
 end $$;
@@ -197,7 +222,7 @@ begin
   select w.id, w.err into me, stop from app.who(false) w;
   if stop is not null then return stop; end if;
   if v_nick is null then return '{"code":"bad_nick"}'; end if;
-  if not app.hit(me, 'check', 20, interval '1 minute') then return '{"code":"slow"}'; end if;
+  if not app.hit(me, 'check', 20, interval '1 minute', 200) then return '{"code":"slow"}'; end if;
   if app.nick_banned(v_nick) or not app.nick_free(v_nick, me) then return app.taken(v_nick, me); end if;
   return '{"code":"ok"}';
 end $$;
@@ -209,7 +234,7 @@ begin
   select w.id, w.err into me, stop from app.who(true) w;
   if stop is not null then return stop; end if;
   if v_name is null then return '{"code":"bad_name"}'; end if;
-  if not app.hit(me, 'profile', 10, interval '1 hour') then return '{"code":"slow"}'; end if;
+  if not app.hit(me, 'name', 3, interval '1 day') then return '{"code":"slow"}'; end if;
   update app.profiles set name = v_name where id = me;
   return jsonb_build_object('code', 'ok', 'name', v_name);
 end $$;
@@ -247,7 +272,7 @@ begin
   perform app.refill(me);
   -- Never tells: other people's seeds, or what became of an invitation the caller sent.
   return app.me(me) || jsonb_build_object(
-    'gifts_today', (select count(*) * app.rule('giftPerFriend') from app.seed_gifts where to_id = me and day = app.today()),
+    'gifts_today', coalesce((select got * app.rule('giftPerFriend') from app.wallets where user_id = me and gift_day = app.today()), 0),
     'people', coalesce((
       select jsonb_agg(jsonb_build_object(
           'id', p.id, 'name', p.name, 'nickname', p.nickname, 'state', f.state, 'garden_open', p.garden_open,
@@ -268,6 +293,10 @@ declare
 begin
   select x.id, x.err into me, stop from app.who(true) x;
   if stop is not null then return stop; end if;
+  if not app.hit(me, 'sync', 60, interval '1 hour') then return '{"code":"slow"}'; end if;
+  if jsonb_typeof(p_ops) = 'array' then
+    if jsonb_array_length(p_ops) > 100 then return '{"code":"bad_ops"}'; end if;
+  end if;
   perform app.refill(me);
   select * into w from app.wallets where user_id = me for update;
   delete from app.seed_ops where user_id = me and at < now() - interval '30 days';
@@ -293,15 +322,15 @@ begin
     -- Too many this hour: stop here, so the rest stays queued on the device and nothing is lost.
     if v_kind = 'plant' or (v_kind = 'jar' and v_ok) then
       select count(*), min(at) into v_used, v_oldest from app.seed_ops
-        where user_id = me and kind = v_kind and ok and at > now() - interval '1 hour';
+        where user_id = me and kind = v_kind and at > now() - interval '1 hour';
       if v_used >= app.rule('hourMax') then
         v_out := jsonb_build_object('code', 'hour', 'wait', greatest(1, ceil(extract(epoch from v_oldest + interval '1 hour' - now())))::int);
         exit;
       end if;
     end if;
 
-    insert into app.seed_ops (user_id, id, kind, ok) values (me, v_id, v_kind, v_ok);
     if v_ok then
+      insert into app.seed_ops (user_id, id, kind) values (me, v_id, v_kind);
       w.seeds := w.seeds - v_price + case v_kind
         when 'jar' then app.rule('jarReward') when 'challenge' then app.rule('challengeReward') when 'ad' then app.rule('adReward') else 0 end;
       w.jar := w.jar + (v_kind = 'jar')::int;
@@ -354,12 +383,17 @@ begin
   if v_to is null then return '{"code":"ok"}'; end if;
 
   perform app.lock_pair(me, v_to);
+  perform app.lock_wallets(me, v_to); -- so that invitations to one person are counted one at a time
   if not exists (select from app.profiles where id = v_to)
     or exists (select from app.blocks where (blocker = me and blocked = v_to) or (blocker = v_to and blocked = me)) then
     return '{"code":"ok"}';
   end if;
   select * into f from app.friendships where a = least(me, v_to) and b = greatest(me, v_to);
-  if not found then
+  if (f.a is null or f.state = 'declined') and
+    (select count(*) from app.friendships x where (x.a = v_to or x.b = v_to) and x.state = 'asked' and x.asked_by <> v_to) >= 50 then
+    return '{"code":"ok"}';
+  end if;
+  if f.a is null then
     insert into app.friendships (a, b, asked_by, state) values (least(me, v_to), greatest(me, v_to), me, 'asked');
   elsif f.state = 'asked' and f.asked_by = v_to then
     perform app.befriend(me, v_to); -- both asked; when someone is full the invitation simply stays
@@ -428,13 +462,14 @@ begin
     return jsonb_build_object('code', 'new', 'days', ceil(extract(epoch from v_ready - now()) / 86400)::int);
   end if;
   if exists (select from app.seed_gifts where from_id = me and to_id = p_to and day = app.today()) then return '{"code":"already"}'; end if;
-  if (select count(*) from app.seed_gifts where from_id = me and day = app.today()) >= app.rule('giftGiveMax') then return '{"code":"give_max"}'; end if;
-  if (select count(*) from app.seed_gifts where to_id = p_to and day = app.today()) >= app.rule('giftReceiveMax') then return '{"code":"receive_max"}'; end if;
+  update app.wallets set gift_day = app.today(), given = 0, got = 0 where user_id in (me, p_to) and gift_day < app.today();
+  if (select given from app.wallets where user_id = me) >= app.rule('giftGiveMax') then return '{"code":"give_max"}'; end if;
+  if (select got from app.wallets where user_id = p_to) >= app.rule('giftReceiveMax') then return '{"code":"receive_max"}'; end if;
   if (select seeds from app.wallets where user_id = me) < app.rule('giftCost') then return '{"code":"no_seeds"}'; end if;
 
   insert into app.seed_gifts (from_id, to_id, day, op) values (me, p_to, app.today(), p_op);
-  update app.wallets set seeds = seeds - app.rule('giftCost') where user_id = me;
-  update app.wallets set seeds = seeds + app.rule('giftPerFriend') where user_id = p_to;
+  update app.wallets set seeds = seeds - app.rule('giftCost'), given = given + 1 where user_id = me;
+  update app.wallets set seeds = seeds + app.rule('giftPerFriend'), got = got + 1 where user_id = p_to;
   return jsonb_build_object('code', 'ok', 'wallet', app.wallet(me));
 end $$;
 

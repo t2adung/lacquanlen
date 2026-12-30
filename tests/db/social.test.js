@@ -34,10 +34,14 @@ describe.skipIf(why)('máy chủ kết bạn (PostgreSQL thật)', { timeout: 60
   const link = (x, y, state = 'friends', by = x) => db.admin(`insert into app.friendships (a, b, asked_by, state) values (least('${x}'::uuid, '${y}'), greatest('${x}'::uuid, '${y}'), '${by}', '${state}')`);
   const seeds = async (id) => Number(await db.value(`select seeds from app.wallets where user_id = '${id}'`));
   const count = async (table, where = 'true') => Number(await db.value(`select count(*) from app.${table} where ${where}`));
+  const nextDay = () => db.admin(`update app.seed_gifts set day = day - 1; update app.wallets set gift_day = gift_day - 1`);
   const relation = (x, y) => db.value(`select state from app.friendships where a = least('${x}'::uuid, '${y}') and b = greatest('${x}'::uuid, '${y}')`);
+  // One function, many values, one connection; the counters are emptied before each call.
+  const each = async (id, fn, values) => { const out = await db.admin(`set request.jwt.claim.sub = '${id}';` + values.map((v) => `reset role; delete from app.hits; set role authenticated; select public.${fn}(${lit(v)});`).join('\n')); return values.map((v, i) => [v, JSON.parse(out[i])]); };
   // Everything stored about one person, to prove that nothing changed.
-  const everything = async (id) => (await db.admin(['profiles where id', 'wallets where user_id', 'gardens where user_id', 'seed_ops where user_id', 'nick_holds where user_id', 'hits where user_id']
-    .map((t) => `select '${t}', to_jsonb(x) from (select * from app.${t} = '${id}') x order by 2;`).join('\n'))).join('\n');
+  // "without" leaves out the rows shared with one other person, for when that person's account goes.
+  const everything = async (id, without = 'nobody') => (await db.admin(['profiles id', 'wallets user_id', 'gardens user_id', 'seed_ops user_id', 'nick_holds user_id', 'hits user_id', 'friendships a,b', 'blocks blocker,blocked', 'seed_gifts from_id,to_id', 'reports reporter,target']
+    .map((t) => t.split(' ')).map(([t, columns]) => `select '${t}', to_jsonb(x) from app.${t} x where '${id}' in (${columns}) order by 2;`).join('\n'))).filter((l) => !l.includes(without)).join('\n');
 
   // ---- who may do what ----
   test('không vai trò nào của app đọc hay sửa được bảng nào bằng truy vấn thẳng', async () => {
@@ -115,9 +119,10 @@ describe.skipIf(why)('máy chủ kết bạn (PostgreSQL thật)', { timeout: 60
       expect(await db.rpc(an, 'block_user', binh, true)).toEqual({ code: 'none' });
       const me = await db.rpc(an, 'my_state');
       expect(me.people).toEqual([]); expect(JSON.stringify(me)).not.toContain(binh);
-      for (const [fn, ...args] of [['create_profile', 'Binh Gia', 'binh.nho', 9], ['change_name', 'Khac'], ['save_garden', bed(['F01'])], ['set_garden_open', false], ['sync_seeds', json([plant()])], ['change_nickname', 'an.khac'], ['delete_account']]) expect((await db.rpc(an, fn, ...args)).code, fn).toBe('ok');
+      for (const [fn, ...args] of [['create_profile', 'Binh Gia', 'binh.nho', 9], ['change_name', 'Khac'], ['save_garden', bed(['F01'])], ['set_garden_open', false], ['sync_seeds', json([plant()])], ['change_nickname', 'an.khac']]) expect((await db.rpc(an, fn, ...args)).code, fn).toBe('ok');
       expect(await everything(binh)).toBe(before);
-      expect(await count('reports')).toBe(0);
+      const own = await everything(binh, an);
+      expect((await db.rpc(an, 'delete_account')).code).toBe('ok'); expect(await everything(binh)).toBe(own);
       if (was) expect(await relation(an, binh)).toBeUndefined(); // gone with the account of "an"
     });
   }
@@ -154,7 +159,7 @@ describe.skipIf(why)('máy chủ kết bạn (PostgreSQL thật)', { timeout: 60
     expect(await db.rpc(an, 'give_seed', binh, one)).toMatchObject({ code: 'ok', wallet: { seeds: 9 } });
     expect(await db.rpc(an, 'give_seed', binh, uuid())).toEqual({ code: 'already' });
     expect([await seeds(an), await seeds(binh), await count('seed_gifts')]).toEqual([9, 11, 1]);
-    await db.admin(`update app.seed_gifts set day = day - 1`);
+    await nextDay();
     expect((await db.rpc(an, 'give_seed', binh, uuid())).code).toBe('ok');
     expect([await seeds(an), await seeds(binh)]).toEqual([8, 12]);
   });
@@ -181,12 +186,26 @@ describe.skipIf(why)('máy chủ kết bạn (PostgreSQL thật)', { timeout: 60
     expect([await seeds(an), await seeds(binh) + await seeds(chi)]).toEqual([0, 21]);
   });
 
-  test('hai người tặng nhau cùng lúc không khóa chéo', async () => {
-    const people = []; for (let i = 0; i < 4; i++) people.push(await join(`ban.so${i}`));
-    for (const x of people) for (const y of people) if (x < y) await link(x, y);
-    const all = people.flatMap((x) => people.filter((y) => y !== x).map((y) => [x, 'give_seed', y, uuid()]));
-    expect(codes(await db.together(all))).toEqual(Array(12).fill('ok'));
-    for (const x of people) expect(await seeds(x)).toBe(10);
+  test('ba người tặng vòng cho nhau, chồng nhau thật, không khóa chéo', async () => {
+    const [an, binh, chi] = [await join('an.nho'), await join('binh.nho'), await join('chi.nho')];
+    await link(an, binh); await link(binh, chi); await link(chi, an);
+    const give = (x, y) => [x, 'give_seed', y, uuid()];
+    expect(codes(await db.overlap(give(an, binh), [give(binh, an), give(binh, chi), give(chi, binh), give(chi, an), give(an, chi)]))).toEqual(Array(6).fill('ok'));
+    for (const x of [an, binh, chi]) expect(await seeds(x)).toBe(10);
+  });
+
+  // Two people can only lock each other out when wallets are taken in different orders, so look at the order itself.
+  test('ví luôn được khóa theo thứ tự mã người, dù ai tặng ai và dòng nằm đâu trên đĩa', async () => {
+    const [low, high] = [await join('an.nho'), await join('binh.nho')].sort(); await link(low, high);
+    // The higher id comes first on disk, and the plan reads in disk order: without "order by" it would be locked first.
+    await db.admin(`begin; create temp table w as select * from app.wallets; delete from app.wallets; insert into app.wallets select * from w order by user_id desc; commit; alter database ${db.name} set enable_indexscan = off;`);
+    expect(await db.admin('select user_id from app.wallets order by ctid')).toEqual([high, low]);
+    for (const [from, to] of [[low, high], [high, low]]) {
+      const busy = await db.hold('super', `select 1 from app.wallets where user_id = '${low}' for update;`);
+      const gift = db.rpc(from, 'give_seed', to, uuid()); gift.catch(() => {});
+      let free; try { await db.waiting(1); free = await db.admin(`select user_id from app.wallets where user_id = '${high}' for update skip locked`); } finally { await busy.end(); }
+      expect(free, 'ví mã lớn phải còn trống khi đang chờ ví mã nhỏ').toEqual([high]); expect((await gift).code).toBe('ok');
+    }
   });
 
   test('mỗi ngày tặng tối đa 3 và nhận tối đa 3, kể cả khi bấm cùng lúc', async () => {
@@ -196,6 +215,23 @@ describe.skipIf(why)('máy chủ kết bạn (PostgreSQL thật)', { timeout: 60
     expect(await seeds(an)).toBe(7);
     expect(codes(await db.together(others.map((x) => [x, 'give_seed', an, uuid()])))).toEqual(['ok', 'ok', 'ok', 'receive_max']);
     expect(await seeds(an)).toBe(10); expect(await count('seed_gifts')).toBe(6);
+    expect((await db.rpc(an, 'my_state')).gifts_today).toBe(3);
+    await nextDay(); expect((await db.rpc(an, 'my_state')).gifts_today).toBe(0);
+    for (const x of others.slice(0, 3)) { expect((await db.rpc(an, 'give_seed', x, uuid())).code).toBe('ok'); expect((await db.rpc(x, 'give_seed', an, uuid())).code).toBe('ok'); }
+  });
+
+  test('xóa nick phụ không trả lại lượt nhận hay lượt tặng trong ngày', async () => {
+    const an = await join('an.nho'), others = []; for (let i = 0; i < 4; i++) others.push(await join(`ban.so${i}`));
+    for (const x of others) await link(an, x);
+    for (const x of others.slice(0, 3)) { expect((await db.rpc(x, 'give_seed', an, uuid())).code).toBe('ok'); expect((await db.rpc(an, 'give_seed', x, uuid())).code).toBe('ok'); }
+    await db.rpc(others[0], 'delete_account'); expect(await count('seed_gifts')).toBe(4);
+    expect(await db.rpc(others[3], 'give_seed', an, uuid())).toEqual({ code: 'receive_max' }); expect(await db.rpc(an, 'give_seed', others[3], uuid())).toEqual({ code: 'give_max' });
+    expect(await seeds(an)).toBe(10); expect((await db.rpc(an, 'my_state')).gifts_today).toBe(3);
+  });
+
+  test('nhận quà ngày mới không cộng hạt mỗi ngày thay người nhận', async () => {
+    const an = await join('an.nho'), binh = await join('binh.nho'); await link(an, binh); await db.admin('update app.wallets set day = day - 1');
+    await db.rpc(an, 'give_seed', binh, uuid()); expect(await seeds(binh)).toBe(11); expect((await db.rpc(binh, 'my_state')).wallet.seeds).toBe(16);
   });
 
   test('nick mới dưới 3 ngày chưa tặng được', async () => {
@@ -229,6 +265,11 @@ describe.skipIf(why)('máy chủ kết bạn (PostgreSQL thật)', { timeout: 60
     await db.together(Array.from({ length: 5 }, () => [an, 'sync_seeds', json(Array.from({ length: 4 }, () => plant()))])); expect(await seeds(an)).toBe(40);
   });
 
+  test('đồng bộ đúng lúc đang được tặng hạt thì không mất hạt nào', async () => {
+    const an = await join('an.nho'), binh = await join('binh.nho'); await link(an, binh);
+    expect(codes(await db.overlap([binh, 'give_seed', an, uuid()], [[an, 'sync_seeds', json([op('jar')])]]))).toEqual(['ok', 'ok']); expect(await seeds(an)).toBe(12);
+  });
+
   test('ví không âm và máy khách không tự tạo được hạt', async () => {
     const an = await user();
     expect(await db.rpc(an, 'create_profile', 'An Nho', 'an.nho', 99999)).toMatchObject({ code: 'ok', wallet: { seeds: 10 } });
@@ -247,10 +288,20 @@ describe.skipIf(why)('máy chủ kết bạn (PostgreSQL thật)', { timeout: 60
     await expect(db.admin(`update app.wallets set seeds = -1`)).rejects.toThrow('23514');
   });
 
-  test('mỗi lần gửi tối đa 20 việc', async () => {
+  test('mỗi lần gửi xử lý tối đa 20 việc, chỉ ghi việc đã đổi ví, không nhận mảng quá dài', async () => {
+    const an = await join('an.nho'), many = (n, kind = 'spin') => json(Array.from({ length: n }, () => op(kind)));
+    expect(await db.rpc(an, 'sync_seeds', many(25))).toMatchObject({ code: 'ok', n: 20, wallet: { seeds: 0 } });
+    expect(await count('seed_ops')).toBe(10);
+    expect(await db.rpc(an, 'sync_seeds', many(101, 'jar'))).toEqual({ code: 'bad_ops' }); expect(await seeds(an)).toBe(0);
+    expect(await db.rpc(an, 'sync_seeds', many(100, 'jar'))).toMatchObject({ code: 'ok', n: 20, wallet: { seeds: 3 } }); expect(await count('seed_ops')).toBe(13);
+  });
+
+  test('đồng bộ quá 60 lần mỗi giờ thì chậm lại, không đổi gì trong ví', async () => {
     const an = await join('an.nho');
-    expect(await db.rpc(an, 'sync_seeds', json(Array.from({ length: 25 }, () => op('spin'))))).toMatchObject({ code: 'ok', n: 20, wallet: { seeds: 0 } });
-    expect(await count('seed_ops')).toBe(20);
+    expect((await db.repeat(61, an, 'sync_seeds', json([]))).map((r) => r.code)).toEqual([...Array(60).fill('ok'), 'slow']);
+    await db.admin('update app.wallets set day = day - 1'); expect(await db.rpc(an, 'sync_seeds', json([op('jar')]))).toEqual({ code: 'slow' });
+    expect(await seeds(an)).toBe(10); expect(await count('seed_ops')).toBe(0);
+    await db.admin(`update app.hits set at = at - interval '61 minutes'`); expect(await db.rpc(an, 'sync_seeds', json([op('jar')]))).toMatchObject({ code: 'ok', wallet: { seeds: 16 } });
   });
 
   test('hạt mỗi ngày chỉ cộng một lần, kể cả nhiều lời gọi cùng lúc', async () => {
@@ -285,20 +336,26 @@ describe.skipIf(why)('máy chủ kết bạn (PostgreSQL thật)', { timeout: 60
   });
 
   test('nickname sai dạng hoặc bị cấm đều bị từ chối, tên thường thì không', async () => {
-    const an = await user(), said = {};
-    const ask = async (n) => { await db.admin('delete from app.hits'); return (await db.rpc(an, 'check_nickname', n)).code; };
+    const an = await user(), expectAll = async (list, code) => { for (const [n, said] of await each(an, 'check_nickname', list)) expect(said.code, JSON.stringify(n)).toBe(code); };
     const bad = ['abc', 'a'.repeat(21), '1maynho', 'mây.nhỏ', 'may nho', 'may.vn', 'may.com.x', 'a0901234', 'a1b2c3d4e5f6', '.maynho', '', null, 'may\nnho', '@@maynho', 'x'.repeat(5000)];
-    for (const n of bad) said[n] = await ask(n); expect(said).toEqual(Object.fromEntries(bad.map((n) => [n, 'bad_nick'])));
-    for (const n of ['admin', 'adm1n', 'the.admin', 'Support', 'admin1', 'ad.min', 'ad2min', 'h0tr0.vn2', 'quan.tri', 'lacquanlen', 'stay_positive', 'fuck.you', 'you_fuck1', 'sh1t.may', 'fu.ck']) expect(await ask(n), n).toBe('taken');
-    for (const n of ['maynho', 'may.nho', 'may_nho1', '@MayNho', ' maynho ', 'shitake', 'a12345']) expect(await ask(n), n).toBe('ok');
-    const { suggest } = await db.rpc(an, 'check_nickname', 'admin'); expect(suggest).toHaveLength(3); for (const s of suggest) expect(await ask(s)).toBe('ok');
+    await expectAll(bad, 'bad_nick');
+    await expectAll(['admin', 'adm1n', 'the.admin', 'Support', 'admin1', 'ad.min', 'ad2min', 'h0tr0.vn2', 'quan.tri', 'lacquanlen', 'stay_positive', 'fuck.you', 'you_fuck1', 'sh1t.may', 'fu.ck',
+      'yeulacquanlen', 'l4cquanlen.vip', 'xmoderatorx', 'm0derator99', 'theadmin', 'adminhn', 'theadmin99', 'support.vn1', 'team_official', 'system1', 'hotro99',
+      'ditme', 'd1t_me', 'dit_me_may', 'ditconme', 'anh.vcl', 'dkm123', 'dau.buoi', 'con_cac', 'mat.lon', 'thang_ngulon'], 'taken');
+    await expectAll(['maynho', 'may.nho', 'may_nho1', '@MayNho', ' maynho ', 'shitake', 'a12345', 'badminton', 'hotrongnghia', 'quantrinh', 'supporter', 'ecosystem',
+      'lon.nuoc', 'cac.ban', 'du.lich', 'buoi.sang', 'conlon', 'bulon', 'editmenu', 'dungdinh', 'thuy.dung', 'phuc.nguyen'], 'ok');
+    const { suggest } = await db.rpc(an, 'check_nickname', 'admin'); expect(suggest).toHaveLength(3); await expectAll(suggest, 'ok');
     expect((await db.rpc(an, 'create_profile', 'An Nho', 'adm1n', 10)).code).toBe('taken'); expect((await db.rpc(an, 'create_profile', 'An Nho', 'an nho', 10)).code).toBe('bad_nick');
   });
 
   test('tên hiển thị theo cùng luật với máy khách', async () => {
-    const an = await join('an.nho'), ask = async (n) => { await db.admin('delete from app.hits'); return db.rpc(an, 'change_name', n); };
-    for (const n of ['A', 'a'.repeat(21), 'me@x', '<b>', 'abc.com', 'www.x', 'http://x', 'zalo 0901234', 'Admin', 'FUCK you', 'ĐỊT', 'Đi\u0323t', 'may\u200bnho', '\u202eohn yam', 'may\nnho', '\u3164\u3164', '\ufe0f\ufe0f', '  ', '', null]) expect((await ask(n)).code, JSON.stringify(n)).toBe('bad_name');
-    for (const [n, kept] of [['Mây Nhỏ', 'Mây Nhỏ'], ['李明', '李明'], ['Ab', 'Ab'], ['Đ'.repeat(20), 'Đ'.repeat(20)], ['  Mây   Nhỏ ', 'Mây Nhỏ'], ['Ma\u0302y', 'Mây'], ['Mây ❤️', 'Mây ❤️'], ['O’Hara', 'O’Hara'], ["O'Hara", "O'Hara"]]) expect(await ask(n), n).toEqual({ code: 'ok', name: kept });
+    const an = await join('an.nho');
+    const bad = ['A', 'a'.repeat(21), 'me@x', '<b>', 'abc.com', 'www.x', 'http://x', 'zalo 0901234', 'Admin', 'FUCK you', 'ĐỊT', 'Đi\u0323t', 'may\u200bnho', '\u202eohn yam', 'may\nnho', '\u3164\u3164', '\ufe0f\ufe0f', '  ', '', null,
+      'Hỗ trợ', 'Quản trị', 'Lạc quan lên', 'Stay positive', 'Admin1', 'HỖ-TRỢ', 'Q u ả n trị!', 'Ho\u0302\u0303 tro\u031b\u0323', 'Adm1n', 'Support 24', 'Nhóm Lạc Quan Lên', 'Stay Positive team', 'staypositive2',
+      'ａｄｍｉｎ', 'Ⓐⓓⓜⓘⓝ', 'zalo ０９０１２３４', 'me＠x', '＜b＞', 'abc．com', 'ｗｗｗ.x', 'ｆｕｃｋ you'];
+    for (const [n, said] of await each(an, 'change_name', bad)) expect(said.code, JSON.stringify(n)).toBe('bad_name');
+    const good = new Map([['Mây Nhỏ', 'Mây Nhỏ'], ['李明', '李明'], ['Ab', 'Ab'], ['Đ'.repeat(20), 'Đ'.repeat(20)], ['  Mây   Nhỏ ', 'Mây Nhỏ'], ['Ma\u0302y', 'Mây'], ['Mây ❤️', 'Mây ❤️'], ['O’Hara', 'O’Hara'], ["O'Hara", "O'Hara"], ['Ｍây', 'Ｍây'], ['Lạc Quan', 'Lạc Quan'], ['Trợ Lý Nhỏ', 'Trợ Lý Nhỏ'], ['Hỗ trợ bạn', 'Hỗ trợ bạn'], ['Badminton', 'Badminton'], ['Dcm', 'Dcm']]);
+    for (const [n, said] of await each(an, 'change_name', [...good.keys()])) expect(said, n).toEqual({ code: 'ok', name: good.get(n) });
     expect((await db.rpc(await user(), 'create_profile', 'Admin', 'binh.nho', 10)).code).toBe('bad_name');
   });
 
@@ -318,17 +375,20 @@ describe.skipIf(why)('máy chủ kết bạn (PostgreSQL thật)', { timeout: 60
 
   // ---- limits ----
   test('vượt số lần thử thì bị từ chối, và lần bị từ chối không xóa số đếm', async () => {
-    const an = await join('an.nho'), loop = async (n, fn, ...args) => { const out = []; for (let i = 0; i < n; i++) out.push((await db.rpc(an, fn, ...args)).code); return out; };
+    const an = await join('an.nho'), loop = async (n, fn, ...args) => (await db.repeat(n, an, fn, ...args)).map((r) => r.code);
     expect(await loop(22, 'check_nickname', 'ten.khac')).toEqual([...Array(20).fill('ok'), 'slow', 'slow']); expect(await count('hits', `kind = 'check'`)).toBe(20);
     await db.admin(`update app.hits set at = at - interval '61 seconds'`); expect(await loop(1, 'check_nickname', 'ten.khac')).toEqual(['ok']);
     expect(await loop(12, 'ask_friend', 'khong.co')).toEqual([...Array(10).fill('ok'), 'slow', 'slow']);
     await db.admin(`update app.hits set at = at - interval '61 minutes'`); expect(await loop(11, 'ask_friend', 'khong.co')).toEqual([...Array(10).fill('ok'), 'slow']);
     await db.admin(`update app.hits set at = at - interval '61 minutes'`); expect(await loop(1, 'ask_friend', 'khong.co')).toEqual(['slow']); // 20 a day
     await db.admin(`update app.hits set at = at - interval '1 day'`); expect(await loop(1, 'ask_friend', 'khong.co')).toEqual(['ok']); expect(await count('hits')).toBe(1);
-    expect(await loop(11, 'change_name', 'Ten Moi')).toEqual([...Array(10).fill('ok'), 'slow']); expect(await loop(1, 'change_nickname', 'ten.khac')).toEqual(['slow']);
+    expect(await loop(4, 'change_name', 'Ten Moi')).toEqual([...Array(3).fill('ok'), 'slow']); await db.admin(`update app.hits set at = at - interval '23 hours'`); expect(await loop(1, 'change_name', 'Ten Moi')).toEqual(['slow']);
+    expect(await loop(11, 'change_nickname', 'admin')).toEqual([...Array(10).fill('taken'), 'slow']); // counted apart from the display name
+    await db.admin(`update app.hits set at = at - interval '1 hour'`); expect(await loop(1, 'change_name', 'Ten Moi')).toEqual(['ok']);
+    await db.admin(`delete from app.hits; insert into app.hits select '${an}', 'check', now() - interval '2 hours' from generate_series(1, 199)`); expect(await loop(2, 'check_nickname', 'ten.khac')).toEqual(['ok', 'slow']); // 200 a day
     expect(await loop(11, 'block_user', uuid(), true)).toEqual([...Array(10).fill('none'), 'slow']);
     expect(await loop(61, 'save_garden', bed([]))).toEqual([...Array(60).fill('ok'), 'slow']);
-    const binh = await user(), out = []; for (let i = 0; i < 11; i++) out.push((await db.rpc(binh, 'create_profile', 'Binh', 'an.nho', 1)).code); expect(out).toEqual([...Array(10).fill('taken'), 'slow']);
+    const binh = await user(); expect((await db.repeat(11, binh, 'create_profile', 'Binh', 'an.nho', 1)).map((r) => r.code)).toEqual([...Array(10).fill('taken'), 'slow']);
   });
 
   test('còn đúng 1 lượt mà gọi trên hai kết nối chồng nhau: chỉ một lần được', async () => {
@@ -336,11 +396,31 @@ describe.skipIf(why)('máy chủ kết bạn (PostgreSQL thật)', { timeout: 60
     expect(codes(await db.overlap([an, 'check_nickname', 'ten.khac'], [[an, 'check_nickname', 'ten.khac']]))).toEqual(['ok', 'slow']);
   });
 
+  test('hàm dọn chỉ xóa dòng đếm quá 1 ngày và chỉ chủ gọi được', async () => {
+    const an = await user(); await db.admin(`insert into app.hits values ('${an}', 'check', now() - interval '25 hours'), ('${an}', 'check', now() - interval '23 hours')`);
+    for (const role of ['anon', 'authenticated']) await expect(db.as(an, 'select app.purge_hits()', role), role).rejects.toThrow('42501');
+    expect(await db.admin('set role postgres; select app.purge_hits()')).toEqual(['1']); expect(await count('hits')).toBe(1);
+  });
+
+  // Makes strangers who each have an invitation waiting for this person.
+  const crowd = (id, n) => db.admin(`insert into auth.users (id) select gen_random_uuid() from generate_series(1, ${n});
+    insert into app.profiles (id, name, nickname) select id, 'Dong', 'x' || left(replace(id::text, '-', ''), 12) from auth.users u where not exists (select from app.profiles p where p.id = u.id);
+    insert into app.friendships (a, b, asked_by, state) select least(id, '${id}'), greatest(id, '${id}'), id, 'asked' from app.profiles where name = 'Dong'`);
+
+  test('tối đa 50 lời mời chờ, kể cả hai người mời cùng lúc; người mời không biết', async () => {
+    const an = await join('an.nho'), binh = await join('binh.nho'), chi = await join('chi.nho'), waits = () => count('friendships', `state = 'asked' and asked_by <> '${an}'`);
+    await crowd(an, 49);
+    expect(await db.overlap([binh, 'ask_friend', 'an.nho'], [[chi, 'ask_friend', 'an.nho']])).toEqual([{ code: 'ok' }, { code: 'ok' }]);
+    expect(await waits()).toBe(50); expect(await relation(an, chi)).toBeUndefined();
+    await link(chi, an, 'declined', chi); await db.admin(`update app.friendships set at = at - interval '31 days' where state = 'declined'`); await db.rpc(chi, 'ask_friend', 'an.nho'); expect(await relation(an, chi)).toBe('declined');
+    // A full list does not stop the person from inviting, or from becoming friends with somebody on it.
+    await db.rpc(an, 'ask_friend', 'binh.nho'); expect(await relation(an, binh)).toBe('friends');
+    await db.rpc(chi, 'ask_friend', 'an.nho'); expect(await relation(an, chi)).toBe('asked');
+  });
+
   test('tối đa 100 bạn, kể cả khi nhận hai lời mời cùng lúc', async () => {
     const an = await join('an.nho'), binh = await join('binh.nho'), chi = await join('chi.nho');
-    await db.admin(`insert into auth.users (id) select gen_random_uuid() from generate_series(1, 99);
-      insert into app.profiles (id, name, nickname) select id, 'Dong', 'x' || left(replace(id::text, '-', ''), 12) from auth.users u where not exists (select from app.profiles p where p.id = u.id);
-      insert into app.friendships (a, b, asked_by, state) select least(id, '${an}'), greatest(id, '${an}'), id, 'friends' from app.profiles where name = 'Dong'`);
+    await crowd(an, 99); await db.admin(`update app.friendships set state = 'friends'`);
     await link(binh, an, 'asked', binh); await link(chi, an, 'asked', chi);
     expect(codes(await db.overlap([an, 'answer_friend', binh, true], [[an, 'answer_friend', chi, true]]))).toEqual(['full', 'ok']);
     expect((await db.rpc(an, 'ask_friend', 'chi.nho')).code).toBe('ok'); expect(await relation(an, chi)).toBe('asked'); expect(await count('friendships', `state = 'friends'`)).toBe(100);
@@ -401,7 +481,7 @@ describe.skipIf(why)('máy chủ kết bạn (PostgreSQL thật)', { timeout: 60
     const traces = async () => { const out = []; for (const c of columns) { const [t, col] = c.split('|'); if (await count(t, `${col} = '${an}'`)) out.push(t); } return [...new Set(out)].sort(); };
     const personal = TABLES.filter((t) => !['flowers', 'nick_words', 'rules'].includes(t));
     expect(await traces()).toEqual(personal); // it is everywhere first, or the check below proves nothing
-    const before = [await everything(binh), await everything(chi), await everything(dung), await everything(em)];
+    const before = []; for (const x of [binh, chi, dung, em]) before.push(await everything(x, an));
     expect(await db.rpc(an, 'delete_account')).toEqual({ code: 'ok' });
     expect(await traces()).toEqual([]); expect(await count('nick_holds')).toBe(0); expect(Number(await db.value(`select count(*) from auth.users where id = '${an}'`))).toBe(0);
     expect([await everything(binh), await everything(chi), await everything(dung), await everything(em)]).toEqual(before);
@@ -416,13 +496,24 @@ describe.skipIf(why)('máy chủ kết bạn (PostgreSQL thật)', { timeout: 60
     expect(codes(await db.overlap([chi, 'delete_account'], [[an, 'give_seed', chi, uuid()], [an, 'ask_friend', 'chi.nho']]))).toEqual(['none', 'ok', 'ok']); expect(await seeds(an)).toBe(9);
   });
 
+  test('xóa tài khoản khi lời tặng mới khóa được một ví: vẫn không khóa chéo', async () => {
+    const [low, high] = [await join('an.nho'), await join('binh.nho')].sort(); await link(low, high);
+    const busy = await db.hold('super', `select 1 from app.wallets where user_id = '${high}' for update;`);
+    let both; try {
+      const gift = db.rpc(high, 'give_seed', low, uuid()); gift.catch(() => {}); await db.waiting(1); // holds the wallet of "low" now
+      const leave = db.rpc(low, 'delete_account'); both = Promise.all([gift, leave]); both.catch(() => {}); await db.waiting(2);
+    } finally { await busy.end(); }
+    expect(codes(await both)).toEqual(['ok', 'ok']); expect(await count('seed_gifts')).toBe(0); expect(await count('profiles')).toBe(1);
+  });
+
   // ---- the log ----
   test('chữ người dùng gõ không lọt vào log PostgreSQL', async () => {
     const mark = 'zqdauvet', an = await join('an.nho'), binh = await join(`${mark}.b`); await link(an, binh);
     const texts = [mark, `${mark}\n`, `${mark}@x.com`, `${mark} 0901234567`, `${mark}'"\\`, `${mark}\u0001`, mark.repeat(400)];
     for (const t of texts) {
-      await db.admin('delete from app.hits');
-      for (const [fn, ...args] of [['create_profile', t, t, 1], ['check_nickname', t], ['change_name', t], ['change_nickname', t], ['ask_friend', t], ['save_garden', bed([t])], ['sync_seeds', json([t, { id: t, kind: t, flower: t }, { id: uuid(), kind: 'plant', flower: t }, { [t]: t }])], ['sync_seeds', json(t)]]) { await db.rpc(an, fn, ...args); await db.rpc(await user(), fn, ...args); }
+      await db.admin('delete from app.hits'); const calls = [];
+      for (const [fn, ...args] of [['create_profile', t, t, 1], ['check_nickname', t], ['change_name', t], ['change_nickname', t], ['ask_friend', t], ['save_garden', bed([t])], ['sync_seeds', json([t, { id: t, kind: t, flower: t }, { id: uuid(), kind: 'plant', flower: t }, { [t]: t }])], ['sync_seeds', json(t)]]) calls.push(`select public.${fn}(${args.map(lit).join(', ')});`);
+      for (const id of [an, await user()]) expect(await db.as(id, calls.join('\n'))).toHaveLength(calls.length);
     }
     const [x, y] = [await user(), await user()];
     await db.together([[x, 'create_profile', mark, `${mark}.c`, 1], [y, 'create_profile', mark, `${mark}.c`, 1]]);
