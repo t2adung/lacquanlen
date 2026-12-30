@@ -13,8 +13,7 @@ TRANG THAI: ĐANG LÀM
 - **Điện thoại quay ngang:** ẩn quảng cáo và thu mỏng menu, để còn chỗ cho nội dung.
 
 ## Chưa trọn
-- **Vườn xếp lại chỗ khi vào bằng đường khác (1.10):** sửa ở 1.13, vì do Trang chủ và Vườn dùng chung một cảnh.
-- **Ảnh kỷ niệm của vườn đủ 1000 bông:** hiện chỉ lưu danh sách loài, ngày và số bông; chưa vẽ ảnh.
+- **Vườn ở cỡ 1024×768:** 27 trên 28 bông thấy được; các cỡ khác đã đo đều đủ.
 
 ## Cần chủ dự án làm
 - **Duyệt sửa `CLAUDE.md`:** file còn ghi khóa `lacquan.v1` và `garden3d.js`. Đề xuất: `lacquan.v2` (tự chuyển từ `lacquan.v1`), thêm `flowers.js` là luật hoa lên cấp, bỏ nhắc `garden3d.js`.
