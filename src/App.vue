@@ -51,7 +51,7 @@ onUnmounted(() => { clearInterval(timer); document.removeEventListener('visibili
       <div class="stack"><button class="pri" @click="ui.gift = false; go('garden')">{{ $t('giftGo') }}</button></div>
     </Sheet>
     <Sheet v-if="ui.out" :label="$t('outTitle')" @close="ui.out = false">
-      <Seed class="big" /><h2>{{ $t('outTitle') }}</h2><p>{{ $t('outText') }}</p>
+      <Seed class="big" /><h2>{{ $t('outTitle') }}</h2><p>{{ $t(store.wallet.ads < RULES.adMax || store.wallet.jar < RULES.jarMax ? 'outText' : 'outRest') }}</p>
       <div class="stack">
         <button v-if="store.wallet.ads < RULES.adMax" class="pri" @click="adForSeeds">{{ $t('outAd') }}</button>
         <button v-if="store.wallet.jar < RULES.jarMax" class="sec" @click="go('jar')">{{ $t('outJar') }}</button>
