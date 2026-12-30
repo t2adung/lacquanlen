@@ -4,7 +4,8 @@ import { createI18n } from 'vue-i18n';
 
 export const files = import.meta.glob(['./*.js', '!./index.js']);
 export const codes = () => Object.keys(files).map((f) => f.slice(2, -3)).sort((a, b) => (b === 'vi') - (a === 'vi')); // Vietnamese first
-export const i18n = createI18n({ legacy: false, locale: 'en', fallbackLocale: 'en', messages: {} });
+const plurals = {}; // filled by languages with their own `plural(n, forms)`, for more than "one | many"
+export const i18n = createI18n({ legacy: false, locale: 'en', fallbackLocale: 'en', messages: {}, pluralRules: plurals });
 // `lang` is what is showing now; the saved choice is store.lang. All of these change together, once the file is here.
 export const lang = ref(''), lists = shallowRef({}), date = shallowRef(null);
 
@@ -22,6 +23,7 @@ async function load(code) {
   return { ...own, messages: { ...en.messages, ...own.messages }, lists: { ...en.lists, ...own.lists } };
 }
 function show(code, words) {
+  if (words.plural) plurals[code] = words.plural;
   i18n.global.setLocaleMessage(code, words.messages); i18n.global.locale.value = code;
   lang.value = code; lists.value = words.lists; date.value = words.date || null;
   document.documentElement.lang = code; document.title = words.messages.brand;

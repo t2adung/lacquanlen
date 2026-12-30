@@ -38,6 +38,11 @@ it('fills a partial language with English', async () => {
   expect(notes().map((n) => n[0])).toEqual(bundled.quotes.map((q) => q.en)); expect(tasks()).toEqual(bundled.challenges.map((c) => c.en)); expect(bundled.flowers.map(inLang)).toEqual(bundled.flowers.map((f) => f.en));
   expect(tellDate('2026-03-14T16:20')).toBe(new Intl.DateTimeFormat('xx', { dateStyle: 'full' }).format(new Date('2026-03-14T16:20')));
 });
+it('takes the plural rule of a language with more than two forms', async () => {
+  I.files['./ru.js'] = async () => ({ default: { partial: true, messages: { seedsN: '{n} семя | {n} семени | {n} семян' }, plural: (n) => ({ one: 0, few: 1 })[new Intl.PluralRules('ru').select(n)] ?? 2 } });
+  await I.change('ru'); expect([1, 2, 5, 21].map((n) => I.i18n.global.t('seedsN', { n }, n))).toEqual(['1 семя', '2 семени', '5 семян', '21 семя']);
+  await I.change('en'); expect(I.i18n.global.t('seedsN', { n: 2 }, 2)).toBe('2 seeds');
+});
 it('does not fetch English for a complete language', async () => { const get = I.files['./en.js'] = vi.fn(I.files['./en.js']); await I.change('vi'); expect(get).not.toHaveBeenCalled(); });
 
 // The function as it was before 1.12, copied word for word.

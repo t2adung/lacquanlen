@@ -14,8 +14,10 @@ loadConfig(); // runs in the background; the bundled copy is already in use
 function fail() { const box = document.getElementById('fail'); box.hidden = false; box.querySelector('button').onclick = () => location.reload(); }
 // Nothing is drawn until the language is here, so no words flash by in another one.
 const boot = async (data) => {
-  if (!(await firstLang(store.lang))) { fail(); return; }
+  const was = store.lang;
+  if (!(await firstLang(was))) { fail(); return; }
   watch(() => store.lang, change); // chosen here or in another tab
+  if (store.lang !== was) await change(store.lang); // another tab chose while this one was still loading
   if (data?.draft) Object.assign(ui.draft, data.draft); route(); createApp(App).use(i18n).mount('#app');
 };
 const hot = window.claude?.hot; // keeps half-typed text when the hosted page is updated
