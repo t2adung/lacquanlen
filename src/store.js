@@ -33,7 +33,7 @@ function load() {
 }
 export const store = reactive(load());
 // Short-lived things: never written to disk.
-export const ui = reactive({ view: 'home', blocked: false, out: false, gift: false, note: false, toast: '', sceneBottom: 0, calm: false, pick: '', draft: { jar: '', garden: '' } });
+export const ui = reactive({ view: 'home', blocked: false, out: false, gift: false, note: false, toast: '', calm: false, pick: '', draft: { jar: '', garden: '' } });
 
 let mute = false, erased = false;
 watch(store, () => { if (!mute) save(store); }, { deep: true });
@@ -49,7 +49,7 @@ watch(() => store.lang, (l) => { document.documentElement.lang = l; }, { immedia
 let toastTimer = 0;
 export function toast(text) { ui.toast = text; clearTimeout(toastTimer); toastTimer = setTimeout(() => { ui.toast = ''; }, 3200); }
 
-const views = ['home', 'explore', 'garden', 'flowers', 'jar', 'let-go', 'wheel', 'seeds', 'friends', 'me', 'alerts', 'nickname', 'rules', 'backup'];
+const views = ['home', 'explore', 'garden', 'gaze', 'flowers', 'jar', 'let-go', 'wheel', 'seeds', 'friends', 'me', 'alerts', 'nickname', 'rules', 'backup'];
 export function go(view) { if (location.hash.slice(1) !== view) location.hash = view; else route(); }
 export function route() {
   const v = location.hash.slice(1);

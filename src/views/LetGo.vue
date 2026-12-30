@@ -23,7 +23,7 @@ async function pop(b) {
 }
 </script>
 <template>
-  <div class="page letgo"><TopBar :title="$t('letgo')" back="explore" />
+  <div class="page slim letgo"><TopBar :title="$t('letgo')" back="explore" />
     <div class="air"><p aria-live="polite">{{ said }}</p>
       <div v-for="b in list" :key="b.id" class="bub" :style="{ left: `${slots[b.s][0]}%`, top: `${slots[b.s][1]}%`, '--s': `${slots[b.s][2]}px`, '--t': `${5 + b.s * 0.8}s` }"><button :aria-label="$t('pop', { x: b.x })" @click="pop(b)"><img :src="src[b.s]" alt=""><span>{{ b.x }}</span></button></div>
       <i v-for="p in bits" :key="p.k" :style="p.style" />

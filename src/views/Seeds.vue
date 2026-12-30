@@ -9,10 +9,10 @@ const note = (n) => (n > 0 ? t('leftToday', { n }) : t('enough'));
 async function yes() { ask.value = false; if (await watchAd()) toast(t('got5')); }
 </script>
 <template>
-  <div class="page wide"><TopBar :title="$t('seeds')" back="garden" />
+  <div class="page slim"><TopBar :title="$t('seeds')" back="garden" />
     <div class="split top">
       <div class="col">
-        <div class="box purse"><Seed class="mid" /><div aria-live="polite"><strong>{{ $t('seedsShort', { n: store.wallet.seeds }) }}</strong><span>{{ $t('morning') }}</span></div></div>
+        <div class="box purse"><Seed class="mid" /><div aria-live="polite"><strong>{{ $t('seedsShort', { n: store.wallet.seeds }, store.wallet.seeds) }}</strong><span>{{ $t('morning') }}</span></div></div>
         <div class="rows">
           <button @click="go('jar')"><span>{{ $t('earnJar') }}<small>{{ note(left.jar) }}</small></span><b>+{{ RULES.jarReward }}</b></button>
           <button @click="go('wheel')"><span>{{ $t('earnDone') }}<small>{{ note(left.challenge) }}</small></span><b>+{{ RULES.challengeReward }}</b></button>

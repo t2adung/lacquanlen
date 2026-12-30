@@ -17,7 +17,7 @@ function save() {
 </script>
 <template>
   <div class="hello" :class="{ first }">
-    <div v-if="first" class="cover" :style="{ backgroundImage: `url(${photo}), linear-gradient(#d3e7f1, #edf4ee 45%)` }"><div class="brand"><LogoMark /></div><LangSwitch /></div>
+    <div v-if="first" class="cover" :style="{ backgroundImage: `url(${photo}), var(--sky-bg)` }"><div class="brand"><LogoMark /></div><LangSwitch /></div>
     <div class="page slim"><TopBar v-if="!first" :title="$t('nickname')" back="me" />
       <p v-if="ui.blocked" class="box">{{ $t('blocked') }}</p>
       <form v-else class="col" @submit.prevent="save">

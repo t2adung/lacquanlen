@@ -5,14 +5,13 @@ import { store, ui, go, newDay, toast, watchAd } from './store.js';
 import { RULES } from './services/economy.js';
 import { player, finish } from './services/ads.js';
 import { notes } from './services/config.js';
-import GardenScene from './components/GardenScene.vue'; import AdSlot from './components/AdSlot.vue'; import Sheet from './components/Sheet.vue'; import Seed from './components/Seed.vue'; import Icon from './components/Icon.vue'; import NoteCard from './components/NoteCard.vue';
-import Home from './views/Home.vue'; import Explore from './views/Explore.vue'; import Garden from './views/Garden.vue'; import Flowers from './views/Flowers.vue'; import Jar from './views/Jar.vue'; import LetGo from './views/LetGo.vue'; import Wheel from './views/Wheel.vue'; import Seeds from './views/Seeds.vue'; import Friends from './views/Friends.vue'; import Me from './views/Me.vue'; import Alerts from './views/Alerts.vue'; import Nickname from './views/Nickname.vue'; import Rules from './views/Rules.vue'; import Backup from './views/Backup.vue';
+import AdSlot from './components/AdSlot.vue'; import Sheet from './components/Sheet.vue'; import Seed from './components/Seed.vue'; import Icon from './components/Icon.vue'; import NoteCard from './components/NoteCard.vue';
+import Home from './views/Home.vue'; import Explore from './views/Explore.vue'; import Garden from './views/Garden.vue'; import Gaze from './views/Gaze.vue'; import Flowers from './views/Flowers.vue'; import Jar from './views/Jar.vue'; import LetGo from './views/LetGo.vue'; import Wheel from './views/Wheel.vue'; import Seeds from './views/Seeds.vue'; import Friends from './views/Friends.vue'; import Me from './views/Me.vue'; import Alerts from './views/Alerts.vue'; import Nickname from './views/Nickname.vue'; import Rules from './views/Rules.vue'; import Backup from './views/Backup.vue';
 const { t } = useI18n();
-const views = { home: Home, explore: Explore, garden: Garden, flowers: Flowers, jar: Jar, 'let-go': LetGo, wheel: Wheel, seeds: Seeds, friends: Friends, me: Me, alerts: Alerts, nickname: Nickname, rules: Rules, backup: Backup };
+const views = { home: Home, explore: Explore, garden: Garden, gaze: Gaze, flowers: Flowers, jar: Jar, 'let-go': LetGo, wheel: Wheel, seeds: Seeds, friends: Friends, me: Me, alerts: Alerts, nickname: Nickname, rules: Rules, backup: Backup };
 const view = computed(() => (store.ready ? ui.view : 'nickname'));
 const tabs = [['home', 'home'], ['explore', 'explore'], ['friends', 'friends'], ['me', 'me']];
 const tab = computed(() => ({ home: 'home', friends: 'friends', me: 'me', alerts: 'me', nickname: 'me', rules: 'me', backup: 'me' })[view.value] || 'explore');
-const scenic = computed(() => view.value === 'home' || view.value === 'garden');
 
 async function adForSeeds() { const n = await watchAd(); ui.out = false; if (n) toast(t('got5')); }
 function notify(kind, body) { try { new Notification(t('brand'), { body, icon: './icon.svg', tag: kind }); } catch { /* not allowed here */ } }
@@ -31,10 +30,9 @@ onUnmounted(() => { clearInterval(timer); document.removeEventListener('visibili
 <template>
   <div class="app" :class="`v-${view}`">
     <main class="stage">
-      <GardenScene v-if="scenic" :mode="view" />
       <component :is="views[view]" />
     </main>
-    <template v-if="store.ready && !ui.calm">
+    <template v-if="store.ready && !ui.calm && view !== 'gaze'">
       <AdSlot />
       <nav :aria-label="$t('menu')"><div><button v-for="[id, icon] in tabs" :key="id" :aria-current="tab === id ? 'page' : null" @click="go(id)"><span><Icon :name="icon" /></span>{{ $t(id) }}</button></div></nav>
     </template>

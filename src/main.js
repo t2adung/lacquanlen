@@ -1,9 +1,9 @@
 import { createApp, watch } from 'vue';
 import { createI18n } from 'vue-i18n';
-import '@fontsource/lexend/latin-400.css'; import '@fontsource/lexend/latin-500.css';
-import '@fontsource/lexend/vietnamese-400.css'; import '@fontsource/lexend/vietnamese-500.css';
+import '@fontsource/lexend/latin-400.css'; import '@fontsource/lexend/latin-500.css'; import '@fontsource/lexend/latin-600.css';
+import '@fontsource/lexend/vietnamese-400.css'; import '@fontsource/lexend/vietnamese-500.css'; import '@fontsource/lexend/vietnamese-600.css';
 import '@fontsource/dancing-script/latin-700.css'; import '@fontsource/dancing-script/vietnamese-700.css';
-import './style.css';
+import './style.css'; import './styles/scene.css'; import './styles/pages.css';
 import App from './App.vue';
 import { messages } from './i18n/messages.js';
 import { store, ui, route } from './store.js';

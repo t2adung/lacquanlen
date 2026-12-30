@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { createI18n } from 'vue-i18n';
 import { newWallet, refill, spend, earn, hold, RULES } from '../src/services/economy.js';
 import { tellDate } from '../src/services/when.js';
 import { checkNickname } from '../src/services/nickname.js';
@@ -38,4 +39,9 @@ describe('config', () => {
     expect(await loadConfig('x', async () => { throw new Error('offline'); })).toBe('failed');
     expect(config.value.version).toBe('v2');
   });
+});
+it('counts in the singular and the plural', () => {
+  const { t } = createI18n({ legacy: false, locale: 'en', messages }).global, say = (k, n) => t(k, { n }, n);
+  expect([0, 1, 2].map((n) => say('seedsShort', n))).toEqual(['0 seeds', '1 seed', '2 seeds']);
+  expect([1, 2].map((n) => say('seedsN', n))).toEqual(['1 seed', '2 seeds']);
 });

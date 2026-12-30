@@ -30,7 +30,7 @@ function remove() { removeNote(now.value.d); now.value = null; said.value = ''; 
 async function thank() { toast(t((await copyText(t('thanksText', { x: now.value.t }))) ? 'copied' : 'copyFail')); }
 </script>
 <template>
-  <div class="page wide"><TopBar :title="$t('jar')" back="explore" seeds />
+  <div class="page slim"><TopBar :title="$t('jar')" back="explore" seeds />
     <div class="split">
       <div class="jarbox"><div :key="shakes" class="glass" :class="{ shake: shakes }"><img v-for="s in stars" :key="s.k" :src="s.src" alt="" class="star" :class="{ drop: s.k === fresh }" :style="s.style"><img :src="glass" alt=""></div></div>
       <div class="side">

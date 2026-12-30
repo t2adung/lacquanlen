@@ -1,36 +1,137 @@
-// Opens the built app like a real visitor and takes a picture of every screen.
-// npm run build && npm run shots   -> anh-chup/<ngôn ngữ>-<cỡ>-<màn>.png and a list of problems
-import { existsSync, mkdirSync, rmSync } from 'node:fs';
+// Opens the built app like a real visitor, takes a picture of every screen and checks it (docs/specs/1.13.md, part 6, points 1 to 7).
+// npm run build && npm run shots              -> anh-chup/<ngôn ngữ>-<cỡ>-<màn>.png and a list of problems
+// npm run shots garden past                   -> only these screens or passes
+// PORT=4190 DIST=/tmp/a/dist OUT=/tmp/a/anh npm run shots   -> two people can run it at the same time
+import { existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
 import { chromium } from 'playwright-core';
 import { preview } from 'vite';
+import { messages } from '../src/i18n/messages.js';
 
+const { PORT = 4179, DIST = 'dist', OUT = 'anh-chup' } = process.env;
 const chrome = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/opt/pw-browsers/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((p) => p && existsSync(p));
-const only = process.argv.slice(2);
 const sizes = [[360, 640], [390, 844], [820, 1180], [1440, 900]];
-const views = ['home', 'explore', 'garden', 'flowers', 'jar', 'let-go', 'wheel', 'seeds', 'friends', 'me', 'alerts', 'nickname', 'rules', 'backup'].filter((v) => !only.length || only.includes(v));
-const server = await preview({ preview: { port: 4179 } }), url = server.resolvedUrls.local[0];
+const views = ['home', 'explore', 'garden', 'gaze', 'flowers', 'jar', 'let-go', 'wheel', 'seeds', 'friends', 'me', 'alerts', 'nickname', 'rules', 'backup'];
+const passes = ['first', 'calm', 'past']; // no data yet; resting for 40 seconds; a garden of 1,000 flowers put away
+// The main button of each screen, marked data-main, and the text it carries.
+const main = { home: 'enterGarden', garden: 'plant', flowers: 'plantThis', jar: 'drop', 'let-go': 'blow', wheel: 'spin', first: 'begin', nickname: 'save' };
+const still = ['home', 'garden', 'jar', 'let-go', 'wheel']; // never scroll at 360×640
+const only = process.argv.slice(2), odd = only.filter((v) => ![...views, ...passes].includes(v));
+if (odd.length) { console.log(`Không có màn: ${odd.join(', ')}. Chọn trong: ${[...views, ...passes].join(', ')}`); process.exit(1); }
+const wanted = (v) => !only.length || only.includes(v);
+
+const joys = {
+  vi: ['Cà phê sáng nay rất ngon', 'Mẹ gọi điện hỏi thăm', 'Được khen ở chỗ làm', 'Trời mát, đi bộ về nhà', 'Con mèo nằm cạnh cả buổi', 'Ăn tối cùng cả nhà', 'Ngủ một giấc thật sâu'],
+  en: ['The coffee was perfect today', 'Mom called to say hi', 'Got praised at work', 'Walked home in cool air', 'The cat sat with me all day', 'Dinner with the whole family', 'Slept really well'],
+};
+const sample = (lang, planted) => ({ v: 1, lang, ready: true, nick: 'may.nho', tag: '1234', planted, jar: joys[lang].map((t, i) => ({ t, d: `2026-03-${10 + i}T09:20:00.000Z` })), wallet: { seeds: 6, day: new Date().toLocaleDateString('sv'), jar: 0, challenge: 0, ads: 0 } });
+
+// Runs inside the page. Returns the problems found, in Vietnamese.
+function inspect({ view, width, height, need, fixed }) {
+  const out = [], $$ = (q, el = document) => [...el.querySelectorAll(q)], box = (el) => el.getBoundingClientRect(), px = (n) => Math.round(n * 10) / 10;
+  const stage = document.querySelector('.stage'), area = box(stage);
+  const seen = (el) => { const r = box(el); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
+  const name = (el) => `<${el.tagName.toLowerCase()}${typeof el.className === 'string' && el.className ? `.${el.className.trim().replace(/\s+/g, '.')}` : ''}> "${(el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40)}"`;
+
+  // 1. nothing wider than the screen
+  for (const el of [document.documentElement, ...$$('.app,.stage,.scrim')]) if (el.scrollWidth > el.clientWidth) out.push(`1 tràn ngang ${el.scrollWidth - el.clientWidth}px ở ${el === document.documentElement ? 'html' : name(el).split('>')[0]}>`);
+
+  // 2. the main button is in full view and nothing covers it
+  if (need) {
+    const all = $$('[data-main]').filter(seen);
+    if (all.length !== 1) out.push(`2 cần đúng 1 nút data-main, đang có ${all.length}`);
+    for (const el of all) {
+      const r = box(el);
+      if (!el.textContent.includes(need)) out.push(`2 data-main phải là nút "${need}", đang là ${name(el)}`);
+      const l = Math.max(0, area.left), t = Math.max(0, area.top), rr = Math.min(width, area.right), b = Math.min(height, area.bottom);
+      if (r.left < l - 0.5 || r.top < t - 0.5 || r.right > rr + 0.5 || r.bottom > b + 0.5) out.push(`2 nút chính nằm ngoài vùng nhìn thấy: ${px(r.left)},${px(r.top)} tới ${px(r.right)},${px(r.bottom)}, vùng thấy ${px(l)},${px(t)} tới ${px(rr)},${px(b)}`);
+      else if ([0.1, 0.5, 0.9].some((k) => !el.contains(document.elementFromPoint(r.left + r.width * k, r.top + r.height / 2)))) out.push('2 nút chính bị che');
+    }
+  }
+
+  // 3. no scrolling on the smallest phone
+  if (fixed) for (const el of [stage, ...$$('*', stage).filter((e) => !e.matches('textarea,select') && /auto|scroll/.test(getComputedStyle(e).overflowY))]) if (el.scrollHeight > el.clientHeight + 1) out.push(`3 phải cuộn ${el.scrollHeight - el.clientHeight}px ở ${name(el).split('>')[0]}>`);
+
+  // 4. no cut text in buttons, headings and cards. A picture may run past its card on purpose, so the words are measured too.
+  const textOut = (el) => {
+    const r = box(el), walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), range = document.createRange();
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) { if (!n.data.trim()) continue; range.selectNodeContents(n); for (const q of range.getClientRects()) if (q.left < r.left - 1 || q.right > r.right + 1 || q.top < r.top - 1 || q.bottom > r.bottom + 1) return true; }
+    return false;
+  };
+  const ask = view === 'garden' ? document.querySelector('label[for=viec]') : null, told = new Set();
+  for (const el of $$('button,h1,h2,h3,label,.card,.tile,.box,.bloom,.preview,.preview>div,.rows>*,[data-card]')) {
+    if (!seen(el) || (ask && (el === ask || ask.contains(el)))) continue;
+    for (const e of [el, ...$$('*', el)]) {
+      if (told.has(e) || e instanceof SVGElement || e.matches('input,select,textarea,option,img') || (ask && (e === ask || e.contains(ask))) || !e.textContent.trim() || !e.clientWidth) continue;
+      const css = getComputedStyle(e); if (e !== el && !/hidden|clip/.test(css.overflow)) continue;
+      const dx = e.scrollWidth - e.clientWidth, dy = e.scrollHeight - e.clientHeight;
+      if ((dx > 1 || dy > 1) && (css.textOverflow === 'ellipsis' || textOut(e))) { told.add(e); out.push(`4 chữ bị cắt ${dx > 1 ? `ngang ${dx}px ` : ''}${dy > 1 ? `dọc ${dy}px ` : ''}ở ${name(e)}`); }
+    }
+  }
+
+  // 5. big enough to tap
+  for (const el of $$('.app button,.app a[href],.app input[type=range]').filter(seen)) {
+    const r = box(el), min = el.closest('.chips') ? 32 : 44;
+    if (r.width < min - 0.01 || r.height < min - 0.01) out.push(`5 nút nhỏ ${px(r.width)}×${px(r.height)}, cần ${min}: ${name(el)}`);
+  }
+
+  // 6. centred column on the web, short fields on a tablet
+  if (width === 1440) {
+    const pages = $$('.page').filter(seen);
+    if (!pages.length && !['home', 'garden', 'gaze', 'calm'].includes(view)) out.push('6 không thấy .page');
+    for (const el of pages) { const r = box(el), off = (r.left + r.right) / 2 - (area.left + area.right) / 2; if (r.width > 1080.5) out.push(`6 .page rộng ${px(r.width)}px`); if (Math.abs(off) > 1) out.push(`6 .page lệch giữa ${px(off)}px`); }
+  }
+  if (width === 820 && ['jar', 'wheel', 'let-go'].includes(view)) for (const el of $$('input,.pri,.sec,.soft', stage).filter(seen)) if (box(el).width > 560.5) out.push(`6 rộng ${px(box(el).width)}px, tối đa 560: ${name(el)}`);
+
+  // 7. enough garden to look at
+  if (view === 'garden' && width === 360) { const c = document.querySelector('.stage canvas'), h = c ? box(c).height : 0; if (h < 270) out.push(`7 cảnh vườn cao ${px(h)}px, cần 270`); }
+  return out;
+}
+
+const server = await preview({ build: { outDir: DIST }, preview: { port: Number(PORT) } }), url = server.resolvedUrls.local[0];
 const browser = await chromium.launch({ executablePath: chrome, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-rmSync('anh-chup', { recursive: true, force: true }); mkdirSync('anh-chup');
+mkdirSync(OUT, { recursive: true });
+for (const f of readdirSync(OUT)) if (/^(vi|en)-\d+-[a-z-]+\.png$/.test(f)) rmSync(join(OUT, f)); // only our own pictures, OUT may be any folder
 let bad = 0;
 const say = (x) => { bad += 1; console.log('LỖI', x); };
-async function shoot(lang, [width, height]) {
+
+async function shoot({ lang, size: [width, height], list }) {
   const page = await browser.newPage({ viewport: { width, height }, locale: lang });
-  let at = '';
-  page.on('pageerror', (e) => say(`${at}: ${e.message}`));
-  await page.addInitScript(([l, day]) => { if (!localStorage.getItem('lacquan.v1')) localStorage.setItem('lacquan.v1', JSON.stringify({ v: 1, lang: l, ready: true, nick: 'may.nho', tag: '1234', planted: 28, wallet: { seeds: 6, day, jar: 0, challenge: 0, ads: 0 } })); }, [lang, new Date().toLocaleDateString('sv')]);
-  await page.goto(url);
-  for (const v of views) {
-    at = `${lang} ${width}×${height} ${v}`;
-    await page.evaluate((h) => { location.hash = h; }, v);
-    await page.waitForTimeout(v === 'home' || v === 'garden' ? 1500 : 350);
-    if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) say(`${at}: tràn ngang`);
-    await page.screenshot({ path: `anh-chup/${lang}-${width}-${v}.png` });
-  }
-  await page.close();
+  let at = `${lang} ${width}×${height}`;
+  try {
+    page.on('pageerror', (e) => say(`${at}: ${e.message}`));
+    if (list[0] !== 'first') await page.addInitScript((s) => { if (!localStorage.getItem('lacquan.v1') && !localStorage.getItem('lacquan.v2')) localStorage.setItem('lacquan.v1', JSON.stringify(s)); }, sample(lang, list[0] === 'past' ? 1028 : 28));
+    await page.goto(url);
+    for (const v of list) {
+      at = `${lang} ${width}×${height} ${v}`;
+      if (v !== 'first') await page.evaluate((h) => { location.hash = h; }, { calm: 'garden', past: 'flowers' }[v] || v);
+      await page.waitForTimeout(350);
+      await page.evaluate(() => document.fonts.ready);
+      // A canvas means a 3D scene: wait until it is built, then give it time to draw.
+      const built = await page.waitForFunction(() => { const c = document.querySelector('.stage canvas'); return !c || c.__garden; }, null, { timeout: 60000 }).catch(() => null);
+      if (!built) say(`${at}: cảnh 3D không dựng được`);
+      if (v === 'calm') await page.getByRole('button', { name: messages[lang].rest, exact: true }).click({ timeout: 60000 });
+      if (await page.evaluate(() => !!document.querySelector('.stage canvas'))) await page.waitForTimeout(1500);
+      if (v === 'calm' && await page.locator('.ad,nav').count()) say(`${at}: còn quảng cáo hoặc menu khi đang ngắm`);
+      if (v === 'past') {
+        const head = page.getByRole('heading', { name: messages[lang].past, exact: true });
+        await head.evaluate((h) => h.scrollIntoView({ block: 'start' }), null, { timeout: 10000 });
+        const drawn = await head.evaluateHandle((h) => new Promise((done) => { const end = Date.now() + 60000, look = () => { const ok = [...document.querySelectorAll('.stage img')].some((i) => h.compareDocumentPosition(i) & 4 && i.complete && i.naturalWidth >= 900); if (ok || Date.now() > end) done(ok); else setTimeout(look, 250); }; look(); })).then((h) => h.jsonValue());
+        if (!drawn) say(`${at}: chưa có ảnh kỷ niệm của vườn đã cất`);
+      }
+      // Short animations jump to their end, so nothing is caught half way; endless ones keep going.
+      await page.evaluate(() => document.getAnimations().forEach((a) => { try { a.finish(); } catch { /* endless */ } }));
+      const key = main[v];
+      for (const x of await page.evaluate(inspect, { view: v, width, height, need: key && messages[lang][key], fixed: width === 360 && still.includes(v) })) say(`${at}: ${x}`);
+      await page.screenshot({ path: join(OUT, `${lang}-${width}-${v}.png`) });
+    }
+  } catch (e) { say(`${at}: ${e.message.split('\n')[0]}`); } finally { await page.close(); }
 }
-// Four visitors at a time: the 3D garden is drawn by the CPU here, so more would only slow each other down.
-const queue = ['vi', 'en'].flatMap((lang) => sizes.map((size) => [lang, size]));
-await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await shoot(...queue.shift()); }));
+const run = async (jobs, n) => { await Promise.all(Array.from({ length: n }, async () => { while (jobs.length) await shoot(jobs.shift()); })); };
+const each = (list) => (list.length ? ['vi', 'en'].flatMap((lang) => sizes.map((size) => ({ lang, size, list }))) : []);
+// Four visitors at a time: the 3D garden is drawn by the CPU here, so more would only slow each other down. The garden of 1,000 comes last, two at a time.
+await run([...each(views.filter(wanted)), ...each(['first'].filter(wanted)), ...each(['calm'].filter(wanted))], 4);
+await run(each(['past'].filter(wanted)), 2);
 await browser.close(); await server.close();
-console.log(bad ? `${bad} lỗi` : 'Không có lỗi', '- ảnh ở anh-chup/');
+console.log(bad ? `${bad} lỗi` : 'Không có lỗi', `- ảnh ở ${OUT}/`);
 process.exit(bad ? 1 : 0);

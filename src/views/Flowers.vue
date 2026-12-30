@@ -14,8 +14,8 @@ const day = (d) => (d ? new Date(`${d}T00:00`).toLocaleDateString(store.lang, { 
 function plant() { ui.pick = cur.value.id; go('garden'); }
 </script>
 <template>
-  <div class="page wide"><TopBar :title="$t('flowers')" back="garden" seeds />
-    <div class="split top">
+  <div class="page"><TopBar :title="$t('flowers')" back="garden" seeds />
+    <div class="gather">
       <div class="col">
         <div class="bloom" :class="{ shut: !cur.open }" :style="{ background: cur.bg }" aria-live="polite"><FlowerPic :id="cur.id" />
           <div><small>{{ $t('level', { n: cur.n }) }}</small><h2>{{ cur.name }}</h2><p>{{ going ? $t('bloomsOf', { n: cur.have, need: cur.need }) : $t('blooms', { n: cur.have }, cur.have) }}</p></div>

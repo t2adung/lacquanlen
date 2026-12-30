@@ -25,7 +25,7 @@ function finish() { got.value = reward('challenge'); phase.value = 'done'; }
 onUnmounted(() => clearTimeout(timer));
 </script>
 <template>
-  <div class="page wide"><TopBar :title="$t('wheel')" back="explore" seeds />
+  <div class="page slim"><TopBar :title="$t('wheel')" back="explore" seeds />
     <div class="split">
       <div class="wheelbox" aria-hidden="true"><div class="disc" :style="{ transform: `rotate(${angle}deg)`, transitionDuration: `${dur}ms` }"><span v-for="i in 8" :key="i" :style="{ transform: `rotate(${(i - 1) * 45}deg) translateY(-215%)` }">?</span></div><svg viewBox="0 0 30 34"><path d="M5 5h20L15 28z" /></svg><i /></div>
       <div class="side">
