@@ -11,6 +11,7 @@ TRANG THAI: ĐANG LÀM
 - **1.11:** xem `docs/specs/1.11.md`. Đáng chú ý: bỏ nút "Chép link" vì đã chốt chỉ chia sẻ ảnh; không hiện "nickname còn trống" vì chưa có máy chủ để kiểm tra; nickname phải bắt đầu bằng chữ.
 - **3.1–3.8:** xem `docs/specs/3.md`. Đáng chú ý: ví cũ chuyển lên máy chủ tối đa 10 hạt, phần dư chỉ dùng trên máy đó và không tặng được; ngày tính theo giờ Việt Nam.
 - **Điện thoại quay ngang:** ẩn quảng cáo và thu mỏng menu, để còn chỗ cho nội dung.
+- **1.12, 1.9, 2.3:** xem `docs/specs/`. Đáng chú ý: `?lang=en` trên link không đổi lựa chọn đã lưu; nút đổi thử thách nằm cạnh nhãn vì thiết kế chưa vẽ.
 
 ## Chưa trọn
 - **Vườn ở cỡ 1024×768:** 27 trên 28 bông thấy được; các cỡ khác đã đo đều đủ.
@@ -23,3 +24,6 @@ TRANG THAI: ĐANG LÀM
 - **Câu hỏi về kết bạn:** có cần bỏ chặn và hủy kết bạn không? Có tự xóa tài khoản sau 12 tháng không dùng không? Dùng giờ Việt Nam cho cả người dùng nước ngoài có được không?
 - **Việc cần làm để bật kết bạn thật:** 7 việc ở mục 10 của `docs/specs/3.md`.
 - **Duyệt danh sách từ cấm không dấu cho nickname:** 16 cụm, loại `bad_nick` trong `docs/specs/3.md`. Hệ quả đã biết: tên "Quân Trí" bị chặn vì bỏ dấu trùng với "quản trị".
+- **Trang riêng tư và liên hệ (2.3):** điền email và tên người vận hành, duyệt nội dung (chưa có người am hiểu pháp luật xem), quyết định giữ thư người dùng bao lâu.
+- **Cloudflare:** kiểm tra Web Analytics và các tính năng tự chèn mã đang tắt; xem log ghi gì, giữ bao lâu.
+- **Thử bảng chia sẻ ảnh trên iPhone và Android thật.**
