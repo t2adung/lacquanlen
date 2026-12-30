@@ -4,7 +4,7 @@ let line = Promise.resolve(); // one picture at a time
 
 async function draw(kinds, w, h) {
   const { mount, LOOKS } = await import('./gardenField.js');
-  const scene = mount(document.createElement('canvas'), { ...LOOKS.web, kinds, size: [w, h], ratio: 1, still: true });
+  const scene = mount(document.createElement('canvas'), { ...LOOKS.photo, kinds, size: [w, h], ratio: 1, still: true });
   try {
     scene.draw(performance.now());
     const out = document.createElement('canvas'), c = out.getContext('2d'); Object.assign(out, { width: w, height: h });

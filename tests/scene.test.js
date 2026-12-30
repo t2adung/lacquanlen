@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { createI18n } from 'vue-i18n';
 import { messages } from '../src/i18n/messages.js';
+import { meadow } from '../src/services/gardenField.js';
 
 let marks, stage;
 beforeAll(async () => { // the screen file also loads the store, which looks for a browser
@@ -21,4 +22,19 @@ describe('the whole garden', () => {
 it('counts flowers and seeds in the singular and the plural', () => {
   const { t } = createI18n({ legacy: false, locale: 'en', messages }).global, say = (k, n) => t(k, { n }, n);
   expect(['flowersN', 'plantCost', 'seedsShort', 'growAt', 'pastPic', 'unit'].map((k) => [say(k, 1), say(k, 2)])).toEqual([['1 flower', '2 flowers'], ['Bloom, uses 1 seed', 'Bloom, uses 2 seeds'], ['1 seed', '2 seeds'], ['See it at 1 flower', 'See it at 2 flowers'], ['Picture of a garden with 1 bloom', 'Picture of a garden with 2 blooms'], ['bloom', 'blooms']]);
+});
+
+describe('where flowers stand', () => {
+  const bed = [...Array(10).fill(0), ...Array(18).fill(1)], at = (m, list) => list.map((f) => { const o = m.add(f); return [o.x, o.z]; });
+  // The kind of frame is all it can be told: no size, language, font or panel height.
+  for (const kind of ['garden', 'web', 'gaze', 'gazeWeb', 'photo']) it(`${kind}: the same places every time, and a new flower moves nobody`, () => {
+    const a = at(meadow(kind), bed); expect(at(meadow(kind), bed)).toEqual(a); expect(at(meadow(kind), [...bed, 2, 9, 4]).slice(0, 28)).toEqual(a);
+    const m = meadow(kind); at(m, [3, 3, 3]); m.clear(); expect(at(m, bed)).toEqual(a); expect(new Set(a.map(String)).size).toBe(28);
+  });
+  it('keeps the first 28 in clear view in every model frame, and has room for 1,000', () => {
+    for (const kind of ['garden', 'web', 'gaze', 'gazeWeb']) {
+      const m = meadow(kind); expect(m.slots.length, kind).toBeGreaterThanOrEqual(1000); expect(bed.map((f) => m.add(f).hid[f]), kind).toEqual(Array(28).fill(0));
+      const all = new Set(); m.clear(); for (let n = 0; n < 1000; n++) all.add(m.add(n % 10)); expect(all.size, kind).toBe(1000);
+    }
+  });
 });

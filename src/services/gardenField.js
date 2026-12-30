@@ -87,14 +87,82 @@ function headGeo(f, lod) {
 // How each screen looks at the garden: frame width, tree size and clouds.
 const skyWide = [[-0.6, 4.7, -20, 0.7], [5.6, 5.2, -21, 0.75], [2.6, 5.8, -22, 0.45]];
 export const LOOKS = {
-  web: { clear: true, hw: 1.95, trees: 0.78, clouds: skyWide },
-  garden: { clear: true, hw: 1.6, trees: 0.85, clouds: [[2.6, 4.9, -20, 0.5], [-2.4, 4.6, -22, 0.42]] },
-  gaze: { clear: true, hw: 1.3, trees: 0.85, clouds: [[2.2, 5.6, -20, 0.5]] },
+  web: { place: 'web', clear: true, hw: 1.95, trees: 0.78, clouds: skyWide },
+  garden: { place: 'garden', clear: true, hw: 1.6, trees: 0.85, clouds: [[2.6, 4.9, -20, 0.5], [-2.4, 4.6, -22, 0.42]] },
+  gaze: { place: 'gaze', clear: true, hw: 1.3, trees: 0.85, clouds: [[2.2, 5.6, -20, 0.5]] },
 };
+LOOKS.gazeWeb = { ...LOOKS.web, place: 'gazeWeb' };
+LOOKS.photo = { ...LOOKS.web, place: 'photo' };
+
+// The lie of the land: gentle rolls, and a path that bends.
+const rise = (x, z) => 0.05 * Math.sin(x * 0.9 + 1) + 0.05 * Math.sin(z * 0.8) + Math.max(0, -z - 4) * 0.035;
+const path = (z) => 0.12 * Math.sin(z * 0.9) + Math.max(0, -z - 1) * 0.09;
+const SWAY = 0.09, TAN = Math.tan(18 * Math.PI / 180);
+// Where the camera stands for a garden this full on a canvas of this shape (width / height).
+const eye = (look, fill, ratio) => ({ d: (look.hw || 1.95) / (0.325 * Math.min(1.15, ratio)), y: (look.y || 1.9) + fill * 1.25, down: (look.pitch ?? 0.1) + fill * 0.1 });
+// Where a flower head lands on the canvas (0 to 1), and how far away it is. turn: how far the view has swayed.
+function headAt(o, f, e, ratio, turn = 0) {
+  const x = o.x * Math.cos(turn) - o.z * Math.sin(turn), z = o.x * Math.sin(turn) + o.z * Math.cos(turn);
+  const dy = rise(o.x, o.z) + FLOWERS[f].h * o.h * 0.92 - e.y, dz = z - e.d, deep = -dy * Math.sin(e.down) - dz * Math.cos(e.down);
+  return [0.5 + x / (deep * TAN * ratio) / 2, 0.5 - (dy * Math.cos(e.down) - dz * Math.sin(e.down)) / (deep * TAN) / 2, deep];
+}
+// In the frame and clear of every box, with room mx and my around it.
+const clear = ([x, y, deep], boxes, mx = 0, my = 0) => deep > 0.1 && x >= mx && x <= 1 - mx && y >= my && y <= 1 - my && !boxes.some((a) => x > a.l - mx && x < a.r + mx && y > a.t - my && y < a.b + my);
+
+// Where flowers stand depends on the planting order and on the kind of frame, never on the real size of the window.
+// Each kind has a few model canvases [width, height] and what lies on them (width, height, distance from the bottom, in px). A frame may name its own height for that: the panel is low on a phone on its side.
+const PLACES = {
+  garden: { look: LOOKS.garden, over: [Infinity, 44, 16], frames: [[360, 312], [390, 336], [390, 434], [390, 498], [412, 568], [820, 834]] },
+  web: { look: LOOKS.web, over: [540, 274, 28], frames: [[1366, 569], [1440, 649], [1440, 769], [1920, 949]] },
+  gaze: { look: LOOKS.gaze, over: [560, 156, 0], frames: [[360, 640], [390, 664], [390, 780], [390, 844], [820, 1180], [844, 390, 66]] },
+  gazeWeb: { look: LOOKS.gazeWeb, over: [540, 156, 28], frames: [[1024, 768], [1366, 700], [1440, 780], [1440, 900], [1920, 1080], [932, 430, 66]] },
+  photo: { look: LOOKS.photo, over: null, frames: [[960, 600]] },
+};
+const MAX = 1000, FAR = -11.5, fields = {};
+// Places to grow: evenly loose, inside what the model cameras can see, clear of the path. Worked out once for each kind.
+function field(name) {
+  if (fields[name]) return fields[name];
+  const { look, over, frames } = PLACES[name];
+  const views = frames.map(([w, h, tall = over?.[1]]) => { const m = over && Math.max(8, (w - over[0]) / 2) - 16; return { low: h < 500 && w > h * 2, ratio: w / h, e: eye(look, 0.17, w / h), d: eye(look, 0, w / h).d, boxes: over ? [{ l: m / w, r: 1 - m / w, t: 1 - (tall + over[2] + 16) / h, b: 1 }] : [] }; });
+  const spread = views.filter((v) => !v.low); // a phone on its side only has a say in what is hidden, or the upright garden would look thin
+  const near = Math.max(...spread.map((v) => Math.min(4.9, v.d - 3.6))), wide = Math.min(2.4, Math.max(...spread.map((v) => v.ratio))), tight = Math.min(1.12, 0.55 + wide * 0.3);
+  const reach = (z) => Math.max(...spread.map((v) => 0.325 * Math.min(2.4, v.ratio) * (v.d - z) * 0.98 + 0.3));
+  let q = 20261; const next = () => { q = (q * 16807) % 2147483647; return (q - 1) / 2147483646; }, some = (a, b) => a + (b - a) * next();
+  const slots = [], cell = new Map(), key = (x, z) => `${Math.floor(x / 0.6)},${Math.floor(z / 0.6)}`;
+  // Gaps shrink little by little when a kind of frame leaves too few places for a full garden.
+  for (let tries = 0, shrink = 1; slots.length < 1500 && (tries < 90000 || slots.length < MAX); tries++) {
+    if (tries >= 90000 && tries % 5000 === 0) shrink *= 0.95;
+    const z = near + (FAR - near) * Math.pow(next(), 0.8), half = reach(z), x = some(-half, half);
+    if (Math.abs(x - path(z)) < 0.4 + 0.012 * (near - z)) continue;
+    const gap = (0.215 + 0.006 * (near - z)) * tight * shrink, a = Math.floor(x / 0.6), b = Math.floor(z / 0.6); let ok = true;
+    for (let i = -1; i < 2 && ok; i++) for (let k = -1; k < 2 && ok; k++) for (const o of cell.get(`${a + i},${b + k}`) || []) if ((o.x - x) ** 2 + (o.z - z) ** 2 < gap * gap) { ok = false; break; }
+    if (!ok) continue;
+    const o = { x, z, d: (near - z) / (near - FAR), rx: some(0.75, 1.15), ry: some(0, 6.28), k: some(0.78, 1.05), h: some(0.78, 1.05) }; slots.push(o); (cell.get(key(x, z)) || cell.set(key(x, z), []).get(key(x, z))).push(o);
+  }
+  // hid: for each flower, in how many model frames its whole head would not stay in clear view while the picture sways.
+  for (const o of slots) o.hid = FLOWERS.map((_, f) => views.filter((v) => [0, -SWAY, SWAY].some((turn) => { const p = headAt(o, f, v.e, v.ratio, turn), r = 0.25 / (p[2] * TAN) / 2; return !clear(p, v.boxes, r / v.ratio, r); })).length);
+  return fields[name] = { slots, wide };
+}
+// A garden being planted. Each kind of flower prefers its own drifts, as in a real meadow; places hidden in some frames are used last.
+// The choice depends only on the flowers before it, so planted flowers never move.
+export function meadow(name) {
+  const { slots, wide } = field(name), free = new Array(slots.length).fill(true), crowd = new Float64Array(slots.length); let n = 0;
+  return {
+    slots,
+    clear() { free.fill(true); crowd.fill(0); n = 0; },
+    add(f) {
+      const loose = 0.42 * Math.max(0.05, 1 - n / 420), middle = Math.max(0, 1 - n / 6); let best = -1, low = Infinity; // the first few stand near the middle
+      slots.forEach((o, i) => { if (!free[i]) return; const drift = Math.sin(o.x * 1.5 + f * 2.1) + Math.sin(o.z * 1.1 + f * 3.7 + o.x * 0.5), c = Math.abs(o.d - 0.2) * (o.d < 0.2 ? 0.8 : 3.4) - drift * 0.34 * (1 - middle) + Math.abs(o.x) * (0.05 / wide + middle) + crowd[i] * loose + o.hid[f] * 6; if (c < low) { low = c; best = i; } });
+      const b = slots[best]; free[best] = false; n += 1;
+      slots.forEach((o, i) => { const q = (o.x - b.x) ** 2 + (o.z - b.z) ** 2; if (q < 0.4) crowd[i] += 1 - q / 0.4; });
+      return b;
+    },
+  };
+}
 // Shapes are kept between scenes, so building the next one is quick. Disposing a scene frees only their copy on the graphics card.
 const grown = {}, shapes = {};
 
-// size: [w, h] for a picture that is not on the page. avoid: a list of { l, t, r, b }, 0 to 1, the parts of the canvas under panels and buttons.
+// size: [w, h] for a picture that is not on the page. place: the kind of frame, one of PLACES. avoid: tells info() which parts of the canvas are covered, a list of { l, t, r, b }, 0 to 1.
 export function mount(canvas, opt = {}) {
   seed = 7;
   const [vw, vh] = opt.size || [canvas.clientWidth || 390, canvas.clientHeight || 614];
@@ -115,8 +183,6 @@ export function mount(canvas, opt = {}) {
   // clear = a sunny day: greener land, no haze, a few clouds
   const tone = (c, l = 0) => { const k = new THREE.Color(c); return opt.clear ? k.offsetHSL(0.012, 0.16, -0.1 + l) : k.offsetHSL(-0.005, 0.12, -0.02 + l); };
   // lawn with gentle rolls, a stone path, trees and hills in the haze
-  const rise = (x, z) => 0.05 * Math.sin(x * 0.9 + 1) + 0.05 * Math.sin(z * 0.8) + Math.max(0, -z - 4) * 0.035;
-  const path = (z) => 0.12 * Math.sin(z * 0.9) + Math.max(0, -z - 1) * 0.09;
   const lawnGeo = new THREE.PlaneGeometry(44, 34, 88, 68); lawnGeo.rotateX(-Math.PI / 2); lawnGeo.translate(0, 0, -9); { const p = lawnGeo.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, rise(p.getX(i), p.getZ(i))); lawnGeo.computeVertexNormals(); }
   const lawn = new THREE.Mesh(lawnGeo, new THREE.MeshStandardMaterial({ color: tone('#8fb878'), roughness: 0.95 })); lawn.receiveShadow = true; world.add(lawn);
   const stoneMat = new THREE.MeshStandardMaterial({ color: '#d9d9d0', roughness: 0.9 });
@@ -179,7 +245,7 @@ export function mount(canvas, opt = {}) {
 
   const leafGeo = petal({ len: 0.42, width: 0.065, rise: 0.95, curl: -0.75, cup: 0.5, tip: 0.8, base: '#ffffff', end: '#ffffff', r0: 0.01 });
   // One GPU batch per flower kind and level of detail, so 1,000 flowers cost about 30 draw calls, not 4,000.
-  const MAX = 1000, uT = { value: 0 }, aspect = vw / vh, wide = Math.min(2.7, aspect);
+  const uT = { value: 0 };
   const sway = (mat, stem) => { mat.onBeforeCompile = (sh) => { sh.uniforms.uT = uT; sh.vertexShader = 'uniform float uT;\n' + sh.vertexShader.replace('#include <project_vertex>', `vec4 mvPosition = vec4(transformed, 1.0);
     #ifdef USE_INSTANCING
       mvPosition = instanceMatrix * mvPosition; float ph = instanceMatrix[3].x * 1.7 + instanceMatrix[3].z * 1.3, k = ${stem ? 'position.y * position.y' : '1.0'};
@@ -188,37 +254,13 @@ export function mount(canvas, opt = {}) {
     mvPosition = modelViewMatrix * mvPosition; gl_Position = projectionMatrix * mvPosition;`); }; mat.customProgramCacheKey = () => (stem ? 'stem' : 'head'); return mat; };
   const headMat = sway(petalMat, false), stalkMat = sway(stemMat, true), leafMat = green;
   const stalkGeo = new THREE.CylinderGeometry(0.011, 0.017, 1, 5, 4, true); stalkGeo.translate(0, 0.5, 0);
-  // places to grow: evenly loose, inside what the camera can see, clear of the path
-  const slots = [], camD = (opt.hw || 1.95) / (0.325 * Math.min(1.15, aspect)), Zn = Math.min(4.9, camD - 3.6), Zf = -11.5, tight = Math.min(1.12, 0.55 + wide * 0.3), cell = new Map(), key = (x, z) => `${Math.floor(x / 0.6)},${Math.floor(z / 0.6)}`;
-  // Gaps shrink little by little when a screen shape leaves too few places for a full garden.
-  for (let tries = 0, near = 1; slots.length < 1500 && (tries < 90000 || slots.length < MAX); tries++) {
-    if (tries >= 90000 && tries % 5000 === 0) near *= 0.95;
-    const q = Math.pow(rnd(), 0.8), z = Zn + (Zf - Zn) * q, half = 0.325 * wide * (camD - z) * 0.98 + 0.3, x = R(-half, half);
-    if (Math.abs(x - path(z)) < 0.4 + 0.012 * (Zn - z)) continue;
-    const gap = (0.215 + 0.006 * (Zn - z)) * tight * near, a = Math.floor(x / 0.6), b = Math.floor(z / 0.6); let ok = true;
-    for (let i = -1; i < 2 && ok; i++) for (let k = -1; k < 2 && ok; k++) for (const o of cell.get(`${a + i},${b + k}`) || []) if ((o.x - x) ** 2 + (o.z - z) ** 2 < gap * gap) { ok = false; break; }
-    if (!ok) continue;
-    const o = { x, z, free: true, crowd: 0, d: (Zn - z) / (Zn - Zf), rx: R(0.75, 1.15), ry: R(0, 6.28), k: R(0.78, 1.05), h: R(0.78, 1.05) }; slots.push(o); (cell.get(key(x, z)) || cell.set(key(x, z), []).get(key(x, z))).push(o);
-  }
+  const land = meadow(opt.place || 'web'), camD = eye(opt, 0, vw / vh).d;
   // Batches are made when a flower first needs one. The same key always gives the same shape, whatever was planted before.
   const plants = [], batch = {};
   const batchOf = (k) => { if (!batch[k]) { seed = 7 + k * 101; const b = new THREE.InstancedMesh(shapes[k] ??= headGeo(FLOWERS[(k / 3) | 0], k % 3), headMat, MAX); b.count = 0; b.castShadow = k % 3 < 2; b.receiveShadow = true; b.frustumCulled = false; batch[k] = b; world.add(b); } return batch[k]; };
-  // Where the camera stands for a garden this full, and where a flower head then lands on the canvas (0 to 1) when looking straight ahead.
-  const eye = (fill, ratio) => ({ d: (opt.hw || 1.95) / (0.325 * Math.min(1.15, ratio)), y: (opt.y || 1.9) + fill * 1.25, down: (opt.pitch ?? 0.1) + fill * 0.1 });
-  const TAN = Math.tan(18 * Math.PI / 180), headAt = (o, f, e, ratio, low = 0) => {
-    const dy = rise(o.x, o.z) + FLOWERS[f].h * o.h * 0.92 - low - e.y, dz = o.z - e.d, deep = -dy * Math.sin(e.down) - dz * Math.cos(e.down);
-    return [0.5 + o.x / (deep * TAN * ratio) / 2, 0.5 - (dy * Math.cos(e.down) - dz * Math.sin(e.down)) / (deep * TAN) / 2, deep];
-  };
-  const inView = ([x, y, deep], edge) => deep > 0.1 && x >= edge && x <= 1 - edge && y >= edge && y <= 1 - edge && !opt.avoid?.some((a) => x > a.l && x < a.r && y > a.t && y < a.b);
-  // Places out of sight or covered are used last; the second look, a little lower, keeps the whole head clear. Known before anything grows, so it never moves a flower.
-  const first = eye(0.17, aspect); slots.forEach((o) => { o.hid = FLOWERS.map((_, f) => (inView(headAt(o, f, first, aspect), 0.04) && inView(headAt(o, f, first, aspect, 0.25), 0) ? 0 : 6)); });
-  // Each kind prefers its own drifts, as in a real meadow. The choice depends only on the flowers before it, so planted flowers never move.
   function add(f) {
-    const n = plants.length, loose = 0.42 * Math.max(0.05, 1 - n / 420); let best = null, low = 1e9;
-    for (const o of slots) { if (!o.free) continue; const drift = Math.sin(o.x * 1.5 + f * 2.1) + Math.sin(o.z * 1.1 + f * 3.7 + o.x * 0.5); const c = Math.abs(o.d - 0.2) * (o.d < 0.2 ? 0.8 : 3.4) - drift * 0.34 + Math.abs(o.x) * 0.05 / wide + o.crowd * loose + o.hid[f]; if (c < low) { low = c; best = o; } }
-    best.free = false; for (const o of slots) { const q = (o.x - best.x) ** 2 + (o.z - best.z) ** 2; if (q < 0.4) o.crowd += 1 - q / 0.4; }
-    const key = f * 3 + (best.z > Zn - 1.5 ? 0 : best.z > Zn - 5.5 ? 1 : 2);
-    plants.push({ ...best, k: best.k * (1 - 0.24 * n / MAX), f, y: rise(best.x, best.z), key, i: batchOf(key).count++, born: -9 });
+    const n = plants.length, o = land.add(f), away = camD - o.z, key = f * 3 + (away < 5.1 ? 0 : away < 9.1 ? 1 : 2); // closer flowers get finer shapes
+    plants.push({ ...o, k: o.k * (1 - 0.24 * n / MAX), f, y: rise(o.x, o.z), key, i: batchOf(key).count++, born: -9 });
   }
   const stalks = new THREE.InstancedMesh(stalkGeo, stalkMat, MAX), leaves = new THREE.InstancedMesh(leafGeo, leafMat, MAX * 2); [stalks, leaves].forEach((b) => { b.castShadow = true; b.receiveShadow = true; b.frustumCulled = false; world.add(b); });
   const o3 = new THREE.Object3D(), zero = new THREE.Matrix4().makeScale(0, 0, 0);
@@ -235,7 +277,7 @@ export function mount(canvas, opt = {}) {
   const alive = new Set();
   // A longer list only adds its tail. Any other list (a new garden, another screen) starts over.
   function setKinds(kinds, instant) {
-    if (kinds.length < plants.length || plants.some((p, n) => p.f !== kinds[n])) { plants.length = 0; alive.clear(); slots.forEach((o) => { o.free = true; o.crowd = 0; }); Object.values(batch).forEach((b) => { b.count = 0; }); }
+    if (kinds.length < plants.length || plants.some((p, n) => p.f !== kinds[n])) { plants.length = 0; alive.clear(); land.clear(); Object.values(batch).forEach((b) => { b.count = 0; }); }
     const from = plants.length, to = Math.min(MAX, kinds.length), still = instant || reduced, step = Math.min(0.09, 1.6 / Math.max(1, to - from));
     for (let n = from; n < to; n++) { add(kinds[n]); if (!still) { plants[n].born = clock + (n - from) * step; alive.add(n); } place(n, still ? 1 : 0); }
     vis = to; stalks.count = to; leaves.count = to * 2; [stalks, leaves, ...Object.values(batch)].forEach((b) => { b.visible = b.count > 0; }); renderer.shadowMap.needsUpdate = true; flush();
@@ -255,7 +297,7 @@ export function mount(canvas, opt = {}) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016), t = now / 1000; last = now; size();
     calm += (calmTo - calm) * Math.min(1, dt * 1.6);
     if (drag === null) { yaw += vel; vel *= 0.94; } yaw = Math.max(-0.55, Math.min(0.55, yaw));
-    const look = yaw + (reduced ? 0 : Math.sin(t * 0.16) * 0.09);
+    const look = yaw + (reduced ? 0 : Math.sin(t * 0.16) * SWAY);
     const d = (opt.hw || 1.95) * (1 - calm * 0.1) / (0.325 * Math.min(1.15, cam.aspect)), fill = shown += (Math.sqrt(vis / MAX) - shown) * (reduced ? 1 : Math.min(1, dt * 1.5)), y = (opt.y || 1.9) + fill * 1.25 - calm * 0.25;
     cam.position.set(Math.sin(look) * d, y, Math.cos(look) * d); cam.rotation.set(0, 0, 0); cam.rotation.order = 'YXZ'; cam.rotation.y = look; cam.rotation.x = -(opt.pitch ?? 0.1) - fill * 0.1 + calm * 0.02;
     scene.fog.near = d + (opt.clear ? 9 : 1.5); scene.fog.far = d + (opt.clear ? 40 : 14);
@@ -272,10 +314,10 @@ export function mount(canvas, opt = {}) {
   const dn = (e) => { drag = e.clientX; vel = 0; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} }, mv = (e) => { if (drag === null) return; const dx = (e.clientX - drag) * 0.008; yaw -= dx * 0.6; vel = -dx * 0.25; drag = e.clientX; kick(); }, up = () => { drag = null; if (reduced) vel = 0; };
   canvas.addEventListener('pointerdown', dn); canvas.addEventListener('pointermove', mv); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
   setKinds(opt.kinds || [], true); shown = Math.sqrt(vis / MAX); if (!opt.still) kick();
-  // For checks in the browser. seen: flowers showing whose head is in the frame and clear of avoid. at: where each one stands.
+  // For checks in the browser. seen: flowers showing whose head is in the frame and not covered. at: where each one stands.
   function info() {
-    const up = plants.slice(0, vis), ratio = (W || vw) / (H || vh), e = eye(Math.sqrt(vis / MAX), ratio);
-    return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, slots: slots.length, kinds: FLOWERS.map((_, f) => up.filter((p) => p.f === f).length), seen: up.filter((p) => inView(headAt(p, p.f, e, ratio), 0)).length, at: up.map((p) => [p.x, p.z]) };
+    const up = plants.slice(0, vis), ratio = (W || vw) / (H || vh), e = eye(opt, Math.sqrt(vis / MAX), ratio), boxes = opt.avoid?.() || [];
+    return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, slots: land.slots.length, kinds: FLOWERS.map((_, f) => up.filter((p) => p.f === f).length), seen: up.filter((p) => clear(headAt(p, p.f, e, ratio), boxes)).length, at: up.map((p) => [p.x, p.z]) };
   }
   return {
     canvas, grow(kinds, instant) { setKinds(kinds, instant); kick(); }, show(n) { show(n); kick(); }, info, calm(v) { calmTo = v ? 1 : 0; if (reduced) calm = calmTo; kick(); }, turn(a) { yaw += a; kick(); }, draw,
