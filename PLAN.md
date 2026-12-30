@@ -37,13 +37,13 @@ Chưa có: máy chủ, kết bạn thật, quảng cáo thật, app điện tho�
 
 Lỗi đã thấy khi chạy thử:
 
-- [ ] 1.1 Ô "Thả nỗi lo" cao bất thường ở Trang chủ và Khám phá, đẩy nút "Vào khu vườn" lệch khỏi ảnh vườn trên điện thoại. Class `.sky` của ô trùng với `.sky` của màn Thả nỗi lo (`min-height: 340px`).
-- [ ] 1.2 Ngắm vườn 40 giây: bảng nhịp thở nhảy lên đầu trang. `.garden` dùng `space-between`, khi ẩn thanh tiêu đề thì chỉ còn một phần tử.
+- [x] 1.1 Ô "Thả nỗi lo" cao bất thường ở Trang chủ và Khám phá, đẩy nút "Vào khu vườn" lệch khỏi ảnh vườn trên điện thoại. Class `.sky` của ô trùng với `.sky` của màn Thả nỗi lo (`min-height: 340px`).
+- [x] 1.2 Ngắm vườn 40 giây: bảng nhịp thở nhảy lên đầu trang. `.garden` dùng `space-between`, khi ẩn thanh tiêu đề thì chỉ còn một phần tử.
 - [ ] 1.3 Màn chào: logo đè lên hoa nên khó đọc.
 - [ ] 1.4 Màn hình rộng: hoa và cỏ chỉ phủ phần giữa, hai bên trống; slogan đè lên cây.
 - [ ] 1.5 Máy tính bảng: ô nhập và nút của Hũ niềm vui, Vòng quay bị kéo quá rộng.
 - [ ] 1.6 Máy 360×640: Hũ, Vòng quay, Thả nỗi lo phải cuộn mới thấy nút chính.
-- [ ] 1.7 Tiêu đề màn đổi Nickname to hơn các màn khác.
+- [x] 1.7 Tiêu đề màn đổi Nickname to hơn các màn khác.
 - [ ] 1.8 Kiểm tra nốt: mọi màn ở 1440×900, tiếng Anh ở mọi cỡ, độ mượt của vườn trên Android tầm trung, bàn phím ảo che ô nhập.
 
 - [ ] 1.9 Excel đã duyệt và nạp ngày 30/12/2026 (205 câu, 10 loài hoa, 40 thử thách, 15 luật). Vòng quay đã rút kiểu xáo bài; còn thiếu nút đổi 1 lần miễn phí.
