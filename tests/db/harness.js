@@ -6,7 +6,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const BIN = process.env.PG_BIN || '/usr/lib/postgresql/16/bin';
+// The newest one installed, 16 or later. Debian and Ubuntu keep each version in a folder of its own.
+const HOME = '/usr/lib/postgresql', found = existsSync(HOME) ? Math.max(0, ...readdirSync(HOME).map(Number).filter((n) => n >= 16)) : 0;
+const BIN = process.env.PG_BIN || `${HOME}/${found || 16}/bin`;
 const MIGRATIONS = fileURLToPath(new URL('../../supabase/migrations/', import.meta.url));
 const ROOT = process.getuid?.() === 0;
 
