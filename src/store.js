@@ -1,10 +1,10 @@
 import { nextTick, reactive, watch } from 'vue';
 import { localDay, newWallet, refill, spend, earn, hold, RULES } from './services/economy.js';
 import { showRewarded } from './services/ads.js';
-import { levelOf, migrate } from './services/flowers.js'; import { splitNames, cleanName, cleanNick } from './services/nickname.js'; import { config } from './services/config.js'; import { change, choose, i18n } from './i18n/index.js';
+import { levelOf, migrate } from './services/flowers.js'; import { splitNames, cleanName, cleanNick } from './services/nickname.js'; import { config } from './services/config.js'; import { isTurn, noTurn } from './services/wheel.js'; import { change, choose, i18n } from './i18n/index.js';
 
 const KEY = 'lacquan.v2', OLD = 'lacquan.v1';
-const fresh = () => ({ v: 2, lang: choose('', '', navigator.language), ready: false, name: '', nick: '', wallet: newWallet(localDay()), flowers: {}, level: 1, bed: [], past: [], jar: [], noteDay: '', note: Math.floor(Math.random() * 1000), deck: [], alerts: { daily: false, rest: false, time: '08:00', sent: {} } });
+const fresh = () => ({ v: 2, lang: choose('', '', navigator.language), ready: false, name: '', nick: '', wallet: newWallet(localDay()), flowers: {}, level: 1, bed: [], past: [], jar: [], noteDay: '', note: Math.floor(Math.random() * 1000), deck: [], turn: noTurn(), alerts: { daily: false, rest: false, time: '08:00', sent: {} } });
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; /* broken, or storage is off */ } };
 const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch { return false; /* private mode: play on without saving */ } };
 const dropOld = () => { try { localStorage.removeItem(OLD); } catch { /* storage is off */ } };
@@ -19,6 +19,7 @@ function mend(s) {
   if (!/^\d{4}-\d\d-\d\d$/.test(out.wallet.day)) out.wallet.day = f.wallet.day;
   out.alerts = { ...f.alerts, ...out.alerts }; out.alerts.sent = { ...out.alerts.sent };
   out.jar = list(out.jar, (n) => typeof n?.t === 'string' && !Number.isNaN(Date.parse(n.d)));
+  if (!isTurn(out.turn)) out.turn = f.turn;
   out.past = list(out.past, (p) => Array.isArray(p?.bed));
   return splitNames(out);
 }

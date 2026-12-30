@@ -26,4 +26,4 @@ export async function loadConfig(url = URL_, get = globalThis.fetch) {
 }
 export const inLang = (o) => o[lang.value] ?? o.en; // a language without its own content shows the English one
 export const notes = () => config.value.quotes.map((q) => [inLang(q), (lang.value === 'vi' && q.byVi) || [q.by, q.work, q.part].filter(Boolean).join(', ')]);
-export const tasks = () => config.value.challenges.map(inLang);
+export const tasks = () => config.value.challenges.map((c) => ({ id: c.id, words: inLang(c) }));

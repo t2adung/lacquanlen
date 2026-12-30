@@ -46,7 +46,7 @@ describe('saved names', () => {
     expect(store).toMatchObject({ name: 'Mây Nhỏ', nick: 'maynho', bed: ['F01', 'F01'], jar: rest.jar, alerts: rest.alerts, ready: true }); expect(read()).toMatchObject({ ...rest, name: 'Mây Nhỏ', nick: 'maynho' }); expect(read()).not.toHaveProperty('tag');
   });
   it('moves an older version 2 at once, and changes nothing else', async () => {
-    disk.set('lacquan.v2', JSON.stringify({ ...v2, nick: 'Bơ', tag: '1234' })); await open(); expect(read()).toEqual({ ...v2, name: 'Bơ', nick: 'bo1234' });
+    disk.set('lacquan.v2', JSON.stringify({ ...v2, nick: 'Bơ', tag: '1234' })); await open(); expect(read()).toEqual({ ...v2, name: 'Bơ', nick: 'bo1234', turn: { id: '', out: '', done: true } });
   });
   it('moves what an older tab writes', async () => {
     disk.set('lacquan.v2', JSON.stringify({ ...v2, name: 'Mây Nhỏ', nick: 'maynho' })); const { store } = await open();

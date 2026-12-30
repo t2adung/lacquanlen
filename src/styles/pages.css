@@ -39,6 +39,7 @@
 .disc span{position:absolute;left:50%;top:50%;width:2em;height:2em;margin:-1em;display:grid;place-items:center;font-weight:500;font-size:max(16px,var(--w) * .065);line-height:1;transform:rotate(var(--a)) translateY(calc(var(--w) * -.327))}
 .wheel svg{position:absolute;left:calc(50% - 15px);top:0;width:30px}.wheel path{fill:var(--pri);stroke:var(--pri);stroke-width:6;stroke-linejoin:round}.wheel i{--h:calc(var(--w) * .164);position:absolute;left:calc(50% - var(--h) / 2);top:calc(50% + 8px - var(--h) / 2);width:var(--h);height:var(--h);border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(60,50,90,.16)}
 .side .pair button{padding:0 8px;white-space:nowrap}
+.turnrow{display:flex;align-items:center;justify-content:center;gap:12px}.turnrow.tall{min-height:44px}.turntext>div{display:flex;flex-direction:column;align-items:center;gap:8px}
 .reveal strong{animation:pop .6s ease-out}
 @media(max-width:899px) and (max-height:700px){.split,.side{gap:8px}.say strong{font-size:18px}.big strong{font-size:22px}}
 @media(min-width:900px){.split{flex-direction:row;align-items:center;justify-content:center;gap:72px}.split>*{flex:0 1 440px}.side{gap:28px}.say strong{font-size:26px}.big strong{font-size:32px}.jarbox{height:100%;max-height:470px}.wheelbox{height:100%;max-height:456px}}

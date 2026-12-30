@@ -1,27 +1,27 @@
 <script setup>
-import { computed, onUnmounted, ref } from 'vue';
+import { computed, nextTick, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { store, useSeed, reward } from '../store.js'; import { tasks } from '../services/config.js'; import { RULES } from '../services/economy.js';
+import { store, useSeed, reward } from '../store.js'; import { tasks } from '../services/config.js'; import { RULES } from '../services/economy.js'; import { canSwap, endTurn, isOpen, keepKnown, newTurn, swap } from '../services/wheel.js';
 import TopBar from '../components/TopBar.vue'; import Seed from '../components/Seed.vue';
 const { t } = useI18n();
-const angle = ref(0), dur = ref(0), pick = ref(-1), phase = ref('idle'), got = ref(-1); // idle, spin, open, done
-let timer = 0;
-const task = computed(() => tasks()[pick.value] || ['', '']);
-// Like a shuffled deck: no challenge returns until all have been played.
-function draw() {
-  const n = tasks().length; let d = (store.deck || []).filter((i) => i < n);
-  if (!d.length) { d = Array.from({ length: n }, (_, i) => i); for (let i = n - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; } if (d[n - 1] === pick.value) d.reverse(); }
-  const got = d.pop(); store.deck = d; return got;
-}
+const angle = ref(0), dur = ref(0), spinning = ref(false), ended = ref(''), got = ref(-1), doneBtn = ref(null); // ended: the challenge finished on this screen
+let timer = 0, swappedAt = 0;
+const ids = computed(() => tasks().map((x) => x.id));
+watch([ids, () => store.turn], () => keepKnown(store, ids.value), { immediate: true });
+// The turn lives in the store, so a reload or another tab shows the same challenge.
+const phase = computed(() => (spinning.value ? 'spin' : isOpen(store.turn) ? 'open' : ended.value && ended.value === store.turn.id ? 'done' : 'idle'));
+const task = computed(() => tasks().find((x) => x.id === store.turn.id)?.words || ['', '']);
 const say = computed(() => ({ idle: [t('secret', { n: tasks().length }), t('spinAsk'), t('spinHint')], spin: [t('spinning'), t('suspense'), ''], open: [t('challenge'), task.value[0], task.value[1]], done: [t('challenge'), task.value[0], t(got.value ? 'earned2' : 'doneToday')] })[phase.value]);
 function spin() {
-  if (phase.value === 'spin' || !useSeed(RULES.spinCost)) return;
-  pick.value = draw(); const slot = Math.floor(Math.random() * 8);
+  if (spinning.value || !useSeed(RULES.spinCost)) return;
+  spinning.value = true; ended.value = ''; newTurn(store, ids.value); const slot = Math.floor(Math.random() * 8);
   dur.value = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 3200;
   angle.value += 1440 - (angle.value % 360) + (360 - slot * 45) % 360;
-  phase.value = 'spin'; timer = setTimeout(() => { phase.value = 'open'; }, dur.value + 60);
+  timer = setTimeout(() => { spinning.value = false; }, dur.value + 60);
 }
-function finish() { got.value = reward('challenge'); phase.value = 'done'; }
+async function change() { if (!swap(store, ids.value)) return; swappedAt = Date.now(); await nextTick(); doneBtn.value?.focus(); }
+// The focus has just moved here from the swap button: a second quick press, or a key held down, must not finish the new challenge.
+function finish() { if (Date.now() - swappedAt < 800 || !endTurn(store.turn)) return; ended.value = store.turn.id; got.value = reward('challenge'); }
 onUnmounted(() => clearTimeout(timer));
 </script>
 <template>
@@ -29,8 +29,11 @@ onUnmounted(() => clearTimeout(timer));
     <div class="split">
       <div class="wheelbox" aria-hidden="true"><div class="wheel"><div class="disc" :style="{ transform: `rotate(${angle}deg)`, transitionDuration: `${dur}ms` }"><span v-for="i in 8" :key="i" :style="{ '--a': `${(i - 1) * 45}deg` }">?</span></div><svg viewBox="0 0 30 34"><path d="M5 5h20L15 28z" /></svg><i /></div></div>
       <div class="side">
-        <div :key="phase" class="say big" :class="{ reveal: phase === 'open' }" aria-live="polite"><span>{{ say[0] }}</span><strong>{{ say[1] }}</strong><p>{{ say[2] }}</p></div>
-        <div class="pair flex"><button v-if="phase === 'open'" class="soft" @click="finish">{{ $t('didIt') }} <small>+{{ $n(RULES.challengeReward) }}</small><Seed /></button><button class="pri" data-main :disabled="phase === 'spin'" @click="spin">{{ $t('spin') }} <small>−{{ $n(RULES.spinCost) }}</small><Seed /></button></div>
+        <div class="say big">
+          <div class="turnrow" :class="{ tall: phase === 'open' }"><span aria-live="polite">{{ say[0] }}</span><button v-if="phase === 'open' && canSwap(store.turn)" class="link" @click="change">{{ $t('swap') }}</button></div>
+          <div class="turntext" aria-live="polite" aria-atomic="true"><div :key="phase + (phase === 'open' ? store.turn.id : '')" :class="{ reveal: phase === 'open' }"><strong>{{ say[1] }}</strong><p>{{ say[2] }}</p></div></div>
+        </div>
+        <div class="pair flex"><button v-if="phase === 'open'" ref="doneBtn" class="soft" @click="finish" @keydown="$event.repeat && $event.preventDefault()">{{ $t('didIt') }} <small>+{{ $n(RULES.challengeReward) }}</small><Seed /></button><button class="pri" data-main :disabled="phase === 'spin'" @click="spin">{{ $t('spin') }} <small>−{{ $n(RULES.spinCost) }}</small><Seed /></button></div>
       </div>
     </div>
   </div>
