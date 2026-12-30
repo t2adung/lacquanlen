@@ -19,14 +19,14 @@ Chưa có: máy chủ, kết bạn thật, quảng cáo thật, app điện tho�
 | Nhật ký (log) | Chỉ ghi lỗi kỹ thuật và số đếm. Cấm ghi chữ người dùng gõ. Xóa sau 30 ngày |
 | Chia sẻ | Chỉ ảnh khu vườn, qua bảng chia sẻ của máy. Mặc định ẩn nickname |
 | Bạn bè | Hai bên cùng đồng ý, tặng hạt giống và thăm vườn, không chat, có chặn và báo cáo |
-| Tặng hạt giống | Trừ vào hạt của người tặng. Mỗi bạn 1 hạt/ngày, tối đa tặng 3 và nhận 3 hạt/ngày; nick mới chờ 3 ngày mới được tặng (chờ duyệt trong Excel) |
-| Hoa | Mỗi việc tốt nở 1 bông. 10 bông loài 1 mở loài 2, 20 bông loài 2 mở loài 3, rồi 30, 40… Loài đã mở thì trồng thêm thoải mái. Thay cho kiểu đổi hoa hiếm bằng hạt |
+| Tặng hạt giống | Trừ vào hạt của người tặng. Mỗi bạn 1 hạt/ngày, tối đa tặng 3 và nhận 3 hạt/ngày; nick mới chờ 3 ngày mới được tặng |
+| Hoa | Mỗi việc tốt nở 1 bông. 10 bông loài 1 mở loài 2, 20 bông loài 2 mở loài 3, rồi 30, 40… Loài đã mở thì trồng thêm thoải mái, nhưng chỉ bông của cấp hiện tại giúp lên cấp. Hoa không héo, cấp không tụt. Quá 1000 bông thì cất vườn cũ thành ảnh kỷ niệm và mở vườn mới. Thay cho kiểu đổi hoa hiếm bằng hạt |
 | Vườn | Hiển thị được tới 1000 bông (`src/services/gardenField.js`, luôn dùng `clear: true`): trời xanh, cây có thân cành lá, cỏ xanh phủ tới chân đồi |
 | Web | Nội dung nằm trong khung cố định 1080 px giữa trang; riêng cảnh vườn phủ hết chiều ngang |
 | Chống spam | Mỗi 60 phút tối đa 10 bông hoa và 10 lần thả hũ. Phím Enter trong ô nhập không trồng, không thả. Bấm dồn dưới 0,8 giây chỉ tính một lần. Đã có trong mã: `hold()` ở `economy.js` |
 | Ngôn ngữ | Mặc định theo trình duyệt: máy tiếng Việt thì vi, còn lại en. Người dùng đổi bằng nút VI/EN, lựa chọn lưu trên máy. Không tự dịch chữ người dùng viết |
 | Địa chỉ | https://lacquanlen.bibeli.net |
-| Nội dung | Trích dẫn, hoa, thử thách, luật hạt giống nằm trong `content/noi-dung-duyet.xlsx`; app tải từ API lúc khởi động |
+| Nội dung | Đã duyệt 30/12/2026. Trích dẫn, hoa, thử thách, luật hạt giống nằm trong `content/noi-dung-duyet.xlsx`; app tải từ API lúc khởi động |
 | Thăm vườn | Chỉ bạn bè. Thấy hoa, không thấy việc đã ghi. Chủ vườn tắt được |
 | Hạt giống | Lần đầu tặng 10, mỗi ngày +5. Trồng −1, quay −1. Hũ +1 (3 lần/ngày), thử thách +2 (3 lần/ngày), quảng cáo +5 (2 lần/ngày) |
 | Luôn miễn phí | Thả nỗi lo, viết vào hũ, ngắm vườn 40 giây |
@@ -46,7 +46,7 @@ Lỗi đã thấy khi chạy thử:
 - [ ] 1.7 Tiêu đề màn đổi Nickname to hơn các màn khác.
 - [ ] 1.8 Kiểm tra nốt: mọi màn ở 1440×900, tiếng Anh ở mọi cỡ, độ mượt của vườn trên Android tầm trung, bàn phím ảo che ô nhập.
 
-- [ ] 1.9 Duyệt `content/noi-dung-duyet.xlsx` rồi chạy `npm run content`. Vòng quay đã rút kiểu xáo bài; còn thiếu nút đổi 1 lần miễn phí.
+- [ ] 1.9 Excel đã duyệt và nạp ngày 30/12/2026 (205 câu, 10 loài hoa, 40 thử thách, 15 luật). Vòng quay đã rút kiểu xáo bài; còn thiếu nút đổi 1 lần miễn phí.
 - [ ] 1.10 Hoa lên cấp: chọn loài khi trồng, đếm bông theo loài, màn Bộ sưu tập, thay `garden3d.js` bằng `gardenField.js`. Chuyển dữ liệu cũ (`planted`, `rare`) sang cách đếm mới.
 
 - [ ] 1.11 Cập nhật mã theo thiết kế mới: bỏ năm sinh, tách tên hiển thị và nickname, thêm màn Chia sẻ khu vườn. Bản web không có máy chủ thì chưa kiểm tra trùng được, nên phải ghi rõ nickname chỉ được giữ khi có mạng ở Giai đoạn 3.

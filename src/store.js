@@ -3,7 +3,7 @@ import { localDay, newWallet, refill, spend, earn, hold, RULES } from './service
 import { showRewarded } from './services/ads.js';
 
 const KEY = 'lacquan.v1';
-const fresh = () => ({ v: 1, lang: (navigator.language || 'vi').toLowerCase().startsWith('vi') ? 'vi' : 'en', ready: false, nick: '', tag: '', wallet: newWallet(localDay()), planted: 0, rare: [false, false, false, false], jar: [], noteDay: '', note: 0, deck: [], alerts: { daily: false, rest: false, time: '08:00', sent: {} } });
+const fresh = () => ({ v: 1, lang: (navigator.language || 'vi').toLowerCase().startsWith('vi') ? 'vi' : 'en', ready: false, nick: '', tag: '', wallet: newWallet(localDay()), planted: 0, rare: [false, false, false, false], jar: [], noteDay: '', note: Math.floor(Math.random() * 1000), deck: [], alerts: { daily: false, rest: false, time: '08:00', sent: {} } });
 function load() {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s?.v === 1) return { ...fresh(), ...s }; } catch { /* first visit, or storage is off */ }
   return fresh();

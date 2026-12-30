@@ -23,15 +23,26 @@ function read(name) {
   return rows;
 }
 const num = (o, k) => { const n = Number(o[k]); if (o[k] === '' || !Number.isInteger(n) || n < 0) throw new Error(`${o['Mã']}: "${k}" phải là số nguyên từ 0 trở lên`); return n; };
+// The sheet mixes Vietnamese words into the source ("Chương 15", "mục 5", "Lão Tử (Laozi)"), so write one clean line per language.
+function source(o) {
+  if (!o['Tác giả']) return {};
+  const [, vi, en] = /^(.*?) \((.*)\)$/.exec(o['Tác giả']) || [, o['Tác giả'], o['Tác giả']];
+  const work = o['Tác phẩm'].includes(' và ') ? '' : o['Tác phẩm'], part = String(o['Chương']);
+  const line = (...x) => x.filter(Boolean).join(', ');
+  return { by: line(en, work, part.replace('Chương ', 'chapter ').replace(', mục ', ', section ')), byVi: line(vi, work, part.replace('Chương ', 'chương ')) };
+}
 const old = JSON.parse(readFileSync(out, 'utf8'));
 const keep = (rows, prev, what) => { if (rows.length) return rows; console.log(`- ${what}: chưa có dòng nào "Duyệt", giữ nội dung cũ`); return prev; };
 
 const next = {
-  quotes: keep(read('Trich dan').map((o) => ({ id: o['Mã'], topic: o['Chủ đề'], vi: o['Tiếng Việt'], en: o['Tiếng Anh (nguyên văn)'], ...(o['Tác giả'] ? { by: o['Tác giả'], work: o['Tác phẩm'], part: o['Chương'] } : {}) })), old.quotes, 'Trích dẫn'),
+  quotes: keep(read('Trich dan').map((o) => ({ id: o['Mã'], topic: o['Chủ đề'], vi: o['Tiếng Việt'], en: o['Tiếng Anh (nguyên văn)'], ...source(o) })), old.quotes, 'Trích dẫn'),
   flowers: keep(read('Hoa').map((o) => ({ id: o['Mã'], level: num(o, 'Cấp'), vi: o['Tên tiếng Việt'], en: o['Tên tiếng Anh'], need: o['Số bông cần để lên cấp'] === '' ? null : num(o, 'Số bông cần để lên cấp'), price: num(o, 'Hạt giống mỗi bông') })), old.flowers, 'Hoa'),
   challenges: keep(read('Thu thach').map((o) => ({ id: o['Mã'], group: o['Nhóm'], vi: [o['Thử thách (tiếng Việt)'], o['Gợi ý (tiếng Việt)']], en: [o['Thử thách (tiếng Anh)'], o['Gợi ý (tiếng Anh)']], who: { 'Một mình': 'alone', 'Cùng người khác': 'together' }[o['Làm với ai']] || 'any', quiet: o['Độ ồn'] === 'Yên lặng', minutes: num(o, 'Số phút') })), old.challenges, 'Thử thách'),
   economy: { ...old.economy, ...Object.fromEntries(read('Luat hat giong').map((o) => [o['Mã'], num(o, 'Giá trị')])) },
 };
+// The sheet is sorted by topic; the app reads in order, so mix the topics once, the same way every time.
+const mix = (q) => createHash('sha256').update(q.id).digest('hex');
+next.quotes = [...next.quotes].sort((a, b) => (mix(a) < mix(b) ? -1 : 1));
 const version = createHash('sha256').update(JSON.stringify(next)).digest('hex').slice(0, 12);
 const config = { schema: 1, version, ...next };
 const bad = checkConfig(config);

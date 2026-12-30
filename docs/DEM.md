@@ -2,13 +2,22 @@
 
 File này thay bước 2 và 6 của `WORKFLOW.md` trong một phiên: không dừng để hỏi. Chủ dự án đã duyệt trước các mục dưới đây. Kết quả giao bằng một pull request để sáng xem.
 
+## Đầu mỗi lần chạy (làm trước mọi việc khác)
+Việc này có thể được hẹn giờ chạy lại nhiều lần trong đêm. Mỗi lần là một phiên mới, không nhớ phiên trước, nên mọi trạng thái nằm trên nhánh `claude/dem`.
+
+1. `git fetch origin`. Có `origin/claude/dem` thì chuyển sang nhánh đó, chưa có thì tạo từ `main` rồi push ngay. Có commit mới trên `main` thì gộp `main` vào nhánh này, không làm ngược lại.
+2. `docs/BAO-CAO.md` có dòng `TRANG THAI: XONG`: dừng, không làm gì thêm.
+3. Commit mới nhất trên nhánh chưa tới 90 phút và là commit `[bat dau]`: phiên khác đang làm. Dừng ngay, không sửa gì.
+4. Ngược lại, làm tiếp từ mục đầu tiên chưa đánh dấu xong. Mục có commit `[bat dau]` mà chưa xong là mục bị ngắt giữa chừng: đọc phần đã có rồi làm tiếp.
+5. Trước mỗi mục, commit rỗng `[bat dau] <mã>` rồi push. Trong lúc làm mục dài, commit và push phần dở ít nhất mỗi 60 phút với tiêu đề `[bat dau] <mã>, đang làm`. Xong mục thì commit `[xong] <mã>`.
+
 ## Cách làm
-1. Làm trên nhánh của phiên (tên khác `main`). Đọc `CLAUDE.md`, `PLAN.md`, `docs/WORKFLOW.md`.
+1. Làm trên nhánh `claude/dem`. Đọc `CLAUDE.md`, `PLAN.md`, `docs/WORKFLOW.md`.
 2. Làm từng mục theo thứ tự. Mỗi mục: `spec` → `builder` → `tester` → `reviewer`, tối đa 2 vòng sửa. Mục chỉ sửa vài dòng thì bỏ qua `spec`.
 3. Mỗi mục xong khi `npm test`, `npm run build`, `npm run shots` đều đạt và đã mở ảnh ra xem. Commit riêng, đánh dấu trong `PLAN.md`, rồi push nhánh. Push sau từng mục, để hết lượt dùng giữa chừng vẫn không mất gì.
 4. Mắc quá 2 vòng: hoàn tác mục đó bằng một commit mới, ghi lý do vào `docs/BAO-CAO.md`, sang mục kế.
 5. Gặp điều chưa rõ: chọn cách đơn giản, dễ đổi lại nhất, ghi vào mục "Đã tự quyết" của `docs/BAO-CAO.md`.
-6. Xong hết: chạy lại toàn bộ kiểm tra, viết `docs/BAO-CAO.md` (đã xong, chưa xong, đã tự quyết, cần chủ dự án làm gì), mở pull request vào `main`. Không gộp.
+6. Xong hết: chạy lại toàn bộ kiểm tra, viết `docs/BAO-CAO.md` với dòng đầu `TRANG THAI: XONG` (đã xong, chưa xong, đã tự quyết, cần chủ dự án làm gì), mở pull request vào `main`. Không gộp.
 
 ## Thứ tự việc
 | # | Mục | Ghi chú |
@@ -18,7 +27,7 @@ File này thay bước 2 và 6 của `WORKFLOW.md` trong một phiên: không d�
 | 3 | 1.13 kèm 1.3, 1.4, 1.5, 1.6 | Dựng theo bảng đối chiếu bên dưới |
 | 4 | 1.11 | Bỏ năm sinh, tách tên hiển thị và nickname, màn Chia sẻ khu vườn (Web Share kèm ảnh, không có thì tải ảnh) |
 | 5 | 1.12 | Ngôn ngữ |
-| 6 | 1.9 | Chỉ phần nút đổi thử thách 1 lần miễn phí. Không sửa nội dung trong Excel |
+| 6 | 1.9 | Nội dung Excel đã duyệt và nạp sẵn. Chỉ còn nút đổi thử thách 1 lần miễn phí. Không sửa nội dung trong Excel |
 | 7 | 1.8 | Rà tất cả màn |
 | 8 | 2.3 | Trang chính sách riêng tư và liên hệ, vi và en, đúng với những gì app thật sự làm. Email liên hệ để `[EMAIL]` |
 | 9 | 3.1 – 3.8 | Chỉ viết mã và kiểm thử, không nối máy chủ thật. Xem dưới |

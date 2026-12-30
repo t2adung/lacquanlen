@@ -106,3 +106,5 @@ nav button{display:flex;flex-direction:column;align-items:center;justify-content
 @keyframes blow{from{transform:translateY(220px) scale(.3)}}@keyframes bob{50%{transform:translateY(-9px)}}
 @keyframes mist{from{transform:none;opacity:.9}to{transform:translate(var(--dx),var(--dy)) scale(1.1);opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.quote.long p{font-size:18px;line-height:1.4}
