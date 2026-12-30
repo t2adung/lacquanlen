@@ -4,12 +4,13 @@ import { useI18n } from 'vue-i18n';
 import { store, ui, go, newDay, useSeed, pace, toast } from '../store.js';
 import { RULES } from '../services/economy.js'; import { config } from '../services/config.js'; import { isOpen, plantFlower, progress } from '../services/flowers.js';
 import { lists } from '../i18n/lists.js';
-import GardenScene from '../components/GardenScene.vue'; import TopBar from '../components/TopBar.vue'; import Seed from '../components/Seed.vue'; import Icon from '../components/Icon.vue'; import Sheet from '../components/Sheet.vue'; import FlowerPic from '../components/FlowerPic.vue';
+import GardenScene from '../components/GardenScene.vue'; import Seed from '../components/Seed.vue'; import Sheet from '../components/Sheet.vue'; import FlowerPic, { tintOf } from '../components/FlowerPic.vue';
 const { t } = useI18n();
-const input = ref(null), said = ref(''), left = ref(0), opened = ref(null);
+const input = ref(null), said = ref(''), left = ref(0), opened = ref(null), panel = ref(null), looks = ref(null);
 const now = computed(() => progress(store.flowers, store.level, config.value.flowers));
 const flower = computed(() => { const list = config.value.flowers, id = isOpen(ui.pick, store.level, list) ? ui.pick : now.value.id; return list.find((f) => f.id === id); });
-const tally = computed(() => { const n = store.flowers[flower.value.id] || 0, need = flower.value.id === now.value.id && now.value.need; return need ? t('bloomsOf', { n, need }) : t('blooms', { n }, n); });
+const have = computed(() => store.flowers[flower.value.id] || 0), need = computed(() => (flower.value.id === now.value.id && now.value.need) || 0); // only the flower of this level has a goal
+const tally = computed(() => (need.value ? t('bloomsOf', { n: have.value, need: need.value }) : t('blooms', { n: have.value }, have.value)));
 function plant() {
   const x = ui.draft.garden.trim();
   if (!x) { said.value = t('gardenEmpty'); input.value.focus(); return; }
@@ -32,19 +33,27 @@ onUnmounted(stop);
 </script>
 <template>
   <div class="garden">
-    <div class="view"><GardenScene /><div class="frame"><TopBar v-if="!ui.calm" :title="$t('garden')" back="explore" seeds /></div></div>
-    <section class="float">
+    <div class="view"><GardenScene look="garden" :over="[panel, looks]" />
+      <div v-if="!ui.calm" class="frame">
+        <div class="total"><h1>{{ $t('flowersN', { n: store.bed.length }, store.bed.length) }}</h1><p>{{ $t('yourGarden') }}</p></div>
+        <div ref="looks" class="looks"><button type="button" @click="rest">{{ $t('rest') }}</button><button type="button" @click="go('gaze')">{{ $t('gaze') }}</button></div>
+        <button class="pill" :aria-label="$t('seedsN', { n: store.wallet.seeds }, store.wallet.seeds)" @click="go('seeds')"><Seed />{{ $t('seedsShort', { n: store.wallet.seeds }, store.wallet.seeds) }}</button>
+      </div>
+    </div>
+    <section ref="panel" class="float">
       <div v-if="ui.calm" class="calm"><strong aria-live="polite">{{ breath }}</strong><span>{{ $t('left', { n: left }) }}</span><button class="sec" @click="stop">{{ $t('stop') }}</button></div>
       <form v-else class="ask" @submit.prevent="plant">
-        <button class="kind" type="button" :aria-label="`${$t('pickFlower', { x: flower[store.lang] })}, ${tally}`" @click="go('flowers')"><FlowerPic :id="flower.id" /><b>{{ flower[store.lang] }}</b><span>{{ tally }}</span><Icon name="next" /></button>
+        <button class="kind" type="button" :aria-label="`${$t('pickFlower', { x: flower[store.lang] })}, ${tally}`" @click="go('flowers')">
+          <FlowerPic :id="flower.id" :style="{ background: tintOf(flower.id) }" />
+          <span><span><b>{{ flower[store.lang] }}</b><b>{{ tally }}</b></span><i v-if="need"><i :style="{ width: `${Math.min(100, have / need * 100)}%` }" /></i></span>
+        </button>
         <label for="viec" aria-live="polite">{{ said || $t('gardenAsk') }}</label>
-        <div class="field"><input id="viec" ref="input" v-model="ui.draft.garden" @keydown.enter.prevent maxlength="60" autocomplete="off" :placeholder="$t('gardenPh')"><button class="soft" type="submit">{{ $t('plant') }} <small>−{{ flower.price }}</small><Seed /></button></div>
+        <div class="field"><input id="viec" ref="input" v-model="ui.draft.garden" @keydown.enter.prevent maxlength="60" autocomplete="off" :placeholder="$t('gardenPh')"><button class="pri" type="submit" data-main :aria-label="$t('plantCost', { n: flower.price }, flower.price)">{{ $t('plant') }}<small v-if="flower.price !== 1">−{{ flower.price }}</small></button></div>
         <div class="chips" role="group" :aria-label="$t('ideas')"><button v-for="i in lists[store.lang].ideas" :key="i" type="button" @click="ui.draft.garden = i">{{ i }}</button></div>
-        <button class="pri" type="button" @click="rest">{{ $t('rest') }}</button>
       </form>
     </section>
     <Sheet v-if="opened" :label="$t('opened', { x: opened[store.lang] })" @close="opened = null">
-      <FlowerPic :id="opened.id" class="big pop" /><h2>{{ $t('opened', { x: opened[store.lang] }) }}</h2><p v-if="opened.need">{{ $t('openNext', { n: opened.need, x: low(opened[store.lang]) }) }}</p>
+      <div class="won pop" :style="{ background: tintOf(opened.id) }"><FlowerPic :id="opened.id" /></div><h2>{{ $t('opened', { x: opened[store.lang] }) }}</h2><p v-if="opened.need">{{ $t('openNext', { n: opened.need, x: low(opened[store.lang]) }) }}</p>
       <div class="stack"><button class="pri" @click="opened = null">{{ $t('plantThis') }}</button></div>
     </Sheet>
   </div>
