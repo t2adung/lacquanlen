@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { ui, go, linked } from '../store.js'; import { circle, give, giftSay, visit } from '../services/social.js';
-import FriendScene from '../components/FriendScene.vue'; import Icon from '../components/Icon.vue'; import Seed from '../components/Seed.vue';
+import GardenScene from '../components/GardenScene.vue'; import Icon from '../components/Icon.vue'; import Seed from '../components/Seed.vue';
 const { t } = useI18n(), id = ui.visit, panel = ref(null), got = ref(null), busy = ref(false), line = shallowRef(null);
 const p = computed(() => circle.people.find((x) => x.id === id)), given = computed(() => !!p.value?.given_today), name = ref(p.value?.name || '');
 const ok = computed(() => got.value?.code === 'ok');
@@ -14,7 +14,7 @@ onMounted(look); onUnmounted(() => { gone = true; });
 </script>
 <template>
   <div class="garden visit">
-    <div class="view"><FriendScene v-if="ok" :bed="got.bed" :over="[panel]" :label="$t('gardenOf', { x: name })" /><div v-else class="scene" />
+    <div class="view"><GardenScene v-if="ok" :bed="got.bed" :over="[panel]" :label="$t('gardenOf', { x: name })" /><div v-else class="scene" />
       <div class="frame"><button class="round white" :aria-label="$t('back')" @click="go('friends')"><Icon name="back" /></button><h1>{{ name ? $t('gardenOf', { x: name }) : '' }}</h1></div>
     </div>
     <section ref="panel" class="float"><div class="gifts">

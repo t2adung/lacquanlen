@@ -7,7 +7,7 @@ const lower = (n) => { const down = 1.4 * Math.sqrt(n / 1000); return [[0.5, 3.1
 
 async function draw(kinds, w, h, look) {
   const { mount, LOOKS } = await import('./gardenField.js');
-  const scene = mount(document.createElement('canvas'), { ...LOOKS[look], ...(look === 'garden' && { clouds: lower(kinds.length) }), kinds, size: [w, h], ratio: 1, still: true });
+  const scene = await mount(document.createElement('canvas'), { ...LOOKS[look], ...(look === 'garden' && { clouds: lower(kinds.length) }), kinds, size: [w, h], ratio: 1, still: true });
   try {
     scene.draw(performance.now());
     const out = document.createElement('canvas'), c = out.getContext('2d'); Object.assign(out, { width: w, height: h });

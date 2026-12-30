@@ -7,6 +7,27 @@ let seed = 7;
 const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 const R = (a, b) => a + (b - a) * rnd();
 
+// Long jobs are written as generators and stop often, so the page can answer a tap in between. A yielded promise is waited for.
+const breath = () => new Promise((go) => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); go(); }; c.port2.postMessage(0); });
+// Runs a job in slices of about 12 ms. When gone() turns true the job is closed, which cleans up after itself, and the answer is null.
+export async function work(job, { gone = () => false, pause = breath } = {}) {
+  try {
+    for (let since = performance.now(); ;) {
+      if (gone()) return null;
+      const { value, done } = job.next(); if (done) return value;
+      if (value) await value; else if (performance.now() - since > 12) await pause(); else continue;
+      since = performance.now();
+    }
+  } finally { job.return(); }
+}
+const now = (job) => { let r = job.next(); while (!r.done) r = job.next(); return r.value; };
+// A thing worked out once and kept. Whoever needs it carries on where the last one stopped.
+function* kept(box, key, make) {
+  const k = box[key] ??= { job: make(), done: false, value: null };
+  while (!k.done) { const r = k.job.next(); if (r.done) Object.assign(k, { done: true, value: r.value, job: null }); else yield; }
+  return k.value;
+}
+
 let LOD = 0;
 // One petal: a curved, cupped sheet that starts at the flower centre and bends along its length.
 function petal({ len, width, rise, curl, cup = 0.3, tip = 0.62, notch = 0, base, end, r0 = 0.03 }) {
@@ -120,8 +141,7 @@ const PLACES = {
 };
 const MAX = 1000, FAR = -11.5, fields = {};
 // Places to grow: evenly loose, inside what the model cameras can see, clear of the path. Worked out once for each kind.
-function field(name) {
-  if (fields[name]) return fields[name];
+function* field(name) {
   const { look, over, frames } = PLACES[name];
   const views = frames.map(([w, h, tall = over?.[1]]) => { const m = over && Math.max(8, (w - over[0]) / 2) - 16; return { low: h < 500 && w > h * 2, ratio: w / h, e: eye(look, 0.17, w / h), d: eye(look, 0, w / h).d, boxes: over ? [{ l: m / w, r: 1 - m / w, t: 1 - (tall + over[2] + 16) / h, b: 1 }] : [] }; });
   const spread = views.filter((v) => !v.low); // a phone on its side only has a say in what is hidden, or the upright garden would look thin
@@ -131,6 +151,7 @@ function field(name) {
   const slots = [], cell = new Map(), key = (x, z) => `${Math.floor(x / 0.6)},${Math.floor(z / 0.6)}`;
   // Gaps shrink little by little when a kind of frame leaves too few places for a full garden.
   for (let tries = 0, shrink = 1; slots.length < 1500 && (tries < 90000 || slots.length < MAX); tries++) {
+    if (tries % 500 === 0) yield;
     if (tries >= 90000 && tries % 5000 === 0) shrink *= 0.95;
     const z = near + (FAR - near) * Math.pow(next(), 0.8), half = reach(z), x = some(-half, half);
     if (Math.abs(x - path(z)) < 0.4 + 0.012 * (near - z)) continue;
@@ -140,13 +161,13 @@ function field(name) {
     const o = { x, z, d: (near - z) / (near - FAR), rx: some(0.75, 1.15), ry: some(0, 6.28), k: some(0.78, 1.05), h: some(0.78, 1.05) }; slots.push(o); (cell.get(key(x, z)) || cell.set(key(x, z), []).get(key(x, z))).push(o);
   }
   // hid: for each flower, in how many model frames its whole head would not stay in clear view while the picture sways.
-  for (const o of slots) o.hid = FLOWERS.map((_, f) => views.filter((v) => [0, -SWAY, SWAY].some((turn) => { const p = headAt(o, f, v.e, v.ratio, turn), r = 0.25 / (p[2] * TAN) / 2; return !clear(p, v.boxes, r / v.ratio, r); })).length);
-  return fields[name] = { slots, wide };
+  for (const [i, o] of slots.entries()) { if (i % 25 === 0) yield; o.hid = FLOWERS.map((_, f) => views.filter((v) => [0, -SWAY, SWAY].some((turn) => { const p = headAt(o, f, v.e, v.ratio, turn), r = 0.25 / (p[2] * TAN) / 2; return !clear(p, v.boxes, r / v.ratio, r); })).length); }
+  return { slots, wide };
 }
 // A garden being planted. Each kind of flower prefers its own drifts, as in a real meadow; places hidden in some frames are used last.
 // The choice depends only on the flowers before it, so planted flowers never move.
 export function meadow(name) {
-  const { slots, wide } = field(name), free = new Array(slots.length).fill(true), crowd = new Float64Array(slots.length); let n = 0;
+  const { slots, wide } = now(kept(fields, name, () => field(name))), free = new Array(slots.length).fill(true), crowd = new Float64Array(slots.length); let n = 0;
   return {
     slots,
     clear() { free.fill(true); crowd.fill(0); n = 0; },
@@ -159,20 +180,68 @@ export function meadow(name) {
     },
   };
 }
+// Trees: a trunk that forks into branches, and thousands of single leaves gathered at the twigs.
+const LEAVES = 9000, TREES = [4711, 90210, 1337];
+function* growTree(seed) {
+  let q = seed; const rn = () => { q = (q * 16807) % 2147483647; return q / 2147483647; }, rr = (a, b) => a + (b - a) * rn(), V = THREE.Vector3;
+  const wood = [], tips = [], up = new V(0, 1, 0);
+  const limb = function* (from, dir, len, r, depth) {
+    if (depth > 1) yield;
+    const mid = from.clone().addScaledVector(dir, len * 0.5).add(new V(rr(-1, 1), rr(-0.3, 0.5), rr(-1, 1)).multiplyScalar(len * 0.09)), to = from.clone().addScaledVector(dir, len).add(new V(rr(-1, 1), rr(0, 0.6), rr(-1, 1)).multiplyScalar(len * 0.08));
+    const c = new THREE.QuadraticBezierCurve3(from, mid, to), seg = depth > 2 ? 9 : 4, side = depth > 2 ? 11 : 5, g = new THREE.TubeGeometry(c, seg, 1, side), p = g.attributes.position, col = [], pt = new V();
+    for (let a = 0; a <= seg; a++) { c.getPointAt(a / seg, pt); const flare = depth === 4 ? 1 + 0.75 * Math.pow(1 - a / seg, 5) : 1; for (let b = 0; b <= side; b++) { const n = a * (side + 1) + b, w = r * (1 - 0.42 * a / seg) * flare * (1 + (depth > 2 ? 0.1 * Math.sin(b * 2.9 + seed) : 0)); p.setXYZ(n, pt.x + (p.getX(n) - pt.x) * w, pt.y + (p.getY(n) - pt.y) * w, pt.z + (p.getZ(n) - pt.z) * w); const k = 0.8 + 0.28 * Math.abs(Math.sin(b * 2.1 + a * 0.7 + seed)), m = new THREE.Color('#7d6450').multiplyScalar(k); col.push(m.r, m.g, m.b); } }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.deleteAttribute('uv'); g.computeVertexNormals(); wood.push(g);
+    if (depth <= 1) { tips.push(to.clone(), c.getPointAt(0.55)); if (depth === 0) return; }
+    const n = depth === 4 ? 5 : depth === 3 ? 4 : 3, spin = rr(0, 6.28);
+    for (let k = 0; k < n; k++) {
+      const lead = k === 0, at = lead ? 1 : rr(depth === 4 ? 0.62 : 0.4, 0.98), base = c.getPointAt(at), ang = lead ? rr(0.05, 0.2) : rr(0.55, 0.88), az = spin + k * 2.4;
+      const ax = new V(Math.cos(az), 0, Math.sin(az)), d = dir.clone().applyAxisAngle(ax, ang).lerp(up, 0.18).normalize();
+      yield* limb(base, d, len * rr(0.56, 0.72) * (depth === 4 ? 0.86 : 1), r * (lead ? 0.6 : 0.46), depth - 1);
+    }
+  };
+  yield* limb(new V(0, -0.05, 0), new V(rr(-0.06, 0.06), 1, rr(-0.06, 0.06)).normalize(), 0.98, 0.085, 4);
+  yield; const mid = tips.reduce((a, t) => a.add(t), new V()).multiplyScalar(1 / tips.length); let top = 0; tips.forEach((t) => { top = Math.max(top, t.distanceTo(mid)); });
+  const P = [], N = [], K = [], per = Math.ceil(LEAVES / tips.length), a = new V(), b = new V(), o = new V(), nn = new V(), c = new THREE.Color();
+  for (const t of tips) { yield; const shade = rr(-0.035, 0.035), puff = rr(0.15, 0.25); for (let k = 0; k < per; k++) {
+    o.set(rr(-1, 1), rr(-1, 1), rr(-1, 1)); if (o.lengthSq() > 1) o.normalize(); o.multiplyScalar(puff).add(t); if (o.y < 0.95) o.y = 0.95 + rr(0, 0.16);
+    nn.copy(o).sub(mid); const out = Math.min(1, nn.length() / top); nn.normalize().multiplyScalar(0.75).add(b.copy(o).sub(t).normalize().multiplyScalar(0.5)).add(b.set(rr(-1, 1), rr(-0.4, 1), rr(-1, 1)).multiplyScalar(0.35)).normalize();
+    a.set(rr(-1, 1), rr(-0.9, 0.5), rr(-1, 1)).normalize(); b.crossVectors(a, nn).normalize(); const L = rr(0.05, 0.082), w = L * 0.34;
+    c.setHSL(rr(0.225, 0.28) + shade * 0.5, rr(0.42, 0.56), Math.max(0.12, 0.225 + 0.17 * out * out + 0.08 * nn.y + shade + rr(-0.03, 0.04)), THREE.SRGBColorSpace);
+    const v = [[0, 0], [0.45, 1], [1, 0], [0.45, -1]].map(([l, x]) => [o.x + a.x * L * l + b.x * w * x, o.y + a.y * L * l + b.y * w * x, o.z + a.z * L * l + b.z * w * x]);
+    [0, 1, 2, 0, 2, 3].forEach((n) => { P.push(...v[n]); N.push(nn.x, nn.y, nn.z); K.push(c.r, c.g, c.b); });
+  } }
+  yield; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(K, 3));
+  return [mergeGeometries(wood), g];
+}
 // Shapes are kept between scenes, so building the next one is quick. Disposing a scene frees only their copy on the graphics card.
-const grown = {}, shapes = {};
+const grown = {}, shapes = {}, WARM = 8; // WARM: how many things go to the graphics card at a time
+const shape = (k) => { if (!shapes[k]) { seed = 7 + k * 101; shapes[k] = headGeo(FLOWERS[(k / 3) | 0], k % 3); } return shapes[k]; };
+// Everything a scene can have ready before it has a canvas. place: the kind of frame. kinds: the flowers planted so far.
+export function* prepare(place, kinds) {
+  for (const t of TREES) yield* kept(grown, t, () => growTree(t));
+  yield* kept(fields, place, () => field(place));
+  for (const f of new Set(kinds)) for (let l = 0; l < 3; l++) { yield; shape(f * 3 + l); }
+}
 
 // size: [w, h] for a picture that is not on the page. place: the kind of frame, one of PLACES. avoid: tells info() which parts of the canvas are covered, a list of { l, t, r, b }, 0 to 1.
-export function mount(canvas, opt = {}) {
-  seed = 7;
+// Built in slices. Answers null, with everything freed, when gone() turned true on the way.
+export const mount = (canvas, opt = {}, gone) => work(build(canvas, opt), { gone });
+function* build(canvas, opt) {
+  const undo = []; let whole = false;
+  try {
+  let q = 7; const rnd = () => { q = (q * 16807) % 2147483647; return (q - 1) / 2147483646; }, R = (a, b) => a + (b - a) * rnd(); // its own dice: another job may run in between
   const [vw, vh] = opt.size || [canvas.clientWidth || 390, canvas.clientHeight || 614];
   const reduced = opt.still || (opt.reduced ?? matchMedia('(prefers-reduced-motion: reduce)').matches);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: !!opt.still, powerPreference: 'low-power' });
+  undo.push(() => { renderer.dispose(); renderer.forceContextLoss(); }); yield;
+  renderer.debug.checkShaderErrors = false; // reading the compiler's messages makes the page wait
   renderer.setPixelRatio(opt.ratio || Math.min(2, window.devicePixelRatio || 1));
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.08;
   renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, 1, 0.1, 40);
-  const pm = new THREE.PMREMGenerator(renderer), env = pm.fromScene(new RoomEnvironment(), 0.06); scene.environment = env.texture; scene.environmentIntensity = 0.34;
+  undo.push(() => scene.traverse((o) => { o.geometry?.dispose(); if (o.material) o.material.dispose(); }));
+  const pm = new THREE.PMREMGenerator(renderer); undo.push(() => pm.dispose());
+  const env = pm.fromScene(new RoomEnvironment(), 0.06); undo.push(() => env.dispose()); yield; scene.environment = env.texture; scene.environmentIntensity = 0.34;
   scene.add(new THREE.HemisphereLight('#ffffff', '#c3cfba', 0.82));
   const sun = new THREE.DirectionalLight('#fff3e0', 2.25); sun.position.set(-3.4, 8, 4.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 7; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02;
   Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 10, bottom: -9, near: 0.5, far: 32 }); scene.add(sun);
@@ -184,46 +253,16 @@ export function mount(canvas, opt = {}) {
   const tone = (c, l = 0) => { const k = new THREE.Color(c); return opt.clear ? k.offsetHSL(0.012, 0.16, -0.1 + l) : k.offsetHSL(-0.005, 0.12, -0.02 + l); };
   // lawn with gentle rolls, a stone path, trees and hills in the haze
   const lawnGeo = new THREE.PlaneGeometry(44, 34, 88, 68); lawnGeo.rotateX(-Math.PI / 2); lawnGeo.translate(0, 0, -9); { const p = lawnGeo.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, rise(p.getX(i), p.getZ(i))); lawnGeo.computeVertexNormals(); }
-  const lawn = new THREE.Mesh(lawnGeo, new THREE.MeshStandardMaterial({ color: tone('#8fb878'), roughness: 0.95 })); lawn.receiveShadow = true; world.add(lawn);
+  const lawn = new THREE.Mesh(lawnGeo, new THREE.MeshStandardMaterial({ color: tone('#8fb878'), roughness: 0.95 })); lawn.receiveShadow = true; world.add(lawn); yield;
   const stoneMat = new THREE.MeshStandardMaterial({ color: '#d9d9d0', roughness: 0.9 });
   for (let i = 0; i < 21; i++) { const z = 5.5 - i * 0.56, st = new THREE.Mesh(new THREE.SphereGeometry(0.27, 28, 14), stoneMat); st.scale.set(R(0.95, 1.2), 0.16, R(0.68, 0.84)); st.rotation.y = R(-0.4, 0.4); st.position.set(path(z) + (i % 2 ? 0.07 : -0.07), rise(0, z) + 0.02, z); st.castShadow = st.receiveShadow = true; world.add(st); }
   const far = (x, z, w, h, c) => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 24), new THREE.MeshStandardMaterial({ color: tone(c, 0.02), roughness: 1 })); m.scale.set(w, h, 2.4); m.position.set(x, 0, z); world.add(m); };
   far(-7, -14, 9, 1.75, '#9cc386'); far(6.5, -15, 11, 2.1, '#a3c78f'); far(0, -17, 12, 1.5, '#abcd9a');
-  // Trees: a trunk that forks into branches, and thousands of single leaves gathered at the twigs.
   const bark = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 });
   const leafy = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.72, side: THREE.DoubleSide, emissive: '#5d7a35', emissiveIntensity: 0.2 });
   leafy.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0')); };
-  const growTree = (seed) => {
-    let q = seed; const rn = () => { q = (q * 16807) % 2147483647; return q / 2147483647; }, rr = (a, b) => a + (b - a) * rn(), V = THREE.Vector3;
-    const wood = [], tips = [], up = new V(0, 1, 0);
-    const limb = (from, dir, len, r, depth) => {
-      const mid = from.clone().addScaledVector(dir, len * 0.5).add(new V(rr(-1, 1), rr(-0.3, 0.5), rr(-1, 1)).multiplyScalar(len * 0.09)), to = from.clone().addScaledVector(dir, len).add(new V(rr(-1, 1), rr(0, 0.6), rr(-1, 1)).multiplyScalar(len * 0.08));
-      const c = new THREE.QuadraticBezierCurve3(from, mid, to), seg = depth > 2 ? 9 : 4, side = depth > 2 ? 11 : 5, g = new THREE.TubeGeometry(c, seg, 1, side), p = g.attributes.position, col = [], pt = new V();
-      for (let a = 0; a <= seg; a++) { c.getPointAt(a / seg, pt); const flare = depth === 4 ? 1 + 0.75 * Math.pow(1 - a / seg, 5) : 1; for (let b = 0; b <= side; b++) { const n = a * (side + 1) + b, w = r * (1 - 0.42 * a / seg) * flare * (1 + (depth > 2 ? 0.1 * Math.sin(b * 2.9 + seed) : 0)); p.setXYZ(n, pt.x + (p.getX(n) - pt.x) * w, pt.y + (p.getY(n) - pt.y) * w, pt.z + (p.getZ(n) - pt.z) * w); const k = 0.8 + 0.28 * Math.abs(Math.sin(b * 2.1 + a * 0.7 + seed)), m = new THREE.Color('#7d6450').multiplyScalar(k); col.push(m.r, m.g, m.b); } }
-      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.deleteAttribute('uv'); g.computeVertexNormals(); wood.push(g);
-      if (depth <= 1) { tips.push(to.clone(), c.getPointAt(0.55)); if (depth === 0) return; }
-      const n = depth === 4 ? 5 : depth === 3 ? 4 : 3, spin = rr(0, 6.28);
-      for (let k = 0; k < n; k++) {
-        const lead = k === 0, at = lead ? 1 : rr(depth === 4 ? 0.62 : 0.4, 0.98), base = c.getPointAt(at), ang = lead ? rr(0.05, 0.2) : rr(0.55, 0.88), az = spin + k * 2.4;
-        const ax = new V(Math.cos(az), 0, Math.sin(az)), d = dir.clone().applyAxisAngle(ax, ang).lerp(up, 0.18).normalize();
-        limb(base, d, len * rr(0.56, 0.72) * (depth === 4 ? 0.86 : 1), r * (lead ? 0.6 : 0.46), depth - 1);
-      }
-    };
-    limb(new V(0, -0.05, 0), new V(rr(-0.06, 0.06), 1, rr(-0.06, 0.06)).normalize(), 0.98, 0.085, 4);
-    const mid = tips.reduce((a, t) => a.add(t), new V()).multiplyScalar(1 / tips.length); let top = 0; tips.forEach((t) => { top = Math.max(top, t.distanceTo(mid)); });
-    const P = [], N = [], K = [], per = Math.ceil(LEAVES / tips.length), a = new V(), b = new V(), o = new V(), nn = new V(), c = new THREE.Color();
-    tips.forEach((t) => { const shade = rr(-0.035, 0.035), puff = rr(0.15, 0.25); for (let k = 0; k < per; k++) {
-      o.set(rr(-1, 1), rr(-1, 1), rr(-1, 1)); if (o.lengthSq() > 1) o.normalize(); o.multiplyScalar(puff).add(t); if (o.y < 0.95) o.y = 0.95 + rr(0, 0.16);
-      nn.copy(o).sub(mid); const out = Math.min(1, nn.length() / top); nn.normalize().multiplyScalar(0.75).add(b.copy(o).sub(t).normalize().multiplyScalar(0.5)).add(b.set(rr(-1, 1), rr(-0.4, 1), rr(-1, 1)).multiplyScalar(0.35)).normalize();
-      a.set(rr(-1, 1), rr(-0.9, 0.5), rr(-1, 1)).normalize(); b.crossVectors(a, nn).normalize(); const L = rr(0.05, 0.082), w = L * 0.34;
-      c.setHSL(rr(0.225, 0.28) + shade * 0.5, rr(0.42, 0.56), Math.max(0.12, 0.225 + 0.17 * out * out + 0.08 * nn.y + shade + rr(-0.03, 0.04)), THREE.SRGBColorSpace);
-      const v = [[0, 0], [0.45, 1], [1, 0], [0.45, -1]].map(([l, x]) => [o.x + a.x * L * l + b.x * w * x, o.y + a.y * L * l + b.y * w * x, o.z + a.z * L * l + b.z * w * x]);
-      [0, 1, 2, 0, 2, 3].forEach((n) => { P.push(...v[n]); N.push(nn.x, nn.y, nn.z); K.push(c.r, c.g, c.b); });
-    } });
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(K, 3));
-    return [mergeGeometries(wood), g];
-  };
-  const LEAVES = opt.leaves || 9000, kinds = grown[LEAVES] ??= [growTree(4711), growTree(90210), growTree(1337)]; let nth = 0;
+  const kinds = []; for (const t of TREES) kinds.push(yield* kept(grown, t, () => growTree(t)));
+  let nth = 0;
   const tree = (x, z, k) => { const [w, l] = kinds[nth % 3], g = new THREE.Group(); [new THREE.Mesh(w, bark), new THREE.Mesh(l, leafy)].forEach((m) => { m.castShadow = true; m.receiveShadow = true; g.add(m); }); g.scale.setScalar(k * 1.1 * (opt.trees || 1)); g.rotation.y = nth * 1.9; nth += 1; g.position.set(x, rise(x, z), z); world.add(g); };
   tree(-3.7, -6.3, 1.25, '#8fae86'); tree(3.9, -6.9, 1.4, '#97b48c'); tree(-1.9, -8.8, 1.2, '#9ab694'); tree(5.8, -5.2, 1.3, '#8dab84'); tree(-6, -5, 1.4, '#94b18b'); tree(1.7, -9.4, 1.1, '#a0ba99');
 
@@ -234,13 +273,14 @@ export function mount(canvas, opt = {}) {
     (opt.clouds || [[2.2, 7.4, -20, 0.78], [9.4, 6.2, -21, 0.95], [-10.2, 4.9, -22, 0.7], [15.5, 8.2, -22, 0.7]]).forEach((c) => cloud(...c));
   }
 
+  yield;
   // grass
   const broad = Math.max(1, vw / vh / 1.45);
   const blade = new THREE.BufferGeometry(); { const p = [], id = []; for (let i = 0; i <= 4; i++) { const v = i / 4, w = 0.014 * (1 - v * v); p.push(-w, v * 0.2, v * v * 0.05, w, v * 0.2, v * v * 0.05); if (i < 4) { const k = i * 2; id.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } } blade.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); blade.setIndex(id); blade.computeVertexNormals(); }
   // the meadow fills everything the camera sees, from the lens to the foot of the hills; far blades are fewer but broader
   const lensD = (opt.hw || 1.95) / (0.325 * Math.min(1.15, vw / vh)), frame = Math.max(0.5, vw / vh);
   const G = Math.round(17000 * Math.min(1.7, broad)), grass = new THREE.InstancedMesh(blade, new THREE.MeshStandardMaterial({ roughness: 0.8, side: THREE.DoubleSide }), G), m = new THREE.Object3D(), grassLo = C(opt.clear ? '#4f9a3c' : '#6aa257'), grassHi = C(opt.clear ? '#96d064' : '#a6d088');
-  for (let i = 0; i < G; i++) { const away = Math.pow(rnd(), 1.15), z = 5.6 - away * 17.6; let x = R(-1, 1) * (0.34 * frame * Math.max(1.5, lensD - z) + 0.9); if (Math.abs(x - path(z)) < 0.36) x += Math.sign(x - path(z) || 1) * 0.5; m.position.set(x, rise(x, z) - 0.01, z); m.rotation.set(R(-0.25, 0.25), R(0, 6.283), R(-0.25, 0.25)); const k = R(0.6, 1.3); m.scale.set(k * (1.15 + away * 2.2), k, k); m.updateMatrix(); grass.setMatrixAt(i, m.matrix); grass.setColorAt(i, grassLo.clone().lerp(grassHi, rnd())); }
+  for (let i = 0; i < G; i++) { if (i % 500 === 0) yield; const away = Math.pow(rnd(), 1.15), z = 5.6 - away * 17.6; let x = R(-1, 1) * (0.34 * frame * Math.max(1.5, lensD - z) + 0.9); if (Math.abs(x - path(z)) < 0.36) x += Math.sign(x - path(z) || 1) * 0.5; m.position.set(x, rise(x, z) - 0.01, z); m.rotation.set(R(-0.25, 0.25), R(0, 6.283), R(-0.25, 0.25)); const k = R(0.6, 1.3); m.scale.set(k * (1.15 + away * 2.2), k, k); m.updateMatrix(); grass.setMatrixAt(i, m.matrix); grass.setColorAt(i, grassLo.clone().lerp(grassHi, rnd())); }
   grass.receiveShadow = true; grass.frustumCulled = false; world.add(grass);
 
   const leafGeo = petal({ len: 0.42, width: 0.065, rise: 0.95, curl: -0.75, cup: 0.5, tip: 0.8, base: '#ffffff', end: '#ffffff', r0: 0.01 });
@@ -254,10 +294,11 @@ export function mount(canvas, opt = {}) {
     mvPosition = modelViewMatrix * mvPosition; gl_Position = projectionMatrix * mvPosition;`); }; mat.customProgramCacheKey = () => (stem ? 'stem' : 'head'); return mat; };
   const headMat = sway(petalMat, false), stalkMat = sway(stemMat, true), leafMat = green;
   const stalkGeo = new THREE.CylinderGeometry(0.011, 0.017, 1, 5, 4, true); stalkGeo.translate(0, 0.5, 0);
+  yield* kept(fields, opt.place || 'web', () => field(opt.place || 'web'));
   const land = meadow(opt.place || 'web'), camD = eye(opt, 0, vw / vh).d;
   // Batches are made when a flower first needs one. The same key always gives the same shape, whatever was planted before.
   const plants = [], batch = {};
-  const batchOf = (k) => { if (!batch[k]) { seed = 7 + k * 101; const b = new THREE.InstancedMesh(shapes[k] ??= headGeo(FLOWERS[(k / 3) | 0], k % 3), headMat, MAX); b.count = 0; b.castShadow = k % 3 < 2; b.receiveShadow = true; b.frustumCulled = false; batch[k] = b; world.add(b); } return batch[k]; };
+  const batchOf = (k) => { if (!batch[k]) { const b = new THREE.InstancedMesh(shape(k), headMat, MAX); b.count = 0; b.castShadow = k % 3 < 2; b.receiveShadow = true; b.frustumCulled = false; batch[k] = b; world.add(b); } return batch[k]; };
   function add(f) {
     const n = plants.length, o = land.add(f), away = camD - o.z, key = f * 3 + (away < 5.1 ? 0 : away < 9.1 ? 1 : 2); // closer flowers get finer shapes
     plants.push({ ...o, k: o.k * (1 - 0.24 * n / MAX), f, y: rise(o.x, o.z), key, i: batchOf(key).count++, born: -9 });
@@ -293,14 +334,18 @@ export function mount(canvas, opt = {}) {
   let yaw = opt.yaw ?? 0, vel = 0, drag = null, calm = 0, calmTo = 0, raf = 0, last = 0, seen = true, dead = false, W = 0, H = 0;
   const ease = (x) => { x = Math.min(1, Math.max(0, x)); const c = 1.35; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
   function size() { const [w, h] = opt.size || [canvas.clientWidth, canvas.clientHeight]; if (w && h && (w !== W || h !== H)) { W = w; H = h; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); } }
+  // Puts the camera in its place: look is the angle, fill how full the garden is.
+  function aim(look, fill) {
+    const d = (opt.hw || 1.95) * (1 - calm * 0.1) / (0.325 * Math.min(1.15, cam.aspect)), y = (opt.y || 1.9) + fill * 1.25 - calm * 0.25;
+    cam.position.set(Math.sin(look) * d, y, Math.cos(look) * d); cam.rotation.set(0, 0, 0); cam.rotation.order = 'YXZ'; cam.rotation.y = look; cam.rotation.x = -(opt.pitch ?? 0.1) - fill * 0.1 + calm * 0.02;
+    scene.fog.near = d + (opt.clear ? 9 : 1.5); scene.fog.far = d + (opt.clear ? 40 : 14);
+  }
   function draw(now) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016), t = now / 1000; last = now; size();
     calm += (calmTo - calm) * Math.min(1, dt * 1.6);
     if (drag === null) { yaw += vel; vel *= 0.94; } yaw = Math.max(-0.55, Math.min(0.55, yaw));
     const look = yaw + (reduced ? 0 : Math.sin(t * 0.16) * SWAY);
-    const d = (opt.hw || 1.95) * (1 - calm * 0.1) / (0.325 * Math.min(1.15, cam.aspect)), fill = shown += (Math.sqrt(vis / MAX) - shown) * (reduced ? 1 : Math.min(1, dt * 1.5)), y = (opt.y || 1.9) + fill * 1.25 - calm * 0.25;
-    cam.position.set(Math.sin(look) * d, y, Math.cos(look) * d); cam.rotation.set(0, 0, 0); cam.rotation.order = 'YXZ'; cam.rotation.y = look; cam.rotation.x = -(opt.pitch ?? 0.1) - fill * 0.1 + calm * 0.02;
-    scene.fog.near = d + (opt.clear ? 9 : 1.5); scene.fog.far = d + (opt.clear ? 40 : 14);
+    shown += (Math.sqrt(vis / MAX) - shown) * (reduced ? 1 : Math.min(1, dt * 1.5)); aim(look, shown);
     clock += dt; uT.value = reduced ? 0 : t;
     if (alive.size) { alive.forEach((n) => { const k = (clock - plants[n].born) / 1.1; place(n, k <= 0 ? 0 : ease(k)); if (k >= 1) alive.delete(n); }); flush(); renderer.shadowMap.needsUpdate = true; }
     renderer.render(scene, cam);
@@ -308,19 +353,28 @@ export function mount(canvas, opt = {}) {
   }
   function loop(now) { if (dead) return; raf = 0; draw(now); if (seen && !reduced) raf = requestAnimationFrame(loop); }
   const kick = () => { if (!raf && !dead) raf = requestAnimationFrame(loop); };
+  const bed = opt.kinds || []; for (let n = 10; n < bed.length; n += 10) { setKinds(bed.slice(0, n), true); yield; }
+  setKinds(bed, true); yield; size(); if (renderer.getContext().getExtension('KHR_parallel_shader_compile')) yield renderer.compileAsync(scene, cam); else { renderer.compile(scene, cam); yield; }
+  // The first picture sends every shape to the graphics card. Sent a few at a time, unseen and very small, it never holds the page for long.
+  const all = world.children.filter((o) => o.visible), few = (n) => all.filter((_, i) => i >= n * WARM && i < (n + 1) * WARM), view = canvas.style.visibility;
+  canvas.style.visibility = 'hidden'; all.forEach((o) => { o.visible = false; }); renderer.setViewport(0, 0, 8, 8); shown = Math.sqrt(vis / MAX); aim(0, shown);
+  for (let n = 0; n * WARM < all.length; n++) { few(n).forEach((o) => { o.visible = true; }); renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam); few(n).forEach((o) => { o.visible = false; }); yield; }
+  all.forEach((o) => { o.visible = true; }); renderer.setViewport(0, 0, W, H); renderer.shadowMap.needsUpdate = true; canvas.style.visibility = view;
   const io = new IntersectionObserver((e) => { seen = e[0].isIntersecting; if (seen) kick(); }); io.observe(canvas);
   const ro = new ResizeObserver(() => kick()); if (!opt.still) ro.observe(canvas); // with reduced motion nothing else would redraw a stretched picture
   canvas.style.touchAction = 'pan-y';
   const dn = (e) => { drag = e.clientX; vel = 0; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} }, mv = (e) => { if (drag === null) return; const dx = (e.clientX - drag) * 0.008; yaw -= dx * 0.6; vel = -dx * 0.25; drag = e.clientX; kick(); }, up = () => { drag = null; if (reduced) vel = 0; };
   canvas.addEventListener('pointerdown', dn); canvas.addEventListener('pointermove', mv); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
-  setKinds(opt.kinds || [], true); shown = Math.sqrt(vis / MAX); if (!opt.still) kick();
+  if (!opt.still) kick();
   // For checks in the browser. seen: flowers showing whose head is in the frame and not covered. at: where each one stands.
   function info() {
     const up = plants.slice(0, vis), ratio = (W || vw) / (H || vh), e = eye(opt, Math.sqrt(vis / MAX), ratio), boxes = opt.avoid?.() || [];
     return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, slots: land.slots.length, kinds: FLOWERS.map((_, f) => up.filter((p) => p.f === f).length), seen: up.filter((p) => clear(headAt(p, p.f, e, ratio), boxes)).length, at: up.map((p) => [p.x, p.z]) };
   }
+  whole = true;
   return {
     canvas, grow(kinds, instant) { setKinds(kinds, instant); kick(); }, show(n) { show(n); kick(); }, info, calm(v) { calmTo = v ? 1 : 0; if (reduced) calm = calmTo; kick(); }, turn(a) { yaw += a; kick(); }, draw,
-    dispose() { dead = true; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); scene.traverse((o) => { o.geometry?.dispose(); if (o.material) o.material.dispose(); }); env.dispose(); pm.dispose(); renderer.dispose(); renderer.forceContextLoss(); },
+    dispose() { dead = true; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); undo.reverse().forEach((f) => f()); },
   };
+  } finally { if (!whole) undo.reverse().forEach((f) => f()); }
 }
