@@ -25,12 +25,12 @@ function finish() { got.value = reward('challenge'); phase.value = 'done'; }
 onUnmounted(() => clearTimeout(timer));
 </script>
 <template>
-  <div class="page slim"><TopBar :title="$t('wheel')" back="explore" seeds />
+  <div class="page slim fit"><TopBar :title="$t('wheel')" back="explore" seeds />
     <div class="split">
-      <div class="wheelbox" aria-hidden="true"><div class="disc" :style="{ transform: `rotate(${angle}deg)`, transitionDuration: `${dur}ms` }"><span v-for="i in 8" :key="i" :style="{ transform: `rotate(${(i - 1) * 45}deg) translateY(-215%)` }">?</span></div><svg viewBox="0 0 30 34"><path d="M5 5h20L15 28z" /></svg><i /></div>
+      <div class="wheelbox" aria-hidden="true"><div class="wheel"><div class="disc" :style="{ transform: `rotate(${angle}deg)`, transitionDuration: `${dur}ms` }"><span v-for="i in 8" :key="i" :style="{ '--a': `${(i - 1) * 45}deg` }">?</span></div><svg viewBox="0 0 30 34"><path d="M5 5h20L15 28z" /></svg><i /></div></div>
       <div class="side">
         <div :key="phase" class="say big" :class="{ reveal: phase === 'open' }" aria-live="polite"><span>{{ say[0] }}</span><strong>{{ say[1] }}</strong><p>{{ say[2] }}</p></div>
-        <div class="pair flex"><button v-if="phase === 'open'" class="soft" @click="finish">{{ $t('didIt') }} <small>+{{ RULES.challengeReward }}</small><Seed /></button><button class="pri" :disabled="phase === 'spin'" @click="spin">{{ $t('spin') }} <small>−{{ RULES.spinCost }}</small><Seed /></button></div>
+        <div class="pair flex"><button v-if="phase === 'open'" class="soft" @click="finish">{{ $t('didIt') }} <small>+{{ RULES.challengeReward }}</small><Seed /></button><button class="pri" data-main :disabled="phase === 'spin'" @click="spin">{{ $t('spin') }} <small>−{{ RULES.spinCost }}</small><Seed /></button></div>
       </div>
     </div>
   </div>

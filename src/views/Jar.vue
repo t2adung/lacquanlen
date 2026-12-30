@@ -7,7 +7,7 @@ import TopBar from '../components/TopBar.vue';
 import glass from '../assets/jar.webp'; import s0 from '../assets/star0.webp'; import s1 from '../assets/star1.webp'; import s2 from '../assets/star2.webp'; import s3 from '../assets/star3.webp'; import s4 from '../assets/star4.webp';
 const { t } = useI18n(), src = [s0, s1, s2, s3, s4], cols = [24, 65, 106, 147, 184];
 const said = ref(''), now = ref(null), shakes = ref(0), fresh = ref(''), input = ref(null);
-const stars = computed(() => store.jar.slice(-25).map((n, i) => { const r = Math.floor(i / 5), c = i % 5; return { k: n.d, src: src[(i * 3 + r) % 5], style: { left: `${cols[c] + (r % 2 ? 4 : -2)}px`, top: `${268 - r * 37 - (c % 2) * 6}px`, '--r': `${(i * 47) % 50 - 25}deg` } }; }));
+const stars = computed(() => store.jar.slice(-25).map((n, i) => { const r = Math.floor(i / 5), c = i % 5; return { k: n.d, src: src[(i * 3 + r) % 5], style: { left: `calc(${cols[c] + (r % 2 ? 4 : -2)} * var(--u))`, top: `calc(${268 - r * 37 - (c % 2) * 6} * var(--u))`, '--r': `${(i * 47) % 50 - 25}deg` } }; }));
 const label = computed(() => said.value || (now.value ? tellDate(now.value.d, store.lang) : t('jarYours')));
 const text = computed(() => now.value?.t || t(store.jar.length ? 'jarHint' : 'jarNone'));
 function drop() {
@@ -30,14 +30,14 @@ function remove() { removeNote(now.value.d); now.value = null; said.value = ''; 
 async function thank() { toast(t((await copyText(t('thanksText', { x: now.value.t }))) ? 'copied' : 'copyFail')); }
 </script>
 <template>
-  <div class="page slim"><TopBar :title="$t('jar')" back="explore" seeds />
+  <div class="page slim fit"><TopBar :title="$t('jar')" back="explore" seeds />
     <div class="split">
       <div class="jarbox"><div :key="shakes" class="glass" :class="{ shake: shakes }"><img v-for="s in stars" :key="s.k" :src="s.src" alt="" class="star" :class="{ drop: s.k === fresh }" :style="s.style"><img :src="glass" alt=""></div></div>
       <div class="side">
         <div class="say" aria-live="polite"><span>{{ label }}</span><strong>{{ text }}</strong><div v-if="now" class="acts"><button class="link" @click="thank">{{ $t('thanks') }}</button><button class="link quiet" @click="remove">{{ $t('remove') }}</button></div></div>
         <form class="col" @submit.prevent="drop">
           <label for="vui">{{ $t('jarAsk') }}</label><input id="vui" ref="input" v-model="ui.draft.jar" @keydown.enter.prevent maxlength="60" autocomplete="off" :placeholder="$t('jarPh')">
-          <div class="pair"><button class="pri" type="submit">{{ $t('drop') }}</button><button class="sec" type="button" @click="shake">{{ $t('shake') }}</button></div>
+          <div class="pair"><button class="pri" type="submit" data-main>{{ $t('drop') }}</button><button class="sec" type="button" @click="shake">{{ $t('shake') }}</button></div>
         </form>
       </div>
     </div>

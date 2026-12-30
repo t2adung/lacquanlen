@@ -1,8 +1,8 @@
 <script setup>
 import { ui, go } from '../store.js';
 import TopBar from '../components/TopBar.vue';
-import gar from '../assets/garden-home.webp'; import jar from '../assets/jar-tile.webp'; import bub from '../assets/bubbles-tile.webp'; import whe from '../assets/wheel-tile.webp'; import star from '../assets/star0.webp';
-const cards = [['garden', gar, 'garden', 'gardenSub', 'sage photo'], ['jar', jar, 'jar', 'jarSub', 'sand'], ['let-go', bub, 'letgo', 'letgoSub', 'sky'], ['wheel', whe, 'wheel', 'wheelSub', 'lilac'], ['', star, 'noteFor', 'noteSub', 'butter']];
+import gar from '../assets/garden-phone.webp'; import jar from '../assets/jar-tile.webp'; import bub from '../assets/bubbles-tile.webp'; import whe from '../assets/wheel-tile.webp'; import star from '../assets/star0.webp';
+const cards = [['garden', gar, 'garden', 'gardenSub', 'sage photo'], ['jar', jar, 'jar', 'jarSub', 'sand'], ['let-go', bub, 'letgo', 'letgoSub', 'sky'], ['wheel', whe, 'wheel', 'wheelSub', 'lilac'], ['', star, 'noteCard', 'noteSub', 'butter']];
 </script>
 <template>
   <div class="page"><TopBar :title="$t('explore')" seeds />
