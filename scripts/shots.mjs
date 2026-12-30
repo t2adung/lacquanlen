@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, rmSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { preview } from 'vite';
 
-const chrome = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((p) => p && existsSync(p));
+const chrome = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/opt/pw-browsers/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((p) => p && existsSync(p));
 const only = process.argv.slice(2);
 const sizes = [[360, 640], [390, 844], [820, 1180], [1440, 900]];
 const views = ['home', 'explore', 'garden', 'jar', 'let-go', 'wheel', 'seeds', 'friends', 'me', 'alerts', 'nickname', 'rules', 'backup'].filter((v) => !only.length || only.includes(v));
@@ -13,7 +13,7 @@ const browser = await chromium.launch({ executablePath: chrome, args: ['--use-gl
 rmSync('anh-chup', { recursive: true, force: true }); mkdirSync('anh-chup');
 let bad = 0;
 const say = (x) => { bad += 1; console.log('LỖI', x); };
-for (const lang of ['vi', 'en']) for (const [width, height] of sizes) {
+async function shoot(lang, [width, height]) {
   const page = await browser.newPage({ viewport: { width, height }, locale: lang });
   let at = '';
   page.on('pageerror', (e) => say(`${at}: ${e.message}`));
@@ -28,6 +28,9 @@ for (const lang of ['vi', 'en']) for (const [width, height] of sizes) {
   }
   await page.close();
 }
+// Four visitors at a time: the 3D garden is drawn by the CPU here, so more would only slow each other down.
+const queue = ['vi', 'en'].flatMap((lang) => sizes.map((size) => [lang, size]));
+await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await shoot(...queue.shift()); }));
 await browser.close(); await server.close();
 console.log(bad ? `${bad} lỗi` : 'Không có lỗi', '- ảnh ở anh-chup/');
 process.exit(bad ? 1 : 0);
