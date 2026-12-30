@@ -47,7 +47,7 @@ Lỗi đã thấy khi chạy thử:
 - [ ] 1.8 Kiểm tra nốt: mọi màn ở 1440×900, tiếng Anh ở mọi cỡ, độ mượt của vườn trên Android tầm trung, bàn phím ảo che ô nhập.
 
 - [ ] 1.9 Excel đã duyệt và nạp ngày 30/12/2026 (205 câu, 10 loài hoa, 40 thử thách, 15 luật). Vòng quay đã rút kiểu xáo bài; còn thiếu nút đổi 1 lần miễn phí.
-- [ ] 1.10 Hoa lên cấp: chọn loài khi trồng, đếm bông theo loài, màn Bộ sưu tập, thay `garden3d.js` bằng `gardenField.js`. Chuyển dữ liệu cũ (`planted`, `rare`) sang cách đếm mới.
+- [x] 1.10 Hoa lên cấp: chọn loài khi trồng, đếm bông theo loài, màn Bộ sưu tập, thay `garden3d.js` bằng `gardenField.js`. Chuyển dữ liệu cũ (`planted`, `rare`) sang cách đếm mới.
 
 - [ ] 1.11 Cập nhật mã theo thiết kế mới: bỏ năm sinh, tách tên hiển thị và nickname, thêm màn Chia sẻ khu vườn. Bản web không có máy chủ thì chưa kiểm tra trùng được, nên phải ghi rõ nickname chỉ được giữ khi có mạng ở Giai đoạn 3.
 
