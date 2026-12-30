@@ -54,7 +54,7 @@ onUnmounted(() => { clearInterval(timer); document.removeEventListener('visibili
     <NoteCard v-if="ui.note" />
     <Sheet v-if="player.open" center :label="$t('sampleAd')" @close="finish(player.left <= 0)">
       <div class="adplay"><small>{{ $t('sampleAd') }}</small><b>{{ player.left > 0 ? player.left : '✓' }}</b><p>{{ $t('sampleText') }}</p></div>
-      <div class="stack"><button class="pri" :disabled="player.left > 0" @click="finish(true)">{{ player.left > 0 ? $t('wait', { n: player.left }) : $t('claim') }}</button><button v-if="player.left > 0" class="plain" @click="finish(false)">{{ $t('skip') }}</button></div>
+      <div class="stack"><button class="pri" :disabled="player.left > 0" @click="finish(true)">{{ player.left > 0 ? $t('wait', { n: player.left }, player.left) : $t('claim') }}</button><button v-if="player.left > 0" class="plain" @click="finish(false)">{{ $t('skip') }}</button></div>
     </Sheet>
     <div class="toast" role="status"><span v-if="ui.toast">{{ ui.toast }}</span></div>
   </div>

@@ -1,32 +1,34 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, ref, shallowRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { store, ui, reward, toast, pace, removeNote } from '../store.js';
 import { RULES } from '../services/economy.js'; import { tellDate } from '../services/when.js'; import { copyText } from '../services/copy.js';
 import TopBar from '../components/TopBar.vue';
 import glass from '../assets/jar.webp'; import s0 from '../assets/star0.webp'; import s1 from '../assets/star1.webp'; import s2 from '../assets/star2.webp'; import s3 from '../assets/star3.webp'; import s4 from '../assets/star4.webp';
 const { t } = useI18n(), src = [s0, s1, s2, s3, s4], cols = [24, 65, 106, 147, 184];
-const said = ref(''), now = ref(null), shakes = ref(0), fresh = ref(''), input = ref(null);
+const now = ref(null), shakes = ref(0), fresh = ref(''), input = ref(null);
+// What was just said, kept as a function, so it changes with the language.
+const line = shallowRef(null), said = computed(() => line.value?.() || '');
 const stars = computed(() => store.jar.slice(-25).map((n, i) => { const r = Math.floor(i / 5), c = i % 5; return { k: n.d, src: src[(i * 3 + r) % 5], style: { left: `calc(${cols[c] + (r % 2 ? 4 : -2)} * var(--u))`, top: `calc(${268 - r * 37 - (c % 2) * 6} * var(--u))`, '--r': `${(i * 47) % 50 - 25}deg` } }; }));
 const label = computed(() => said.value || (now.value ? tellDate(now.value.d) : t('jarYours')));
 const text = computed(() => now.value?.t || t(store.jar.length ? 'jarHint' : 'jarNone'));
 function drop() {
   const x = ui.draft.jar.trim();
-  if (!x) { now.value = null; said.value = t('jarType'); input.value.focus(); return; }
+  if (!x) { now.value = null; line.value = () => t('jarType'); input.value.focus(); return; }
   const wait = pace('jar');
-  if (wait) { if (wait > 0) { now.value = null; said.value = t('jarRest', { n: wait, max: RULES.hourMax }); } return; }
+  if (wait) { if (wait > 0) { now.value = null; line.value = () => t('jarRest', { n: wait, max: RULES.hourMax }); } return; }
   const n = { t: x, d: new Date().toISOString() };
   store.jar.push(n); fresh.value = n.d; now.value = n; ui.draft.jar = '';
-  said.value = t(reward('jar') ? 'droppedSeed' : 'dropped');
+  const key = reward('jar') ? 'droppedSeed' : 'dropped'; line.value = () => t(key);
 }
 function shake() {
-  const a = store.jar; shakes.value += 1; fresh.value = ''; said.value = '';
+  const a = store.jar; shakes.value += 1; fresh.value = ''; line.value = null;
   if (!a.length) return;
   let n = a[Math.floor(Math.random() * a.length)];
   if (a.length > 1 && n.d === now.value?.d) n = a[(a.indexOf(n) + 1) % a.length];
   now.value = n;
 }
-function remove() { removeNote(now.value.d); now.value = null; said.value = ''; toast(t('removed')); }
+function remove() { removeNote(now.value.d); now.value = null; line.value = null; toast(t('removed')); }
 async function thank() { toast(t((await copyText(t('thanksText', { x: now.value.t }))) ? 'copied' : 'copyFail')); }
 </script>
 <template>

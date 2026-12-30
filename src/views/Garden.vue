@@ -1,27 +1,29 @@
 <script setup>
-import { computed, nextTick, onUnmounted, ref } from 'vue';
+import { computed, nextTick, onUnmounted, ref, shallowRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { store, ui, go, newDay, useSeed, pace, toast } from '../store.js';
 import { RULES } from '../services/economy.js'; import { config, inLang } from '../services/config.js'; import { isOpen, plantFlower, progress } from '../services/flowers.js';
 import { lists } from '../i18n/index.js';
 import GardenScene from '../components/GardenScene.vue'; import Seed from '../components/Seed.vue'; import Sheet from '../components/Sheet.vue'; import FlowerPic, { tintOf } from '../components/FlowerPic.vue';
 const { t, n: num } = useI18n();
-const input = ref(null), said = ref(''), left = ref(0), opened = ref(null), panel = ref(null), looks = ref(null), halt = ref(null);
+const input = ref(null), left = ref(0), opened = ref(null), panel = ref(null), looks = ref(null), halt = ref(null);
+// What was just said, kept as a function, so it changes with the language.
+const line = shallowRef(null), said = computed(() => line.value?.() || '');
 const now = computed(() => progress(store.flowers, store.level, config.value.flowers));
 const flower = computed(() => { const list = config.value.flowers, id = isOpen(ui.pick, store.level, list) ? ui.pick : now.value.id; return list.find((f) => f.id === id); });
 const have = computed(() => store.flowers[flower.value.id] || 0), need = computed(() => (flower.value.id === now.value.id && now.value.need) || 0); // only the flower of this level has a goal
 const tally = computed(() => (need.value ? t('bloomsOf', { n: num(have.value), need: num(need.value) }) : t('blooms', { n: num(have.value) }, have.value)));
 function plant() {
   const x = ui.draft.garden.trim();
-  if (!x) { said.value = t('gardenEmpty'); input.value.focus(); return; }
+  if (!x) { line.value = () => t('gardenEmpty'); input.value.focus(); return; }
   const f = flower.value, list = config.value.flowers; newDay();
   if (!isOpen(f.id, store.level, list)) return;
   if (store.wallet.seeds < f.price) { ui.out = true; return; }
   const wait = pace('plant');
-  if (wait) { if (wait > 0) said.value = t('gardenWait', { n: wait, max: RULES.hourMax }); return; }
+  if (wait) { if (wait > 0) line.value = () => t('gardenWait', { n: wait, max: RULES.hourMax }); return; }
   if (!useSeed(f.price)) return;
   const done = plantFlower(store, f.id, list, store.wallet.day); ui.draft.garden = '';
-  said.value = t('bloomed', { x }); if (done.archived) toast(t('newBed'));
+  line.value = () => t('bloomed', { x }); if (done.archived) toast(t('newBed'));
   if (done.opened) { ui.pick = ''; opened.value = list.find((k) => k.id === done.opened); }
 }
 const low = (x) => x.charAt(0).toLowerCase() + x.slice(1);
@@ -43,7 +45,7 @@ onUnmounted(stop);
       </div>
     </div>
     <section ref="panel" class="float">
-      <div v-if="ui.calm" class="calm"><strong aria-live="polite">{{ breath }}</strong><span>{{ $t('left', { n: left }) }}</span><button ref="halt" class="sec" @click="wake">{{ $t('stop') }}</button></div>
+      <div v-if="ui.calm" class="calm"><strong aria-live="polite">{{ breath }}</strong><span>{{ $t('left', { n: left }, left) }}</span><button ref="halt" class="sec" @click="wake">{{ $t('stop') }}</button></div>
       <form v-else class="ask" @submit.prevent="plant">
         <button class="kind" type="button" :aria-label="`${$t('pickFlower', { x: inLang(flower) })}, ${tally}`" @click="go('flowers')">
           <FlowerPic :id="flower.id" :style="{ background: tintOf(flower.id) }" />

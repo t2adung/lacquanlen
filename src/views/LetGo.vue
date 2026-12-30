@@ -1,26 +1,28 @@
 <script setup>
-import { nextTick, ref } from 'vue';
+import { computed, nextTick, ref, shallowRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { lists } from '../i18n/index.js';
 import TopBar from '../components/TopBar.vue';
 import b0 from '../assets/bubble0.webp'; import b1 from '../assets/bubble1.webp'; import b2 from '../assets/bubble2.webp'; import b3 from '../assets/bubble3.webp';
 // Nothing on this screen is saved or sent, on purpose.
 const { t } = useI18n(), src = [b0, b1, b2, b3], slots = [[28, 24, 164], [74, 32, 150], [42, 70, 156], [80, 79, 128]];
-const text = ref(''), list = ref([]), bits = ref([]), said = ref(t('popEmpty')), input = ref(null);
+const text = ref(''), list = ref([]), bits = ref([]), input = ref(null);
+// What was just said, kept as a function, so it changes with the language.
+const line = shallowRef(() => t('popEmpty')), said = computed(() => line.value());
 let id = 0;
 function blow() {
   const x = text.value.trim();
-  if (!x) { said.value = t('letType'); input.value.focus(); return; }
+  if (!x) { line.value = () => t('letType'); input.value.focus(); return; }
   const s = [0, 1, 2, 3].find((n) => !list.value.some((b) => b.s === n));
-  if (s === undefined) { said.value = t('letFull'); return; }
-  list.value.push({ id: id++, s, x }); text.value = ''; said.value = t('popHint');
+  if (s === undefined) { line.value = () => t('letFull'); return; }
+  list.value.push({ id: id++, s, x }); text.value = ''; line.value = () => t('popHint');
 }
 async function pop(b, e) {
   const el = e.currentTarget.parentElement, size = el.offsetWidth, x = el.offsetLeft + size / 2, y = el.offsetTop + size / 2; // as drawn: the bubble shrinks with the sky
   const c = ['#a9cbe0', '#c5b8e0', '#efb9b0', '#ecd592'];
   list.value = list.value.filter((q) => q.id !== b.id); bits.value = []; await nextTick();
   bits.value = Array.from({ length: 22 }, (_, i) => { const a = i / 22 * 6.283, d = 24 + (i % 4) * 12, s = 5 + (i % 3) * 3; return { k: `${b.id}-${i}`, style: { left: `${x + Math.cos(a) * size * 0.42 - s / 2}px`, top: `${y + Math.sin(a) * size * 0.42 - s / 2}px`, width: `${s}px`, height: `${s}px`, background: c[(i + b.s) % 4], '--dx': `${Math.cos(a) * d}px`, '--dy': `${Math.sin(a) * d - 26}px` } }; });
-  const ch = lists.value.cheers; said.value = list.value.length ? ch[b.id % ch.length] : t('clear');
+  const left = list.value.length; line.value = () => (left ? lists.value.cheers[b.id % lists.value.cheers.length] : t('clear'));
 }
 </script>
 <template>
