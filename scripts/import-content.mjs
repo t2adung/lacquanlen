@@ -26,6 +26,7 @@ const num = (o, k) => { const n = Number(o[k]); if (o[k] === '' || !Number.isInt
 // The sheet mixes Vietnamese words into the source ("Chương 15", "mục 5", "Lão Tử (Laozi)"), so write one clean line per language.
 function source(o) {
   if (!o['Tác giả']) return {};
+  if (o['Tác giả'] === 'Sưu tầm') return { by: 'Collected', byVi: 'Sưu tầm' };
   const [, vi, en] = /^(.*?) \((.*)\)$/.exec(o['Tác giả']) || [, o['Tác giả'], o['Tác giả']];
   const work = o['Tác phẩm'].includes(' và ') ? '' : o['Tác phẩm'], part = String(o['Chương']);
   const line = (...x) => x.filter(Boolean).join(', ');

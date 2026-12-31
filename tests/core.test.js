@@ -27,7 +27,7 @@ it('has the same text in both languages', () => { expect(Object.keys(messages.vi
 describe('config', () => {
   const store = new Map(); globalThis.localStorage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
   it('ships a valid copy inside the app', () => { expect(checkConfig(bundled)).toBe(''); });
-  it('ships the approved content', () => { expect([bundled.quotes.length, bundled.flowers.length, bundled.challenges.length, bundled.economy.hourMax]).toEqual([205, 10, 40, 10]); for (const q of bundled.quotes) if (q.by) expect(q.byVi, q.id).toBeTruthy(); expect(bundled.flowers.slice(0, 9).map((f) => f.need)).toEqual([10, 20, 30, 40, 50, 60, 70, 80, 90]); });
+  it('ships the approved content', () => { expect([bundled.quotes.length, bundled.flowers.length, bundled.challenges.length, bundled.economy.hourMax]).toEqual([205, 10, 40, 10]); for (const q of bundled.quotes) if (q.by) { expect(q.byVi, q.id).toBeTruthy(); expect(q.by, q.id).not.toContain('Sưu tầm'); } expect(bundled.flowers.slice(0, 9).map((f) => f.need)).toEqual([10, 20, 30, 40, 50, 60, 70, 80, 90]); });
   it('takes a new version, and survives bad or missing answers', async () => {
     const { config, loadConfig } = await import('../src/services/config.js');
     const say = (c, ok = true) => async () => ({ ok, json: async () => c });
