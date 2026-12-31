@@ -1,14 +1,14 @@
 {
  "schema": 1,
- "version": "49f25d4af3a6",
+ "version": "a9e4e3eaf1fa",
  "quotes": [
   {
    "id": "Q031",
    "topic": "Bình yên",
-   "vi": "Tôi thích đời mình có lề rộng.",
-   "en": "I love a broad margin to my life.",
-   "by": "Henry David Thoreau, Walden, Sounds",
-   "byVi": "Henry David Thoreau, Walden, Sounds"
+   "vi": "Bạn không trễ đâu. Mỗi bông hoa có mùa của riêng mình.",
+   "en": "You aren’t late. Every flower has its own season.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q089",
@@ -29,10 +29,10 @@
   {
    "id": "Q108",
    "topic": "Kiên nhẫn",
-   "vi": "Chỉ trải nghiệm mới mang lại hiểu biết.",
-   "en": "Experience is the only thing that brings knowledge.",
-   "by": "L. Frank Baum, The Wonderful Wizard of Oz, XV: The Discovery of Oz, the Terrible",
-   "byVi": "L. Frank Baum, The Wonderful Wizard of Oz, XV: The Discovery of Oz, the Terrible"
+   "vi": "Mỗi ngày tiến một chút, đến lúc ngoảnh lại bạn sẽ ngỡ ngàng.",
+   "en": "A little each day, and one day you’ll look back amazed.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q145",
@@ -53,18 +53,18 @@
   {
    "id": "Q023",
    "topic": "Bình yên",
-   "vi": "Nhận điều may mắn mà không kiêu, và sẵn lòng để nó đi.",
-   "en": "Receive wealth or prosperity without arrogance; and be ready to let it go.",
-   "by": "Marcus Aurelius, Meditations, Book VIII",
-   "byVi": "Marcus Aurelius, Meditations, Book VIII"
+   "vi": "Buông được một điều, tay bạn lại trống để đón điều mới.",
+   "en": "Let one thing go, and your hands are free for something new.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q007",
    "topic": "Biết ơn",
-   "vi": "Cái đủ của người biết đủ là cái đủ lâu bền.",
-   "en": "Therefore the sufficiency of contentment is an enduring and unchanging sufficiency.",
-   "by": "Laozi, Tao Te Ching, chapter 46",
-   "byVi": "Lão Tử, Tao Te Ching, chương 46"
+   "vi": "Ăn quả nhớ kẻ trồng cây.",
+   "en": "When you eat the fruit, remember who planted the tree.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q086",
@@ -101,10 +101,10 @@
   {
    "id": "Q200",
    "topic": "Vui sống",
-   "vi": "Hãy vui như hoa và như ong.",
-   "en": "Be in your pleasures like the flowers and the bees.",
-   "by": "Kahlil Gibran, The Prophet, On Pleasure",
-   "byVi": "Kahlil Gibran, The Prophet, On Pleasure"
+   "vi": "Bạn xứng đáng với những điều tốt đẹp, kể cả khi bạn quên mất điều đó.",
+   "en": "You deserve good things, even on the days you forget it.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q170",
@@ -149,10 +149,10 @@
   {
    "id": "Q138",
    "topic": "Tình bạn",
-   "vi": "Nhà tôi có ba chiếc ghế: một cho riêng mình, hai cho tình bạn, ba cho mọi người.",
-   "en": "I had three chairs in my house; one for solitude, two for friendship, three for society.",
-   "by": "Henry David Thoreau, Walden, Visitors",
-   "byVi": "Henry David Thoreau, Walden, Visitors"
+   "vi": "Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao.",
+   "en": "One tree can’t make a mountain. Three together stand tall as one.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q076",
@@ -205,10 +205,10 @@
   {
    "id": "Q186",
    "topic": "Vui sống",
-   "vi": "Một nụ cười lướt qua mọi người như vệt nắng.",
-   "en": "A quick, bright smile went round like a streak of sunshine.",
-   "by": "Louisa May Alcott, Little Women, I: Playing Pilgrims",
-   "byVi": "Louisa May Alcott, Little Women, I: Playing Pilgrims"
+   "vi": "Cứ cười với hôm nay, hôm nay sẽ cười lại với bạn.",
+   "en": "Smile at today, and today will smile back.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q161",
@@ -277,10 +277,10 @@
   {
    "id": "Q123",
    "topic": "Thiên nhiên",
-   "vi": "Nắng lên rồi, nắng lên rồi.",
-   "en": "The sun is shining—the sun is shining.",
-   "by": "Frances Hodgson Burnett, The Secret Garden, XXIII: Magic",
-   "byVi": "Frances Hodgson Burnett, The Secret Garden, XXIII: Magic"
+   "vi": "Ngày nhiều mây, hoa hướng dương vẫn đứng thẳng đợi nắng.",
+   "en": "On cloudy days, the sunflower still stands tall and waits for the sun.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q178",
@@ -301,10 +301,10 @@
   {
    "id": "Q124",
    "topic": "Thiên nhiên",
-   "vi": "Hoa đang lớn, rễ đang cựa mình.",
-   "en": "The flowers are growing—the roots are stirring.",
-   "by": "Frances Hodgson Burnett, The Secret Garden, XXIII: Magic",
-   "byVi": "Frances Hodgson Burnett, The Secret Garden, XXIII: Magic"
+   "vi": "Trước ngày nở hoa, cây đã âm thầm bén rễ rất lâu.",
+   "en": "Long before the bloom, the roots were quietly growing.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q034",
@@ -317,10 +317,10 @@
   {
    "id": "Q176",
    "topic": "Vui sống",
-   "vi": "Thiên nhiên không thích người quá tính toán.",
-   "en": "Nature hates calculators.",
-   "by": "Ralph Waldo Emerson, Essays, Experience",
-   "byVi": "Ralph Waldo Emerson, Essays, Experience"
+   "vi": "Bạn không cần hoàn hảo để xứng đáng được yêu thương.",
+   "en": "You don’t have to be perfect to deserve love.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q156",
@@ -333,18 +333,18 @@
   {
    "id": "Q052",
    "topic": "Bắt đầu",
-   "vi": "Lời khuyên của tôi: việc hôm nay làm được thì đừng để ngày mai.",
-   "en": "My advice is, never do tomorrow what you can do today.",
-   "by": "Charles Dickens, David Copperfield, XII: Liking Life on My Own Account No Better, I Form a Great Resolution",
-   "byVi": "Charles Dickens, David Copperfield, XII: Liking Life on My Own Account No Better, I Form a Great Resolution"
+   "vi": "Bạn của ngày mai sẽ cảm ơn vì hôm nay bạn đã thử.",
+   "en": "Tomorrow’s you will be grateful that you tried today.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q095",
    "topic": "Hy vọng",
-   "vi": "Hôm qua là ký ức của hôm nay, ngày mai là giấc mơ của hôm nay.",
-   "en": "And knows that yesterday is but today’s memory and tomorrow is today’s dream.",
-   "by": "Kahlil Gibran, The Prophet, On Time",
-   "byVi": "Kahlil Gibran, The Prophet, On Time"
+   "vi": "Có những hạt mầm nằm im rất lâu. Im lặng đâu phải là dừng lại.",
+   "en": "Some seeds lie quiet for a long time. Quiet isn’t the same as stopped.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q133",
@@ -365,10 +365,10 @@
   {
    "id": "Q151",
    "topic": "Tử tế",
-   "vi": "Cả thế gian đều mến người đang yêu.",
-   "en": "All mankind love a lover.",
-   "by": "Ralph Waldo Emerson, Essays, Love",
-   "byVi": "Ralph Waldo Emerson, Essays, Love"
+   "vi": "Lá lành đùm lá rách.",
+   "en": "The whole leaves shelter the torn ones.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q060",
@@ -381,10 +381,10 @@
   {
    "id": "Q090",
    "topic": "Hy vọng",
-   "vi": "Chắc chắn trên đời có rất nhiều phép màu.",
-   "en": "Of course there must be lots of Magic in the world.",
-   "by": "Frances Hodgson Burnett, The Secret Garden, XXIII: Magic",
-   "byVi": "Frances Hodgson Burnett, The Secret Garden, XXIII: Magic"
+   "vi": "Sẽ có ngày bạn nói: may mà hồi đó mình không bỏ cuộc.",
+   "en": "One day you’ll say, “I’m so glad I didn’t give up back then.”",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q190",
@@ -405,18 +405,18 @@
   {
    "id": "Q141",
    "topic": "Tình bạn",
-   "vi": "Khi ấy tình bạn sẽ là điều đẹp nhất trên đời.",
-   "en": "Then friendship would be the most beautiful thing in the world.",
-   "by": "L. M. Montgomery, Anne of Avonlea, XV: The Beginning of Vacation",
-   "byVi": "L. M. Montgomery, Anne of Avonlea, XV: The Beginning of Vacation"
+   "vi": "Có những người bạn lâu lắm mới gặp, mà vẫn thân như mới hôm qua.",
+   "en": "Some friends you rarely see, and it still feels like yesterday.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q167",
    "topic": "Tử tế",
-   "vi": "Vận may mở rộng bàn tay và cả trái tim.",
-   "en": "Good fortune opens the hand as well as the heart wonderfully.",
-   "by": "Charlotte Brontë, Jane Eyre, XXXIV",
-   "byVi": "Charlotte Brontë, Jane Eyre, XXXIV"
+   "vi": "Thắp nến cho người khác, nến của bạn vẫn sáng.",
+   "en": "A candle loses nothing by lighting another.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q135",
@@ -429,10 +429,10 @@
   {
    "id": "Q027",
    "topic": "Bình yên",
-   "vi": "Điều tốt lành nhất giống như nước.",
-   "en": "The highest excellence is like (that of) water.",
-   "by": "Laozi, Tao Te Ching, chapter 8",
-   "byVi": "Lão Tử, Tao Te Ching, chương 8"
+   "vi": "Bạn được phép nghỉ mà không cần xin lỗi ai.",
+   "en": "You’re allowed to rest without apologizing to anyone.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q121",
@@ -453,34 +453,34 @@
   {
    "id": "Q118",
    "topic": "Thiên nhiên",
-   "vi": "Hoa chỉ là lá có màu, quả chỉ là lá đã chín.",
-   "en": "Flowers are but colored leaves, fruits but ripe ones.",
-   "by": "Henry David Thoreau, Essays, Autumnal Tints",
-   "byVi": "Henry David Thoreau, Essays, Autumnal Tints"
+   "vi": "Cành khô vẫn đang giấu chồi non. Bạn cũng đang giấu một mùa xuân.",
+   "en": "Bare branches are hiding buds. You’re hiding a spring too.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q197",
    "topic": "Vui sống",
-   "vi": "No bụng rồi thấy mình và cả thế giới dễ thương làm sao!",
-   "en": "How good one feels when one is full—how satisfied with ourselves and with the world!",
-   "by": "Jerome K. Jerome, Three Men in a Boat, X",
-   "byVi": "Jerome K. Jerome, Three Men in a Boat, X"
+   "vi": "Có những hôm, một bữa ngon và một giấc ngủ sâu đã là chiến thắng.",
+   "en": "Some days, a good meal and a deep sleep are a victory.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q078",
    "topic": "Hy vọng",
-   "vi": "Thuyền đừng dựa vào một chiếc neo nhỏ, đời đừng dựa vào chỉ một hy vọng.",
-   "en": "Neither should a ship rely on one small anchor, nor should life rest on a single hope.",
-   "by": "Epictetus, Fragments",
-   "byVi": "Epictetus, Fragments"
+   "vi": "Sau cơn mưa trời lại sáng.",
+   "en": "After the rain, the sky clears again.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q099",
    "topic": "Hy vọng",
-   "vi": "Ngay cả với tôi, đời cũng có những tia nắng.",
-   "en": "Even for me life had its gleams of sunshine.",
-   "by": "Charlotte Brontë, Jane Eyre, IV",
-   "byVi": "Charlotte Brontë, Jane Eyre, IV"
+   "vi": "Một ngày tồi tệ không phải là một cuộc đời tồi tệ.",
+   "en": "A bad day is not a bad life.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q010",
@@ -525,10 +525,10 @@
   {
    "id": "Q103",
    "topic": "Kiên nhẫn",
-   "vi": "Việc gì cũng có hai tay cầm.",
-   "en": "Everything has two handles.",
-   "by": "Epictetus, The Enchiridion, section 43",
-   "byVi": "Epictetus, The Enchiridion, mục 43"
+   "vi": "Có công mài sắt, có ngày nên kim.",
+   "en": "Keep grinding the iron, and one day it becomes a needle.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q059",
@@ -581,18 +581,18 @@
   {
    "id": "Q129",
    "topic": "Thiên nhiên",
-   "vi": "Đẹp quá, lạ quá, mới quá!",
-   "en": "So beautiful and strange and new!",
-   "by": "Kenneth Grahame, The Wind in the Willows, VII: The Piper at the Gates of Dawn",
-   "byVi": "Kenneth Grahame, The Wind in the Willows, VII: The Piper at the Gates of Dawn"
+   "vi": "Sen vươn lên từ bùn mà vẫn thơm. Bạn cũng vươn lên được.",
+   "en": "The lotus rises from the mud and still smells sweet. You can rise too.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q048",
    "topic": "Bắt đầu",
-   "vi": "Mọi thứ đều lớn hơn rất nhiều so với lúc khởi đầu.",
-   "en": "All things greatly outgrow their beginnings.",
-   "by": "Seneca, Dialogues, On Benefits",
-   "byVi": "Seneca, Dialogues, On Benefits"
+   "vi": "Thua keo này, bày keo khác.",
+   "en": "Lose this round, set up the next one.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q091",
@@ -619,18 +619,18 @@
   {
    "id": "Q006",
    "topic": "Biết ơn",
-   "vi": "Người biết đủ thì chẳng phải ngại điều gì.",
-   "en": "Who is content Needs fear no shame.",
-   "by": "Laozi, Tao Te Ching, chapter 44",
-   "byVi": "Lão Tử, Tao Te Ching, chương 44"
+   "vi": "Có những điều hôm nay bạn thấy bình thường, từng là điều bạn ước ao.",
+   "en": "Some things that feel ordinary today were once what you wished for.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q143",
    "topic": "Tình bạn",
-   "vi": "Bạn là lời đáp cho điều bạn cần.",
-   "en": "Your friend is your needs answered.",
-   "by": "Kahlil Gibran, The Prophet, On Friendship",
-   "byVi": "Kahlil Gibran, The Prophet, On Friendship"
+   "vi": "Người bạn thật lòng sẽ ngồi cạnh bạn, cả những ngày bạn chẳng nói gì.",
+   "en": "A real friend sits beside you, even on days you have nothing to say.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q054",
@@ -651,10 +651,10 @@
   {
    "id": "Q083",
    "topic": "Hy vọng",
-   "vi": "Một năm bắt đầu với hy vọng trẻ trung hơn bao giờ hết!",
-   "en": "The year beginning with younger hope than ever!",
-   "by": "Henry David Thoreau, Walden, Spring",
-   "byVi": "Henry David Thoreau, Walden, Spring"
+   "vi": "Điều đẹp nhất đời bạn có thể còn chưa xảy ra.",
+   "en": "The best part of your life may not have happened yet.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q005",
@@ -675,10 +675,10 @@
   {
    "id": "Q109",
    "topic": "Thiên nhiên",
-   "vi": "Đất yêu cơn mưa rào.",
-   "en": "The earth loves the shower.",
-   "by": "Marcus Aurelius, Meditations, Book X",
-   "byVi": "Marcus Aurelius, Meditations, Book X"
+   "vi": "Cây nào cũng từng run trong gió trước khi đứng vững.",
+   "en": "Every tree trembled in the wind before it stood firm.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "K003",
@@ -705,10 +705,10 @@
   {
    "id": "Q116",
    "topic": "Thiên nhiên",
-   "vi": "Ta cần liều thuốc bổ của thiên nhiên hoang dã.",
-   "en": "We need the tonic of wildness.",
-   "by": "Henry David Thoreau, Walden, Spring",
-   "byVi": "Henry David Thoreau, Walden, Spring"
+   "vi": "Khi thấy lòng chật, hãy ngước nhìn trời rộng một chút.",
+   "en": "When your heart feels crowded, look up. The sky has room.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q100",
@@ -721,10 +721,10 @@
   {
    "id": "Q199",
    "topic": "Vui sống",
-   "vi": "Tôi thích công việc: nó cuốn hút đến mức tôi ngồi ngắm được hàng giờ.",
-   "en": "I like work: it fascinates me. I can sit and look at it for hours.",
-   "by": "Jerome K. Jerome, Three Men in a Boat, XV",
-   "byVi": "Jerome K. Jerome, Three Men in a Boat, XV"
+   "vi": "Mỗi ngày nhặt một niềm vui nhỏ, rồi bạn sẽ có cả một hũ đầy.",
+   "en": "Pick up one small joy a day, and soon the jar is full.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q011",
@@ -745,18 +745,18 @@
   {
    "id": "Q189",
    "topic": "Vui sống",
-   "vi": "Chỉ đơn giản là nghịch ngợm trên thuyền.",
-   "en": "Simply messing about in boats.",
-   "by": "Kenneth Grahame, The Wind in the Willows, I: The River Bank",
-   "byVi": "Kenneth Grahame, The Wind in the Willows, I: The River Bank"
+   "vi": "Thỉnh thoảng, hãy cho đứa trẻ trong mình ra ngoài chơi.",
+   "en": "Now and then, let the child in you go out and play.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q195",
    "topic": "Vui sống",
-   "vi": "Cái đẹp nằm trong mắt người nhìn.",
-   "en": "Beauty is in the eye of the gazer.",
-   "by": "Charlotte Brontë, Jane Eyre, XVII",
-   "byVi": "Charlotte Brontë, Jane Eyre, XVII"
+   "vi": "Khi thôi so sánh, bạn sẽ thấy mình đã đi xa thế nào.",
+   "en": "Stop comparing, and you’ll see how far you’ve come.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q087",
@@ -777,26 +777,26 @@
   {
    "id": "Q198",
    "topic": "Vui sống",
-   "vi": "Chúng ta yêu ánh sáng và sự sống.",
-   "en": "We love light and life.",
-   "by": "Jerome K. Jerome, Three Men in a Boat, VI",
-   "byVi": "Jerome K. Jerome, Three Men in a Boat, VI"
+   "vi": "Mỗi sáng thức dậy, đời lại trao bạn một trang giấy mới.",
+   "en": "Every morning, life hands you a clean page.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q179",
    "topic": "Vui sống",
-   "vi": "Thật tuyệt khi điều mình tưởng tượng thành sự thật, nhỉ?",
-   "en": "It’s delightful when your imaginations come true, isn’t it?",
-   "by": "L. M. Montgomery, Anne of Green Gables, II: Matthew Cuthbert Is Surprised",
-   "byVi": "L. M. Montgomery, Anne of Green Gables, II: Matthew Cuthbert Is Surprised"
+   "vi": "Hôm nay, hãy tự hào vì một điều nhỏ mình đã làm được.",
+   "en": "Today, be proud of one small thing you did.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q081",
    "topic": "Hy vọng",
-   "vi": "Mặt trời cũng chỉ là một ngôi sao ban mai.",
-   "en": "The sun is but a morning star.",
-   "by": "Henry David Thoreau, Walden, Conclusion",
-   "byVi": "Henry David Thoreau, Walden, Conclusion"
+   "vi": "Sông có khúc, người có lúc.",
+   "en": "Rivers have their bends, and people have their seasons.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q056",
@@ -809,18 +809,18 @@
   {
    "id": "Q113",
    "topic": "Thiên nhiên",
-   "vi": "Chú chim sẻ đầu tiên của mùa xuân!",
-   "en": "The first sparrow of spring!",
-   "by": "Henry David Thoreau, Walden, Spring",
-   "byVi": "Henry David Thoreau, Walden, Spring"
+   "vi": "Mùa đông nào rồi cũng nhường chỗ cho mùa xuân.",
+   "en": "Every winter gives way to spring.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q117",
    "topic": "Thiên nhiên",
-   "vi": "Thiên nhiên thì chẳng bao giờ là đủ.",
-   "en": "We can never have enough of nature.",
-   "by": "Henry David Thoreau, Walden, Spring",
-   "byVi": "Henry David Thoreau, Walden, Spring"
+   "vi": "Phải có cả mưa lẫn nắng mới thành cầu vồng.",
+   "en": "It takes both rain and sun to make a rainbow.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q029",
@@ -849,10 +849,10 @@
   {
    "id": "Q101",
    "topic": "Hy vọng",
-   "vi": "Sự trẻ trung và tươi vui của buổi sáng có sức mạnh thật lớn.",
-   "en": "The youth and cheerfulness of morning are in happy analogy, and of powerful operation.",
-   "by": "Jane Austen, Emma, XVI",
-   "byVi": "Jane Austen, Emma, XVI"
+   "vi": "Mặt trời chưa từng lỡ hẹn với buổi sáng nào. Bạn cứ đợi nhé.",
+   "en": "The sun has never missed a morning. Hold on.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q055",
@@ -865,10 +865,10 @@
   {
    "id": "Q035",
    "topic": "Bình yên",
-   "vi": "Bình yên lúc nào cũng đẹp.",
-   "en": "Peace is always beautiful.",
-   "by": "Walt Whitman, Leaves of Grass, The Sleepers",
-   "byVi": "Walt Whitman, Leaves of Grass, The Sleepers"
+   "vi": "Hãy dịu dàng với mình, như cách bạn vẫn dịu dàng với người mình thương.",
+   "en": "Be as gentle with yourself as you are with the people you love.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "K004",
@@ -911,18 +911,18 @@
   {
    "id": "Q110",
    "topic": "Thiên nhiên",
-   "vi": "Hoa và trái lúc nào cũng là món quà hợp.",
-   "en": "Flowers and fruits are always fit presents.",
-   "by": "Ralph Waldo Emerson, Essays, Gifts",
-   "byVi": "Ralph Waldo Emerson, Essays, Gifts"
+   "vi": "Hoa nở không cần ai vỗ tay. Bạn cũng cứ rực rỡ theo cách của mình.",
+   "en": "Flowers bloom without applause. Shine in your own way too.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q049",
    "topic": "Bắt đầu",
-   "vi": "Thật ra đây mới chỉ là đoạn cuối của phần mở đầu.",
-   "en": "Whereas it is just the end of the beginning.",
-   "by": "L. M. Montgomery, Anne of the Island, IV: April’s Lady",
-   "byVi": "L. M. Montgomery, Anne of the Island, IV: April’s Lady"
+   "vi": "Vụng một chút cũng được. Ai giỏi cũng từng có ngày đầu tiên.",
+   "en": "A little clumsy is fine. Everyone who’s good at this once had a first day.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q159",
@@ -967,10 +967,10 @@
   {
    "id": "Q153",
    "topic": "Tử tế",
-   "vi": "Trong một sáng xuân dễ chịu, mọi lỗi lầm đều được tha thứ.",
-   "en": "In a pleasant spring morning all men’s sins are forgiven.",
-   "by": "Henry David Thoreau, Walden, Spring",
-   "byVi": "Henry David Thoreau, Walden, Spring"
+   "vi": "Một câu hỏi thăm nhỏ có khi cứu cả ngày dài của ai đó.",
+   "en": "A small “How are you?” can rescue someone’s whole day.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q114",
@@ -999,10 +999,10 @@
   {
    "id": "Q039",
    "topic": "Bình yên",
-   "vi": "Vậy mà màn đêm lại đầy an ủi và sức mạnh.",
-   "en": "And yet it seems so full of comfort and of strength, the night.",
-   "by": "Jerome K. Jerome, Three Men in a Boat, X",
-   "byVi": "Jerome K. Jerome, Three Men in a Boat, X"
+   "vi": "Đêm dài mấy rồi cũng sáng. Bạn đã đi qua bao đêm như thế rồi.",
+   "en": "Every long night has ended in morning. You’ve already made it through so many.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q004",
@@ -1031,10 +1031,10 @@
   {
    "id": "Q088",
    "topic": "Hy vọng",
-   "vi": "Có ước mơ thật là thích.",
-   "en": "Oh, it’s delightful to have ambitions.",
-   "by": "L. M. Montgomery, Anne of Green Gables, XXXIV: A Queen’s Girl",
-   "byVi": "L. M. Montgomery, Anne of Green Gables, XXXIV: A Queen’s Girl"
+   "vi": "Một cánh cửa khép lại, không có nghĩa là nhà hết cửa.",
+   "en": "One closed door doesn’t mean the house has no others.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q166",
@@ -1071,34 +1071,34 @@
   {
    "id": "Q155",
    "topic": "Tử tế",
-   "vi": "Ánh mặt trời cũng chỉ là chiếc bóng của tình thương.",
-   "en": "The light of the sun is but the shadow of love.",
-   "by": "Henry David Thoreau, Essays, Paradise (to Be) Regained",
-   "byVi": "Henry David Thoreau, Essays, Paradise (to Be) Regained"
+   "vi": "Một miếng khi đói bằng một gói khi no.",
+   "en": "A bite when you’re hungry is worth a feast when you’re full.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q111",
    "topic": "Thiên nhiên",
-   "vi": "Ánh sáng dịu trong rừng như một buổi sáng không bao giờ tắt.",
-   "en": "The tempered light of the woods is like a perpetual morning, and is stimulating and heroic.",
-   "by": "Ralph Waldo Emerson, Essays, Nature",
-   "byVi": "Ralph Waldo Emerson, Essays, Nature"
+   "vi": "Không cánh rừng nào lớn trong một đêm. Bạn cũng vậy.",
+   "en": "No forest grows overnight. Neither do you.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q173",
    "topic": "Vui sống",
-   "vi": "Hãy tự hỏi: mình muốn giàu hay muốn vui?",
-   "en": "Examine yourself whether you wish to be rich or to be happy.",
-   "by": "Epictetus, Fragments",
-   "byVi": "Epictetus, Fragments"
+   "vi": "Đừng đợi hết bận mới vui. Vui một chút ngay giữa lúc bận nhé.",
+   "en": "Don’t wait until you’re free to be happy. Take a little joy in the middle of it all.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q075",
    "topic": "Can đảm",
-   "vi": "Ý nghĩ, chỉ ý nghĩ thôi, cũng mạnh như bình điện.",
-   "en": "Thoughts—just mere thoughts—are as powerful as electric batteries.",
-   "by": "Frances Hodgson Burnett, The Secret Garden, XXVII: In the Garden",
-   "byVi": "Frances Hodgson Burnett, The Secret Garden, XXVII: In the Garden"
+   "vi": "Có những ngày, mạnh mẽ chỉ là bạn vẫn bước ra khỏi giường.",
+   "en": "Some days, strength is simply getting out of bed.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q030",
@@ -1111,10 +1111,10 @@
   {
    "id": "Q188",
    "topic": "Vui sống",
-   "vi": "Công việc là điều lành, và ai cũng có phần.",
-   "en": "Work is wholesome, and there is plenty for everyone.",
-   "by": "Louisa May Alcott, Little Women, XI: Experiments",
-   "byVi": "Louisa May Alcott, Little Women, XI: Experiments"
+   "vi": "Làm hết lòng, nghỉ cũng hết lòng. Cả hai đều đáng quý.",
+   "en": "Work with all your heart, and rest with all your heart. Both matter.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q038",
@@ -1151,10 +1151,10 @@
   {
    "id": "Q019",
    "topic": "Bình yên",
-   "vi": "Hãy nhìn vào bên trong.",
-   "en": "Look within.",
-   "by": "Marcus Aurelius, Meditations, Book VII",
-   "byVi": "Marcus Aurelius, Meditations, Book VII"
+   "vi": "Hôm nay chưa ổn cũng không sao. Bạn còn cả ngày mai để thử lại.",
+   "en": "It’s okay not to be okay today. You have all of tomorrow to try again.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q158",
@@ -1191,18 +1191,18 @@
   {
    "id": "Q182",
    "topic": "Vui sống",
-   "vi": "Tiên tốt bụng luôn ở nơi có nắng.",
-   "en": "The good fairies always dwell in the sunshiny places.",
-   "by": "L. M. Montgomery, Anne of Avonlea, XIII: A Golden Picnic",
-   "byVi": "L. M. Montgomery, Anne of Avonlea, XIII: A Golden Picnic"
+   "vi": "Thế giới này cần bạn, đúng như bạn đang là.",
+   "en": "The world needs you, exactly as you are.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q191",
    "topic": "Vui sống",
-   "vi": "Với tôi, tất cả đều đẹp.",
-   "en": "All seems beautiful to me.",
-   "by": "Walt Whitman, Leaves of Grass, Song of the Open Road",
-   "byVi": "Walt Whitman, Leaves of Grass, Song of the Open Road"
+   "vi": "Có những ngày bình thường, sau này nhớ lại mới biết là ngày hạnh phúc.",
+   "en": "Some ordinary days turn out, looking back, to be the happy ones.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q185",
@@ -1223,10 +1223,10 @@
   {
    "id": "Q008",
    "topic": "Biết ơn",
-   "vi": "Thay vì hót như chim, tôi lặng lẽ mỉm cười với vận may không dứt của mình.",
-   "en": "Instead of singing like the birds, I silently smiled at my incessant good fortune.",
-   "by": "Henry David Thoreau, Walden, Sounds",
-   "byVi": "Henry David Thoreau, Walden, Sounds"
+   "vi": "Cảm ơn mình của những ngày khó nhất, vì đã không buông tay.",
+   "en": "Thank you to the me of the hardest days, for not letting go.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q080",
@@ -1255,10 +1255,10 @@
   {
    "id": "Q115",
    "topic": "Thiên nhiên",
-   "vi": "Mặt hồ là nét đẹp và biểu cảm nhất của phong cảnh.",
-   "en": "A lake is the landscape’s most beautiful and expressive feature.",
-   "by": "Henry David Thoreau, Walden, The Ponds",
-   "byVi": "Henry David Thoreau, Walden, The Ponds"
+   "vi": "Trăng khuyết vẫn là trăng. Bạn chưa trọn vẹn vẫn đáng yêu.",
+   "en": "A crescent is still the moon. You’re lovable even when you don’t feel whole.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q053",
@@ -1287,18 +1287,18 @@
   {
    "id": "Q163",
    "topic": "Tử tế",
-   "vi": "Bạn tốt đẹp khi gắng cho đi một phần mình.",
-   "en": "You are good when you strive to give of yourself.",
-   "by": "Kahlil Gibran, The Prophet, On Good and Evil",
-   "byVi": "Kahlil Gibran, The Prophet, On Good and Evil"
+   "vi": "Bạn có thể là lý do khiến ai đó mỉm cười hôm nay.",
+   "en": "You could be the reason someone smiles today.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q127",
    "topic": "Thiên nhiên",
-   "vi": "Là nắng chiếu lên mưa, và mưa rơi trên nắng.",
-   "en": "It is the sun shining on the rain and the rain falling on the sunshine.",
-   "by": "Frances Hodgson Burnett, The Secret Garden, XIII: “I Am Colin”",
-   "byVi": "Frances Hodgson Burnett, The Secret Garden, XIII: “I Am Colin”"
+   "vi": "Sóng lùi lại rồi mới dâng lên. Bạn lùi một bước cũng không sao.",
+   "en": "Waves pull back before they rise. It’s okay to take a step back.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q144",
@@ -1311,10 +1311,10 @@
   {
    "id": "Q064",
    "topic": "Can đảm",
-   "vi": "Tôi thích những từ mạnh mẽ và có nghĩa.",
-   "en": "I like good strong words, that mean something.",
-   "by": "Louisa May Alcott, Little Women, IV: Burdens",
-   "byVi": "Louisa May Alcott, Little Women, IV: Burdens"
+   "vi": "Bạn đã vượt qua một trăm phần trăm những ngày tệ nhất của mình.",
+   "en": "You’ve made it through one hundred percent of your worst days.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q112",
@@ -1335,10 +1335,10 @@
   {
    "id": "Q106",
    "topic": "Kiên nhẫn",
-   "vi": "Mềm thắng cứng, yếu thắng mạnh.",
-   "en": "The soft overcomes the hard; and the weak the strong.",
-   "by": "Laozi, Tao Te Ching, chapter 36",
-   "byVi": "Lão Tử, Tao Te Ching, chương 36"
+   "vi": "Nước chảy đá mòn.",
+   "en": "Flowing water wears away stone.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q146",
@@ -1431,42 +1431,42 @@
   {
    "id": "Q071",
    "topic": "Can đảm",
-   "vi": "Hãy giữ lòng vững vàng.",
-   "en": "Keep a good heart.",
-   "by": "Charles Dickens, David Copperfield, XXVI: I Fall Into Captivity",
-   "byVi": "Charles Dickens, David Copperfield, XXVI: I Fall Into Captivity"
+   "vi": "Ngã bảy lần, đứng dậy tám lần.",
+   "en": "Fall seven times, get up eight.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q026",
    "topic": "Bình yên",
-   "vi": "Cứ để mọi thứ chuyển động, sự yên tĩnh sẽ dần đến.",
-   "en": "Let movement go on, and the condition of rest will gradually arise.",
-   "by": "Laozi, Tao Te Ching, chapter 15",
-   "byVi": "Lão Tử, Tao Te Ching, chương 15"
+   "vi": "Nước đục để yên rồi sẽ trong. Lòng người cũng vậy.",
+   "en": "Leave muddy water still and it clears. So does the heart.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q062",
    "topic": "Can đảm",
-   "vi": "Trêu khó khăn một chút, rồi vượt qua nó.",
-   "en": "Make a jest of your difficulties but overcome them.",
-   "by": "L. M. Montgomery, Anne of the Island, XXXVII: Full-Fledged B.A.’s",
-   "byVi": "L. M. Montgomery, Anne of the Island, XXXVII: Full-Fledged B.A.’s"
+   "vi": "Chớ thấy sóng cả mà ngã tay chèo.",
+   "en": "Don’t let go of the oar just because the waves are high.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q126",
    "topic": "Thiên nhiên",
-   "vi": "Để gieo hạt, để cây lớn lên, để thấy chúng sống dậy.",
-   "en": "To plant seeds in—to make things grow—to see them come alive.",
-   "by": "Frances Hodgson Burnett, The Secret Garden, XII: “Might I Have a Bit of Earth?”",
-   "byVi": "Frances Hodgson Burnett, The Secret Garden, XII: “Might I Have a Bit of Earth?”"
+   "vi": "Hạt mầm bé vậy mà đẩy được cả lớp đất. Đừng coi thường sức mình.",
+   "en": "A tiny seed can push through the earth. Don’t underestimate your strength.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q032",
    "topic": "Bình yên",
-   "vi": "Thời gian chỉ là dòng suối tôi ngồi câu cá.",
-   "en": "Time is but the stream I go a-fishing in.",
-   "by": "Henry David Thoreau, Walden, Where I Lived, and What I Lived For",
-   "byVi": "Henry David Thoreau, Walden, Where I Lived, and What I Lived For"
+   "vi": "Có thể không ai thấy bạn đã cố thế nào, nhưng bạn biết. Thế là đáng tự hào rồi.",
+   "en": "Others may not see how hard you tried, but you know. That’s worth being proud of.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q149",
@@ -1541,10 +1541,10 @@
   {
    "id": "Q194",
    "topic": "Vui sống",
-   "vi": "Tôi nhẹ như một chiếc lông vũ.",
-   "en": "I am as light as a feather.",
-   "by": "Charles Dickens, A Christmas Carol, Stave V: The End of It",
-   "byVi": "Charles Dickens, A Christmas Carol, Stave V: The End of It"
+   "vi": "Hãy sống sao để khi kể lại, mắt mình vẫn sáng lên.",
+   "en": "Live so that your eyes light up when you tell the story.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q196",
@@ -1557,10 +1557,10 @@
   {
    "id": "Q171",
    "topic": "Vui sống",
-   "vi": "Điều thật sự đẹp thì không cần thêm gì nữa.",
-   "en": "That which is really beautiful has no need of anything.",
-   "by": "Marcus Aurelius, Meditations, Book IV",
-   "byVi": "Marcus Aurelius, Meditations, Book IV"
+   "vi": "Một nụ cười bằng mười thang thuốc bổ.",
+   "en": "One smile is worth ten doses of medicine.",
+   "by": "Collected",
+   "byVi": "Sưu tầm"
   },
   {
    "id": "Q014",
