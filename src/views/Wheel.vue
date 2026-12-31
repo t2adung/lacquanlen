@@ -2,15 +2,15 @@
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { store, useSeed, reward } from '../store.js'; import { tasks } from '../services/config.js'; import { RULES } from '../services/economy.js'; import { canSwap, endTurn, isOpen, keepKnown, newTurn, swap } from '../services/wheel.js';
-import TopBar from '../components/TopBar.vue'; import Seed from '../components/Seed.vue';
+import TopBar from '../components/TopBar.vue'; import Seed from '../components/Seed.vue'; import Sheet from '../components/Sheet.vue';
 const { t } = useI18n();
-const angle = ref(0), dur = ref(0), spinning = ref(false), ended = ref(''), got = ref(-1), doneBtn = ref(null); // ended: the challenge finished on this screen
+const angle = ref(0), dur = ref(0), spinning = ref(false), ended = ref(''), got = ref(-1), doneBtn = ref(null), help = ref(false); // ended: the challenge finished on this screen
 let timer = 0, swappedAt = -800, spunAt = -800; // performance.now(), so changing the clock does no harm
 const ids = computed(() => tasks().map((x) => x.id));
 watch([ids, () => store.turn], () => keepKnown(store, ids.value), { immediate: true });
 // The turn lives in the store, so a reload or another tab shows the same challenge.
 const phase = computed(() => (spinning.value ? 'spin' : isOpen(store.turn) ? 'open' : ended.value && ended.value === store.turn.id ? 'done' : 'idle'));
-const task = computed(() => tasks().find((x) => x.id === store.turn.id)?.words || ['', '']);
+const found = computed(() => tasks().find((x) => x.id === store.turn.id)), task = computed(() => found.value?.words || ['', '']), steps = computed(() => (phase.value === 'open' && found.value?.how) || []);
 const say = computed(() => ({ idle: [t('secret', { n: tasks().length }), t('spinAsk'), t('spinHint')], spin: [t('spinning'), t('suspense'), ''], open: [t('challenge'), task.value[0], task.value[1]], done: [t('challenge'), task.value[0], t(got.value ? 'earned2' : 'doneToday')] })[phase.value]);
 function spin() {
   if (spinning.value || performance.now() - spunAt < 800 || !useSeed(RULES.spinCost, 'spin')) return; // with reduced motion there is no spin to wait for, so a double press would pay twice
@@ -33,9 +33,11 @@ onUnmounted(() => clearTimeout(timer));
         <div class="say big">
           <div class="turnrow" :class="{ tall: phase === 'open' }"><span aria-live="polite">{{ say[0] }}</span><button v-if="phase === 'open' && canSwap(store.turn)" class="link" @click="change">{{ $t('swap') }}</button></div>
           <div class="turntext" aria-live="polite" aria-atomic="true"><div :key="phase + (phase === 'open' ? store.turn.id : '')" :class="{ reveal: phase === 'open' }"><strong>{{ say[1] }}</strong><p>{{ say[2] }}</p></div></div>
+          <button v-if="steps.length" class="link" type="button" @click="help = true">{{ $t('howTo') }}</button>
         </div>
         <div class="pair flex"><button v-if="phase === 'open'" ref="doneBtn" class="soft" @click="finish" @keydown="$event.repeat && $event.preventDefault()">{{ $t('didIt') }} <small>+{{ $n(RULES.challengeReward) }}</small><Seed /></button><button class="pri" data-main :disabled="phase === 'spin'" @click="spin">{{ $t('spin') }} <small>−{{ $n(RULES.spinCost) }}</small><Seed /></button></div>
       </div>
     </div>
+    <Sheet v-if="help && steps.length" center :label="$t('howTo')" @close="help = false"><h2>{{ task[0] }}</h2><ol class="steps"><li v-for="s in steps" :key="s">{{ s }}</li></ol><div class="stack"><button class="pri" type="button" @click="help = false">{{ $t('gotIt') }}</button></div></Sheet>
   </div>
 </template>

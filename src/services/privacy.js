@@ -1,2 +1,2 @@
 // Which parts of `lists.privacy` are true for this build, in reading order. social: friends can be turned on here; captcha: turning them on asks Cloudflare.
-export const sections = ({ social = false, captcha = false, ads = false } = {}) => [social ? 'deviceOn' : 'device', 'unsaved', ...(social ? ['friends', ...(captcha ? ['captcha'] : [])] : []), 'server', ads ? 'adsOn' : 'ads', 'alerts', 'sharing', social ? 'eraseOn' : 'erase', 'age', 'changes'];
+export const sections = ({ social = false, captcha = false, ads = false } = {}) => [social ? 'deviceOn' : 'device', 'unsaved', 'voice', ...(social ? ['friends', ...(captcha ? ['captcha'] : [])] : []), 'server', ads ? 'adsOn' : 'ads', 'alerts', 'sharing', social ? 'eraseOn' : 'erase', 'age', 'changes'];

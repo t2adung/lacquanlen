@@ -26,6 +26,7 @@ Chưa có: máy chủ, kết bạn thật, quảng cáo thật, app điện tho�
 | Chống spam | Mỗi 60 phút tối đa 10 bông hoa và 10 lần thả hũ. Phím Enter trong ô nhập không trồng, không thả. Bấm dồn dưới 0,8 giây chỉ tính một lần. Đã có trong mã: `hold()` ở `economy.js` |
 | Ngôn ngữ | Mặc định theo trình duyệt: máy tiếng Việt thì vi, còn lại en. Người dùng đổi bằng nút VI/EN, lựa chọn lưu trên máy. Không tự dịch chữ người dùng viết |
 | Địa chỉ | https://lacquanlen.bibeli.net |
+| Nơi đặt web | Vercel (chốt 31/12/2026) |
 | Nội dung | Đã duyệt 30/12/2026. Trích dẫn, hoa, thử thách, luật hạt giống nằm trong `content/noi-dung-duyet.xlsx`; app tải từ API lúc khởi động |
 | Thăm vườn | Chỉ bạn bè. Thấy hoa, không thấy việc đã ghi. Chủ vườn tắt được |
 | Hạt giống | Lần đầu tặng 10, mỗi ngày +5. Trồng −1, quay −1. Hũ +1 (3 lần/ngày), thử thách +2 (3 lần/ngày), quảng cáo +5 (2 lần/ngày) |
@@ -58,10 +59,10 @@ Xong khi: `npm test` đạt; nút chính luôn thấy được ở 360×640 mà 
 
 ## Giai đoạn 2: Đưa lên mạng
 
-- [ ] 2.0 API cấu hình: web và `/api/config` cùng nằm trên Cloudflare Pages (`functions/api/config.js`), đọc `server/config.json`. Bản cho Vercel vẫn còn trong `server/` nếu muốn dùng; gói Vercel Hobby không cho dùng thương mại.
+- [ ] 2.0 API cấu hình: web và `/api/config` cùng nằm trên Vercel (`api/config.js`), đọc `server/config.json`.
 - [ ] 2.1 Repo Git, chạy test và build tự động mỗi pull request.
-- [ ] 2.2 Cloudflare Pages (gói miễn phí dùng được cho mục đích thương mại; Vercel Hobby thì không).
-- [ ] 2.3 Tên miền `lacquanlen.bibeli.net`, trang chính sách riêng tư, trang liên hệ. (Đã xong hai trang riêng tư và liên hệ; còn tên miền, email và tên người vận hành.)
+- [ ] 2.2 Vercel: gộp vào `main` là bản chính thức tự cập nhật. Trước khi chạy quảng cáo (Giai đoạn 5), xem lại gói Hobby có cho dùng thương mại không; không thì lên gói Pro.
+- [ ] 2.3 Tên miền `lacquanlen.bibeli.net`, trang chính sách riêng tư, trang liên hệ. (Đã xong hai trang riêng tư và liên hệ; còn tên miền.)
 - [ ] 2.4 Mời 5–10 người chơi thử, ghi lại chỗ họ bối rối.
 
 Xong khi: người lạ mở link, tự chơi được mà không cần hướng dẫn.
@@ -92,7 +93,7 @@ Xong khi: có test chứng minh một tài khoản không đọc hay sửa đư�
 ## Giai đoạn 5: Quảng cáo thật
 
 - [ ] 5.1 Web: AdSense ở footer (`VITE_ADSENSE_CLIENT`, `VITE_ADSENSE_SLOT`). Cần tên miền thật và được duyệt.
-- [ ] 5.2 App: AdMob, thay hàm `showRewarded()` trong `src/services/ads.js`.
+- [ ] 5.2 App: AdMob, gán hàm thật cho `showRewarded` trong `src/services/ads.js`.
 - [ ] 5.3 Hỏi sự đồng ý về quảng cáo ở châu Âu. Rà lại chính sách tại thời điểm làm.
 - [ ] 5.4 Khai báo độ tuổi từ 14 trên cửa hàng, vì app không hỏi năm sinh.
 
@@ -103,7 +104,7 @@ Xong khi: có test chứng minh một tài khoản không đọc hay sửa đư�
 | Google Play | 25 USD, một lần |
 | Apple Developer | 99 USD/năm, chỉ khi làm iOS |
 | Tên miền | khoảng 10–15 USD/năm (ước tính) |
-| Cloudflare Pages, Supabase | 0 đồng ở gói miễn phí lúc đầu |
+| Vercel, Supabase | 0 đồng ở gói miễn phí lúc đầu; Vercel có thể phải lên gói trả phí khi chạy quảng cáo |
 
 ## Chờ chủ dự án quyết định
 

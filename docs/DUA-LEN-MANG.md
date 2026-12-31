@@ -1,11 +1,10 @@
 # Đưa lên https://lacquanlen.bibeli.net
 
 ## Một lần duy nhất
-1. Cloudflare, Workers & Pages, Create application, Pages, Import an existing Git repository, chọn repo này.
-2. Production branch: `main`. Build command: `npm run build`. Build output directory: `dist`. Bấm Save and Deploy.
-3. Vào project vừa tạo, Custom domains, Set up a custom domain, gõ `lacquanlen.bibeli.net`, Continue, xác nhận bản ghi DNS.
-   - DNS của bibeli.net nằm ở Cloudflare cùng tài khoản: bản ghi được tạo giúp.
-   - DNS nằm nơi khác: tự thêm bản ghi CNAME, tên `lacquanlen`, trỏ tới `<tên-project>.pages.dev`. Phải làm bước Custom domains trước, nếu không khách gặp lỗi 522.
+Dự án Vercel đã nối với repo này. Còn tên miền:
+1. Trên Vercel, mở project `lacquanlen`, Settings, Domains, thêm `lacquanlen.bibeli.net`.
+2. Vercel hiện bản ghi DNS cần thêm. Vào nơi quản lý DNS của `bibeli.net`, thêm bản ghi CNAME, tên `lacquanlen`, trỏ tới đúng địa chỉ Vercel đưa.
+3. Đợi Vercel báo tên miền hợp lệ. Chứng chỉ HTTPS được tạo tự động.
 
 ## Mỗi lần sau
 Gộp pull request vào `main` là bản chính thức tự cập nhật. Mỗi nhánh có link xem thử riêng.
@@ -19,7 +18,7 @@ Làm đủ mục 10 của `docs/specs/3.md` rồi mới đặt `VITE_SUPABASE_UR
 Đã có người bật kết bạn rồi thì đừng gỡ hai biến này: khi đó nút xóa chỉ xóa được trên máy, phần trên máy chủ vẫn còn.
 
 ## Trước khi mở cho người khác
-1. Điền `EMAIL` và `OWNER` trong `src/services/contact.js`.
+1. Gửi thử một thư tới `EMAIL` trong `src/services/contact.js`, xem hộp thư có nhận không.
 2. Đọc và duyệt trang "Quảng cáo và riêng tư" (`lists.privacy` trong `src/i18n/vi.js`, `en.js`). Đây là mô tả cách app chạy, **chưa có người am hiểu pháp luật xem**. Sửa nội dung thì sửa cả `UPDATED` trong `src/services/contact.js`.
-3. Trên Cloudflare: kiểm tra Web Analytics và các tính năng tự chèn mã đang tắt; nếu bật thì đoạn "Khi mở trang" không còn đúng. Xem Cloudflare ghi log gì, giữ bao lâu, và có đặt cookie bảo vệ không.
+3. Trên Vercel: Web Analytics và Speed Insights phải đang tắt; nếu bật thì đoạn "Khi mở trang" không còn đúng. Xem Vercel ghi log gì, giữ bao lâu.
 4. Trước khi bật quảng cáo thật (`VITE_ADSENSE_CLIENT`): viết lại mục quảng cáo.

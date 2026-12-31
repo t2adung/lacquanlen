@@ -3,9 +3,10 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { store, ui, go, linked, newDay, social, toast, today, watchAd } from './store.js';
 import { RULES } from './services/economy.js';
-import { player, finish } from './services/ads.js';
+import { adsenseClient, showRewarded } from './services/ads.js';
+import { cancel, check } from './services/human.js';
 import { notes } from './services/config.js';
-import AdSlot from './components/AdSlot.vue'; import Sheet from './components/Sheet.vue'; import Seed from './components/Seed.vue'; import Icon from './components/Icon.vue'; import NoteCard from './components/NoteCard.vue';
+import AdSlot from './components/AdSlot.vue'; import Sheet from './components/Sheet.vue'; import Seed from './components/Seed.vue'; import Icon from './components/Icon.vue'; import NoteCard from './components/NoteCard.vue'; import HumanCheck from './components/HumanCheck.vue';
 import Home from './views/Home.vue'; import Explore from './views/Explore.vue'; import Garden from './views/Garden.vue'; import Gaze from './views/Gaze.vue'; import Flowers from './views/Flowers.vue'; import Jar from './views/Jar.vue'; import LetGo from './views/LetGo.vue'; import Wheel from './views/Wheel.vue'; import Seeds from './views/Seeds.vue'; import Friends from './views/Friends.vue'; import Me from './views/Me.vue'; import Alerts from './views/Alerts.vue'; import Share from './views/Share.vue'; import Nickname from './views/Nickname.vue'; import Rules from './views/Rules.vue'; import Backup from './views/Backup.vue'; import Privacy from './views/Privacy.vue'; import Contact from './views/Contact.vue';
 const { t } = useI18n();
 const views = { home: Home, explore: Explore, garden: Garden, gaze: Gaze, flowers: Flowers, jar: Jar, 'let-go': LetGo, wheel: Wheel, seeds: Seeds, friends: Friends, me: Me, alerts: Alerts, share: Share, nickname: Nickname, rules: Rules, backup: Backup, privacy: Privacy, contact: Contact, visit: Friends };
@@ -15,6 +16,7 @@ const view = computed(() => (store.ready || open.includes(ui.view) ? ui.view : '
 const form = computed(() => (view.value === 'nickname' ? [store.ready, store.name, store.nick].join('|') : view.value));
 // A new screen starts at its top. If the pressed button is gone, the keyboard and screen readers move to the new title.
 const stage = ref(null);
+watch(view, cancel, { flush: 'sync' }); // the question belongs to the screen that asked it
 watch(view, async () => {
   await nextTick(); stage.value.scrollTop = 0;
   const h = stage.value.querySelector('h1'); if (h && document.activeElement === document.body) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
@@ -22,6 +24,7 @@ watch(view, async () => {
 const tabs = [['home', 'home'], ['explore', 'explore'], ['friends', 'friends'], ['me', 'me']];
 const tab = computed(() => ({ home: 'home', friends: 'friends', visit: 'friends', me: 'me', alerts: 'me', share: 'me', nickname: 'me', rules: 'me', backup: 'me', privacy: 'me', contact: 'me' })[view.value] || 'explore');
 
+const canAd = computed(() => !!showRewarded && store.wallet.ads < RULES.adMax);
 async function adForSeeds() { const n = await watchAd(); ui.out = false; if (n) toast(t('got5')); }
 function notify(kind, body) { try { new Notification(t('brand'), { body, icon: './icon.svg', tag: kind }); } catch { /* not allowed here */ } }
 function tick() {
@@ -42,7 +45,7 @@ onUnmounted(() => { clearInterval(timer); document.removeEventListener('visibili
       <component :is="views[view]" :key="form" />
     </main>
     <template v-if="store.ready && !ui.calm && !['gaze', 'visit'].includes(view)">
-      <AdSlot />
+      <AdSlot v-if="adsenseClient" />
       <nav :aria-label="$t('menu')"><div><button v-for="[id, icon] in tabs" :key="id" :aria-current="tab === id ? 'page' : null" @click="go(id)"><span><Icon :name="icon" /></span>{{ $t(id) }}</button></div></nav>
     </template>
 
@@ -51,18 +54,15 @@ onUnmounted(() => { clearInterval(timer); document.removeEventListener('visibili
       <div class="stack"><button class="pri" @click="ui.gift = false; go('garden')">{{ $t('giftGo') }}</button></div>
     </Sheet>
     <Sheet v-if="ui.out" :label="$t('outTitle')" @close="ui.out = false">
-      <Seed class="big" /><h2>{{ $t('outTitle') }}</h2><p>{{ $t(store.wallet.ads < RULES.adMax || store.wallet.jar < RULES.jarMax ? 'outText' : 'outRest') }}</p>
+      <Seed class="big" /><h2>{{ $t('outTitle') }}</h2><p>{{ $t(canAd || store.wallet.jar < RULES.jarMax ? 'outText' : 'outRest') }}</p>
       <div class="stack">
-        <button v-if="store.wallet.ads < RULES.adMax" class="pri" @click="adForSeeds">{{ $t('outAd') }}</button>
-        <button v-if="store.wallet.jar < RULES.jarMax" class="sec" @click="go('jar')">{{ $t('outJar') }}</button>
+        <button v-if="canAd" class="pri" @click="adForSeeds">{{ $t('outAd') }}</button>
+        <button v-if="store.wallet.jar < RULES.jarMax" :class="canAd ? 'sec' : 'pri'" @click="go('jar')">{{ $t('outJar') }}</button>
         <button class="plain" @click="ui.out = false">{{ $t('tomorrow') }}</button>
       </div>
     </Sheet>
     <NoteCard v-if="ui.note" />
-    <Sheet v-if="player.open" center :label="$t('sampleAd')" @close="finish(player.left <= 0)">
-      <div class="adplay"><small>{{ $t('sampleAd') }}</small><b>{{ player.left > 0 ? player.left : '✓' }}</b><p>{{ $t('sampleText') }}</p></div>
-      <div class="stack"><button class="pri" :disabled="player.left > 0" @click="finish(true)">{{ player.left > 0 ? $t('wait', { n: player.left }, player.left) : $t('claim') }}</button><button v-if="player.left > 0" class="plain" @click="finish(false)">{{ $t('skip') }}</button></div>
-    </Sheet>
+    <HumanCheck v-if="check.open" />
     <div class="toast" role="status"><span v-if="ui.toast">{{ ui.toast }}</span></div>
   </div>
 </template>

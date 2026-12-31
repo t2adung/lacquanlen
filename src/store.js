@@ -7,7 +7,7 @@ const KEY = 'lacquan.v2', OLD = 'lacquan.v1';
 // Friends exist only in a build that knows a server. `social` stays null until the visitor turns friends on (docs/specs/3.md):
 // old: seeds from before, only for this device and already counted in wallet.seeds; ops: seed actions the server has not seen yet; kept: which garden it has.
 export const socialOn = !!(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_KEY);
-const fresh = () => ({ v: 2, lang: choose('', '', navigator.language), ready: false, name: '', nick: '', wallet: newWallet(localDay()), flowers: {}, level: 1, bed: [], past: [], jar: [], noteDay: '', note: Math.floor(Math.random() * 1000), deck: [], turn: noTurn(), social: null, alerts: { daily: false, rest: false, time: '08:00', sent: {} } });
+const fresh = () => ({ v: 2, lang: choose('', '', navigator.language), ready: false, name: '', nick: '', wallet: newWallet(localDay()), flowers: {}, level: 1, bed: [], past: [], jar: [], noteDay: '', note: Math.floor(Math.random() * 1000), deck: [], turn: noTurn(), social: null, voice: false, alerts: { daily: false, rest: false, time: '08:00', sent: {} } });
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; /* broken, or storage is off */ } };
 const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch { return false; /* private mode: play on without saving */ } };
 const dropOld = () => { try { localStorage.removeItem(OLD); } catch { /* storage is off */ } };
@@ -54,6 +54,15 @@ globalThis.addEventListener?.('storage', (e) => {
   // A tab still running the old app wrote v1: keep its new jar notes, unless words were erased here since.
   if (e.key === OLD && e.newValue) { if (erased) dropOld(); else addNotes(read(OLD)?.jar || []); }
 });
+
+// A message is always picked at random, and not one of the last 30 shown on this visit.
+let shown = [];
+export function nextNote(rand = Math.random) {
+  const n = config.value.quotes.length; shown = [store.note % n, ...shown].slice(0, Math.min(30, n - 1));
+  const left = Array.from({ length: n }, (_, i) => i).filter((i) => !shown.includes(i));
+  store.note = left[Math.floor(rand() * left.length)] ?? 0;
+}
+export function openNote() { nextNote(); ui.note = true; }
 
 let toastTimer = 0;
 export function toast(text) { ui.toast = text; clearTimeout(toastTimer); toastTimer = setTimeout(() => { ui.toast = ''; }, 3200); }
@@ -107,7 +116,7 @@ export function reward(kind) {
 // Minutes until the next plant or jar note is allowed; 0 means go; -1 means a double press to ignore.
 export function pace(kind) { const ms = hold(store.wallet, kind); return ms === 0 ? 0 : ms <= 800 ? -1 : Math.ceil(ms / 60000); }
 export async function watchAd() {
-  if (store.wallet.ads >= RULES.adMax || (linked() && full(linked()))) return 0;
+  if (!showRewarded || store.wallet.ads >= RULES.adMax || (linked() && full(linked()))) return 0;
   return (await showRewarded()) ? reward('ad') : 0;
 }
 export function start(name, nick) {

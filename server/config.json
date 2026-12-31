@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "dfd3592cba2c",
+ "version": "49f25d4af3a6",
  "quotes": [
   {
    "id": "Q031",
@@ -1729,7 +1729,19 @@
    ],
    "who": "any",
    "quiet": false,
-   "minutes": 2
+   "minutes": 2,
+   "how": {
+    "vi": [
+     "Bật một bài bất kỳ, hoặc tự ngân nga",
+     "Lắc vai, vung tay, bước lệch nhịp thoải mái",
+     "Kết thúc bằng một dáng thật \"ngầu\""
+    ],
+    "en": [
+     "Play any song, or just hum",
+     "Shake your shoulders and miss every beat",
+     "End with your coolest pose"
+    ]
+   }
   },
   {
    "id": "T02",
@@ -1744,7 +1756,19 @@
    ],
    "who": "any",
    "quiet": true,
-   "minutes": 2
+   "minutes": 2,
+   "how": {
+    "vi": [
+     "Cầm bút bằng tay ít dùng",
+     "Vẽ vòng tròn, hai tai nhọn, vài sợi râu",
+     "Đặt tên và ký tên họa sĩ"
+    ],
+    "en": [
+     "Hold the pen in your other hand",
+     "Draw a circle, two pointy ears, some whiskers",
+     "Name the cat and sign your art"
+    ]
+   }
   },
   {
    "id": "T03",
@@ -1759,7 +1783,19 @@
    ],
    "who": "together",
    "quiet": false,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Nhìn quanh, chọn một người",
+     "Nghĩ tới một việc họ vừa làm tốt",
+     "Nói: \"Mình thích cách bạn…\""
+    ],
+    "en": [
+     "Look around and pick someone",
+     "Think of one thing they did well",
+     "Say, \"I like the way you…\""
+    ]
+   }
   },
   {
    "id": "T04",
@@ -1774,7 +1810,19 @@
    ],
    "who": "any",
    "quiet": false,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Chọn một câu hát quen",
+     "Hát đều đều, ngắt từng tiếng",
+     "Thêm \"bíp bíp\" ở cuối"
+    ],
+    "en": [
+     "Pick a line you know well",
+     "Sing it flat, one word at a time",
+     "Finish with \"beep boop\""
+    ]
+   }
   },
   {
    "id": "T05",
@@ -1789,7 +1837,19 @@
    ],
    "who": "any",
    "quiet": true,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Hai chân rộng bằng vai, tay chống hông",
+     "Ngẩng đầu, nhìn thẳng",
+     "Đếm thầm tới 20"
+    ],
+    "en": [
+     "Feet apart, hands on hips",
+     "Chin up, look straight ahead",
+     "Count to 20 in your head"
+    ]
+   }
   },
   {
    "id": "T06",
@@ -1804,7 +1864,19 @@
    ],
    "who": "alone",
    "quiet": true,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Đứng yên, nhìn một vòng",
+     "Tìm cả trên cao lẫn dưới thấp",
+     "Gọi tên từng món khi thấy"
+    ],
+    "en": [
+     "Stay put and look all around",
+     "Check up high and down low",
+     "Name each thing when you spot it"
+    ]
+   }
   },
   {
    "id": "T07",
@@ -1819,7 +1891,19 @@
    ],
    "who": "together",
    "quiet": false,
-   "minutes": 2
+   "minutes": 2,
+   "how": {
+    "vi": [
+     "Nhớ lại một chuyện làm bạn cười",
+     "Kể trong một phút: ở đâu, ai, chuyện gì",
+     "Không có ai thì kể cho mình nghe"
+    ],
+    "en": [
+     "Recall something that made you laugh",
+     "Tell it in a minute: where, who, what",
+     "Nobody there? Tell it to yourself"
+    ]
+   }
   },
   {
    "id": "T08",
@@ -1834,7 +1918,19 @@
    ],
    "who": "any",
    "quiet": true,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Dọn lối đi cho trống",
+     "Nhấc chân, vung tay thật chậm",
+     "Làm cả nét mặt quay chậm nữa"
+    ],
+    "en": [
+     "Clear the path first",
+     "Lift your feet and swing your arms slowly",
+     "Make a slow-motion face too"
+    ]
+   }
   },
   {
    "id": "T09",
@@ -1849,7 +1945,19 @@
    ],
    "who": "alone",
    "quiet": true,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Rót một ly nước vừa uống",
+     "Nhấp từng ngụm nhỏ",
+     "Dừng một nhịp giữa hai ngụm"
+    ],
+    "en": [
+     "Pour a small glass of water",
+     "Take little sips",
+     "Pause for a beat between sips"
+    ]
+   }
   },
   {
    "id": "T10",
@@ -1864,7 +1972,19 @@
    ],
    "who": "alone",
    "quiet": true,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Rời mắt khỏi màn hình",
+     "Nhìn qua cửa sổ hoặc cuối phòng",
+     "Đếm chậm tới 20"
+    ],
+    "en": [
+     "Look away from the screen",
+     "Look out a window or across the room",
+     "Count slowly to 20"
+    ]
+   }
   },
   {
    "id": "T11",
@@ -1879,7 +1999,19 @@
    ],
    "who": "alone",
    "quiet": true,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Đan hai tay, đẩy lên cao",
+     "Nghiêng nhẹ sang trái rồi sang phải",
+     "Thả tay xuống, ngáp một cái"
+    ],
+    "en": [
+     "Link your fingers and reach up",
+     "Lean gently left, then right",
+     "Drop your arms and yawn"
+    ]
+   }
   },
   {
    "id": "T12",
@@ -1894,7 +2026,19 @@
    ],
    "who": "alone",
    "quiet": true,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Ngồi thoải mái, thả lỏng vai",
+     "Hít vào đếm 4, thở ra đếm 6",
+     "Lặp lại 5 lần, thấy mệt thì dừng"
+    ],
+    "en": [
+     "Sit comfortably, shoulders loose",
+     "Breathe in for 4, out for 6",
+     "Repeat 5 times, stop if it feels hard"
+    ]
+   }
   },
   {
    "id": "T13",
@@ -1909,7 +2053,19 @@
    ],
    "who": "alone",
    "quiet": true,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Tìm cái cây gần nhất, cây giả cũng được",
+     "Nhìn xem nó giống ai",
+     "Gọi tên và nói \"Chào bạn\""
+    ],
+    "en": [
+     "Find the nearest plant, even a fake one",
+     "Decide who it looks like",
+     "Say its name and hello"
+    ]
+   }
   },
   {
    "id": "T14",
@@ -1924,7 +2080,19 @@
    ],
    "who": "alone",
    "quiet": true,
-   "minutes": 2
+   "minutes": 2,
+   "how": {
+    "vi": [
+     "Nghĩ tới một người bạn lâu rồi chưa gặp",
+     "Gửi một câu ngắn thôi",
+     "Không cần đợi trả lời ngay"
+    ],
+    "en": [
+     "Think of a friend you miss",
+     "Send just one short line",
+     "No need to wait for a reply"
+    ]
+   }
   },
   {
    "id": "T15",
@@ -1939,7 +2107,19 @@
    ],
    "who": "alone",
    "quiet": true,
-   "minutes": 2
+   "minutes": 2,
+   "how": {
+    "vi": [
+     "Lấy giấy hoặc mở ghi chú",
+     "Viết ba dòng, mỗi dòng một điều",
+     "Đọc lại một lượt"
+    ],
+    "en": [
+     "Grab paper or open your notes",
+     "Write three lines, one thing each",
+     "Read them back once"
+    ]
+   }
   },
   {
    "id": "T16",
@@ -1954,7 +2134,19 @@
    ],
    "who": "together",
    "quiet": false,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Nhớ một việc nhỏ ai đó làm cho bạn",
+     "Nói hoặc nhắn: \"Cảm ơn vì đã…\"",
+     "Thêm một nụ cười"
+    ],
+    "en": [
+     "Recall something small someone did",
+     "Say or text, \"Thanks for…\"",
+     "Add a smile"
+    ]
+   }
   },
   {
    "id": "T17",
@@ -1969,7 +2161,19 @@
    ],
    "who": "alone",
    "quiet": true,
-   "minutes": 2
+   "minutes": 2,
+   "how": {
+    "vi": [
+     "Chọn đúng 5 món trước mắt",
+     "Cất hoặc bỏ từng món",
+     "Đếm tới 5 thì dừng tay"
+    ],
+    "en": [
+     "Pick 5 things in front of you",
+     "Put away or toss each one",
+     "Stop when you reach five"
+    ]
+   }
   },
   {
    "id": "T18",
@@ -1984,7 +2188,19 @@
    ],
    "who": "alone",
    "quiet": true,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Xé một mẩu giấy nhỏ",
+     "Vẽ hai mắt và một miệng cười",
+     "Để ở bàn, tủ lạnh hoặc cuốn sách"
+    ],
+    "en": [
+     "Tear off a bit of paper",
+     "Draw two eyes and a smile",
+     "Leave it on a desk, fridge or book"
+    ]
+   }
   },
   {
    "id": "T19",
@@ -1999,7 +2215,19 @@
    ],
    "who": "any",
    "quiet": true,
-   "minutes": 2
+   "minutes": 2,
+   "how": {
+    "vi": [
+     "Ghép hai từ bạn thích lại",
+     "Nghĩ xem nó nghĩa là gì",
+     "Đặt một câu với từ đó"
+    ],
+    "en": [
+     "Mash two words you like together",
+     "Decide what it means",
+     "Use it in a sentence"
+    ]
+   }
   },
   {
    "id": "T20",
@@ -2014,7 +2242,19 @@
    ],
    "who": "any",
    "quiet": true,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Nhớ lại điều nổi bật hôm nay",
+     "Đếm từng từ trên ngón tay",
+     "Sửa tới khi đúng 6 từ"
+    ],
+    "en": [
+     "Think of today’s main moment",
+     "Count the words on your fingers",
+     "Trim until it’s exactly six"
+    ]
+   }
   },
   {
    "id": "T21",
@@ -2029,7 +2269,19 @@
    ],
    "who": "any",
    "quiet": true,
-   "minutes": 2
+   "minutes": 2,
+   "how": {
+    "vi": [
+     "Nhìn lên trời, tránh nhìn thẳng mặt trời",
+     "Tìm đầu, tai hoặc đuôi",
+     "Đặt tên cho con vật đó"
+    ],
+    "en": [
+     "Look up, but never straight at the sun",
+     "Look for a head, ears or a tail",
+     "Name your animal"
+    ]
+   }
   },
   {
    "id": "T22",
@@ -2044,7 +2296,19 @@
    ],
    "who": "alone",
    "quiet": true,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Ngồi yên, nhắm mắt lại",
+     "Mỗi âm thanh giơ một ngón tay",
+     "Đủ 4 thì mở mắt"
+    ],
+    "en": [
+     "Sit still and close your eyes",
+     "Raise a finger for each sound",
+     "Open them at four"
+    ]
+   }
   },
   {
    "id": "T23",
@@ -2059,7 +2323,19 @@
    ],
    "who": "alone",
    "quiet": true,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Tìm gương, hoặc mở camera trước",
+     "Nháy một mắt, hai mắt cũng được",
+     "Nói một điều bạn thích ở mình"
+    ],
+    "en": [
+     "Find a mirror or your front camera",
+     "Wink, or blink if you can’t",
+     "Say one thing you like about you"
+    ]
+   }
   },
   {
    "id": "T24",
@@ -2074,7 +2350,19 @@
    ],
    "who": "together",
    "quiet": false,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Nhớ một câu đùa cũ rích",
+     "Kể với mặt thật nghiêm túc",
+     "Chờ tiếng rên rồi cúi chào"
+    ],
+    "en": [
+     "Recall a really old joke",
+     "Tell it with a straight face",
+     "Wait for the groan, then bow"
+    ]
+   }
   },
   {
    "id": "T25",
@@ -2089,7 +2377,19 @@
    ],
    "who": "any",
    "quiet": false,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Hỏi: \"Đập tay cái nào?\"",
+     "Nhìn vào khuỷu tay người kia cho dễ trúng",
+     "Đập nhẹ thôi nhé"
+    ],
+    "en": [
+     "Ask, \"High five?\"",
+     "Watch their elbow so you don’t miss",
+     "Keep it gentle"
+    ]
+   }
   },
   {
    "id": "T26",
@@ -2104,7 +2404,19 @@
    ],
    "who": "alone",
    "quiet": true,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Ngồi hoặc đứng thẳng",
+     "Nâng vai lên, xoay chậm ra trước 5 vòng",
+     "Đổi chiều 5 vòng, đau thì dừng"
+    ],
+    "en": [
+     "Sit or stand tall",
+     "Lift and roll forward 5 times, slowly",
+     "Switch direction, stop if it hurts"
+    ]
+   }
   },
   {
    "id": "T27",
@@ -2119,7 +2431,19 @@
    ],
    "who": "any",
    "quiet": false,
-   "minutes": 2
+   "minutes": 2,
+   "how": {
+    "vi": [
+     "Nhớ bài bạn từng nghe đi nghe lại",
+     "Mở lên, tua tới điệp khúc",
+     "Hát theo nếu nhớ lời"
+    ],
+    "en": [
+     "Think of a song you once had on repeat",
+     "Play it and skip to the chorus",
+     "Sing along if you remember"
+    ]
+   }
   },
   {
    "id": "T28",
@@ -2134,7 +2458,19 @@
    ],
    "who": "alone",
    "quiet": true,
-   "minutes": 2
+   "minutes": 2,
+   "how": {
+    "vi": [
+     "Mở album, kéo về vài năm trước",
+     "Dừng ở tấm đầu tiên làm bạn cười",
+     "Muốn gửi thì hỏi mình: họ có vui không?"
+    ],
+    "en": [
+     "Open your photos and scroll back years",
+     "Stop at the first one that makes you smile",
+     "Before sending, ask: will they like it?"
+    ]
+   }
   },
   {
    "id": "T29",
@@ -2149,7 +2485,19 @@
    ],
    "who": "together",
    "quiet": false,
-   "minutes": 2
+   "minutes": 2,
+   "how": {
+    "vi": [
+     "Nhớ một món bạn từng rất thích",
+     "Tả màu, mùi, rồi tới vị",
+     "Kể xem ai đã nấu món đó"
+    ],
+    "en": [
+     "Think of a food you loved",
+     "Describe its color, smell, then taste",
+     "Say who used to make it"
+    ]
+   }
   },
   {
    "id": "T30",
@@ -2164,7 +2512,19 @@
    ],
    "who": "any",
    "quiet": true,
-   "minutes": 2
+   "minutes": 2,
+   "how": {
+    "vi": [
+     "Lấy một tờ giấy bỏ đi",
+     "Gấp đôi, gấp chéo tùy thích",
+     "Nhìn lại rồi đặt tên cho nó"
+    ],
+    "en": [
+     "Take a scrap sheet of paper",
+     "Fold it in half, then any way you like",
+     "Look at it and name it"
+    ]
+   }
   },
   {
    "id": "T31",
@@ -2179,7 +2539,19 @@
    ],
    "who": "any",
    "quiet": true,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Nhớ cảnh nổi bật nhất hôm nay",
+     "Chọn: hài, phiêu lưu hay tình cảm",
+     "Đọc tên phim bằng giọng thật trầm"
+    ],
+    "en": [
+     "Pick today’s biggest scene",
+     "Choose: comedy, adventure or romance",
+     "Read the title in a deep voice"
+    ]
+   }
   },
   {
    "id": "T32",
@@ -2194,7 +2566,19 @@
    ],
    "who": "alone",
    "quiet": true,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Nhắm mắt, chọn một nơi",
+     "Nghĩ xem bạn thấy gì, nghe gì",
+     "Thêm mùi và gió"
+    ],
+    "en": [
+     "Close your eyes and pick a place",
+     "Notice what you see and hear",
+     "Add the smell and the breeze"
+    ]
+   }
   },
   {
    "id": "T33",
@@ -2209,7 +2593,19 @@
    ],
    "who": "together",
    "quiet": false,
-   "minutes": 2
+   "minutes": 2,
+   "how": {
+    "vi": [
+     "Chọn một người đang rảnh",
+     "Hỏi rồi im lặng nghe",
+     "Hỏi thêm một câu về chuyện đó"
+    ],
+    "en": [
+     "Pick someone who has a moment",
+     "Ask, then just listen",
+     "Ask one more thing about it"
+    ]
+   }
   },
   {
    "id": "T34",
@@ -2224,7 +2620,19 @@
    ],
    "who": "alone",
    "quiet": true,
-   "minutes": 2
+   "minutes": 2,
+   "how": {
+    "vi": [
+     "Mở album ảnh",
+     "Tìm ảnh mờ, ảnh chụp nhầm",
+     "Xem kỹ rồi mới xóa đủ 5 tấm"
+    ],
+    "en": [
+     "Open your photos",
+     "Look for blurry or accidental shots",
+     "Check each one, then delete five"
+    ]
+   }
   },
   {
    "id": "T35",
@@ -2239,7 +2647,19 @@
    ],
    "who": "alone",
    "quiet": true,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Mở cửa sổ gần nhất",
+     "Hít vào chậm, thở ra dài",
+     "Nhìn trời rồi đoán nắng hay mưa"
+    ],
+    "en": [
+     "Open the nearest window",
+     "Breathe in slowly, out long",
+     "Check the sky: sun or rain?"
+    ]
+   }
   },
   {
    "id": "T36",
@@ -2254,7 +2674,19 @@
    ],
    "who": "any",
    "quiet": false,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Hạ giọng thật trầm",
+     "Bắt đầu bằng: \"Tại đây, ta thấy…\"",
+     "Tả từng động tác nhỏ của mình"
+    ],
+    "en": [
+     "Lower your voice",
+     "Start with, \"Here we see…\"",
+     "Describe your every tiny move"
+    ]
+   }
   },
   {
    "id": "T37",
@@ -2269,7 +2701,19 @@
    ],
    "who": "alone",
    "quiet": true,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Đặt hai bàn chân chạm sàn",
+     "Kéo lưng thẳng, thả vai xuống",
+     "Thở đều, đếm tới 30"
+    ],
+    "en": [
+     "Put both feet on the floor",
+     "Sit up straight and let your shoulders drop",
+     "Breathe evenly and count to 30"
+    ]
+   }
   },
   {
    "id": "T38",
@@ -2284,7 +2728,19 @@
    ],
    "who": "alone",
    "quiet": true,
-   "minutes": 1
+   "minutes": 1,
+   "how": {
+    "vi": [
+     "Nghĩ tới một việc bạn đã làm hôm nay",
+     "Nhỏ như rửa bát cũng tính",
+     "Nói: \"Mình làm tốt việc này\""
+    ],
+    "en": [
+     "Think of something you did today",
+     "Even washing a dish counts",
+     "Say, \"I did that well\""
+    ]
+   }
   },
   {
    "id": "T39",
@@ -2299,7 +2755,19 @@
    ],
    "who": "together",
    "quiet": false,
-   "minutes": 2
+   "minutes": 2,
+   "how": {
+    "vi": [
+     "Rủ một người chơi cùng",
+     "Búa thắng kéo, kéo thắng bao, bao thắng búa",
+     "Ai thắng nhiều hơn sau ba ván là thắng"
+    ],
+    "en": [
+     "Invite someone to play",
+     "Rock beats scissors, scissors beat paper, paper beats rock",
+     "Most wins after three rounds takes it"
+    ]
+   }
   },
   {
    "id": "T40",
@@ -2314,7 +2782,19 @@
    ],
    "who": "alone",
    "quiet": true,
-   "minutes": 2
+   "minutes": 2,
+   "how": {
+    "vi": [
+     "Úp điện thoại xuống bàn",
+     "Nhìn quanh, tìm một thứ bạn chưa để ý",
+     "Đếm chậm tới 120 rồi quay lại"
+    ],
+    "en": [
+     "Lay your phone face down",
+     "Look for something you never noticed",
+     "Count slowly to 120, then come back"
+    ]
+   }
   }
  ],
  "economy": {
