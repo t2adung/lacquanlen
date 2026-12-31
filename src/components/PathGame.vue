@@ -22,6 +22,6 @@ onMounted(() => show(0)); onUnmounted(stop);
 </script>
 <template>
   <p class="lead want mid" aria-live="polite">{{ $t(line, { n: game.len }) }}</p><p class="unseen" aria-live="assertive">{{ told }}</p>
-  <div class="board" :style="{ '--fit': '100cqh' }"><div class="grid big" style="--cols:2"><button v-for="(id, i) in PATH" :key="id" class="sq" :class="{ lit: lit === i }" :aria-label="flowerName(id)" :aria-disabled="mode !== 'tap'" @click="tap(i)"><FlowerPic :id="id" /></button></div></div>
+  <div class="board" :style="{ '--fit': '100cqh' }"><div class="grid big" style="--cols:2"><button v-for="(id, i) in PATH" :key="id" :style="{ '--i': i }" class="sq" :class="{ lit: lit === i }" :aria-label="flowerName(id)" :aria-disabled="mode !== 'tap'" @click="tap(i)"><FlowerPic :id="id" /></button></div></div>
   <p class="told">{{ $t('pathHint') }}</p><button class="sec" :aria-disabled="mode !== 'tap' || null" @click="mode === 'tap' && show(0)">{{ $t('pathShow') }}</button>
 </template>

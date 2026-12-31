@@ -3,7 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { ui, go } from '../store.js';
 import { KINDS, at, watch as stopwatch } from '../services/breath.js'; import { stayAwake } from '../services/awake.js'; import { moveTo } from '../services/focus.js';
 import { lists } from '../i18n/index.js';
-import TopBar from '../components/TopBar.vue'; import BreathFlower from '../components/BreathFlower.vue';
+import TopBar from '../components/TopBar.vue'; import BreathFlower from '../components/BreathFlower.vue'; import Drift from '../components/Drift.vue';
 // Nothing here is saved, and nothing is earned.
 const kinds = [['easy', '4·6', 'mint'], ['box', '4×4', 'sky'], ['body', '6×', 'butter']];
 const kind = ref('easy'), step = ref('pick'), ms = ref(0), held = ref(false); // step: pick, run, done
@@ -27,10 +27,10 @@ onMounted(() => document.addEventListener('visibilitychange', seen));
 onUnmounted(() => { rest(); document.removeEventListener('visibilitychange', seen); });
 </script>
 <template>
-  <div class="hush" :class="{ sky: step !== 'pick' }">
+  <div class="hush" :class="{ sky: step !== 'pick' }"><Drift kind="petal" />
     <div v-if="step === 'pick'" class="page slim fit"><TopBar :title="$t('breathe')" back="explore" />
       <div class="slot"><p class="lead want" id="kieu">{{ $t('breatheAsk') }}</p>
-        <div class="opts" role="group" aria-labelledby="kieu"><button v-for="[k, mark, c] in kinds" :key="k" class="opt" :aria-pressed="kind === k" @click="kind = k"><i :class="c" aria-hidden="true">{{ mark }}</i><span><b>{{ $t(`breath_${k}`) }}</b><small>{{ $t(`breath_${k}Sub`) }}</small></span></button></div>
+        <div class="opts" role="group" aria-labelledby="kieu"><button v-for="([k, mark, c], i) in kinds" :key="k" :style="{ '--i': i }" class="opt" :aria-pressed="kind === k" @click="kind = k"><i :class="c" aria-hidden="true">{{ mark }}</i><span><b>{{ $t(`breath_${k}`) }}</b><small>{{ $t(`breath_${k}Sub`) }}</small></span></button></div>
         <p class="fine end">{{ $t('breatheSafe') }}</p><button ref="main" class="pri" data-main @click="start">{{ $t('breatheGo') }}</button></div>
     </div>
     <div v-else class="page slim fit"><h1 class="unseen">{{ $t('breathe') }}</h1>
