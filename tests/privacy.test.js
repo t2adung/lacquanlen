@@ -56,7 +56,7 @@ describe('what the privacy page promises', () => {
     expect(using(/console\.|["'`(]\/\/[\w$]/), why).toEqual(['services/log.js']); // fixed words and numbers only, see tests/social.test.js
   });
   it('no cookies and no other way to keep or send', () => { expect(using(/document\.cookie|cookieStore|sendBeacon|XMLHttpRequest|WebSocket|EventSource|sessionStorage|indexedDB|serviceWorker|PushManager|\bcaches\./), why).toEqual([]); });
-  it('two places that call out, and two outside addresses, each only when switched on', () => { expect(src.flatMap(([f, text]) => (text.match(/\bfetch\b/g) || []).map(() => f)), why).toEqual(['services/config.js', 'services/social.js', 'services/social.js']); expect(using(/https?:\/\//), why).toEqual(['components/AdSlot.vue', 'services/captcha.js']); });
+  it('two places that call out, and two outside addresses, each only when switched on; the social pages are plain links', () => { expect(src.flatMap(([f, text]) => (text.match(/\bfetch\b/g) || []).map(() => f)), why).toEqual(['services/config.js', 'services/social.js', 'services/social.js']); expect(using(/https?:\/\//), why).toEqual(['components/AdSlot.vue', 'services/captcha.js', 'services/contact.js']); });
   // The part "friends" of the page lists what the server gets. Anything new here belongs there too.
   it('friends send exactly these things, from one file', () => {
     expect(using(/@supabase|\.rpc\(|VITE_SUPABASE_KEY\b.*createClient/), why).toEqual(['services/social.js']); const text = src.find(([f]) => f === 'services/social.js')[1];
@@ -70,9 +70,10 @@ describe('the contact page', () => {
 });
 
 describe('the social pages', () => {
-  const pages = (PAGES) => vi.doMock('../src/services/contact.js', async (real) => ({ ...await real(), PAGES }));
-  for (const view of ['Me', 'Contact']) it(`are "coming soon", not links, while no address is filled in: ${view}`, async () => { pages({ youtube: '', tiktok: '', facebook: '' }); const html = await draw(view); for (const n of ['YouTube', 'TikTok', 'Facebook']) expect(html).toContain(`aria-label="${n}"`); expect(html).toContain(viFile.messages.follow); expect(html).toContain(viFile.messages.soon); expect(html).not.toContain('target="_blank"'); });
-  it('show only the ones that lead somewhere, once there is one', async () => { pages({ youtube: 'https://vi.du/kenh', tiktok: '', facebook: '' }); const html = await draw('Contact'); expect(html).toMatch(/<a[^>]*href="https:\/\/vi\.du\/kenh"[^>]*rel="noopener noreferrer"/); expect(html).not.toContain('TikTok'); expect(html).not.toContain(viFile.messages.soon); });
+  for (const view of ['Me', 'Contact']) it(`are three links that open outside the app: ${view}`, async () => {
+    const { PAGES } = await import('../src/services/contact.js'), html = await draw(view); expect(Object.keys(PAGES)).toEqual(['youtube', 'tiktok', 'facebook']); expect(html).toContain(viFile.messages.follow); expect(html).not.toContain(viFile.messages.soon);
+    for (const [id, url] of Object.entries(PAGES)) { expect(new URL(url).host).toBe(`www.${id}.com`); expect(html).toContain(`href="${url}" target="_blank" rel="noopener noreferrer"`); }
+  });
 });
 
 describe('half-typed names', () => {
