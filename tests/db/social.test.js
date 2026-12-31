@@ -8,7 +8,7 @@ const why = missing(); if (why && process.env.CI) throw new Error(`Không chạy
 if (why) console.warn(`BỎ QUA test cơ sở dữ liệu: ${why}`);
 const code = () => randomBytes(32).toString('hex'), TABLE = 'lacquan.data';
 
-describe.skipIf(why)('the shared database', () => {
+describe.skipIf(why)('the database', () => {
   let pg, db; beforeAll(async () => { pg = await startCluster(); }, 60000); afterAll(() => pg?.stop());
   beforeEach(async () => { db = await pg.database(); });
   const join = async (nickname, name = 'Mây Nhỏ') => { const key = code(), r = await db.rpc('lq_join', { p_key: key, p_name: name, p_nickname: nickname }); expect(r.code).toBe('ok'); return { key, nickname, id: await db.value(`select id from ${TABLE} where kind = 'person' and nickname = '${nickname}'`) }; };
@@ -30,9 +30,9 @@ describe.skipIf(why)('the shared database', () => {
     expect(await db.admin(all.replace('ROLE', 'authenticated'))).toEqual([]);
     expect(await db.admin("select proname from pg_proc where (proname like 'lq\\_%' or pronamespace = 'lacquan'::regnamespace) and not coalesce(proconfig, '{}') @> array['search_path=\"\"']")).toEqual([]);
   });
-  it('leaves the default grants of the other app alone, and can run twice', async () => {
-    await db.admin('set role postgres; create function public.of_bibeli() returns int language sql as $$ select 1 $$'); expect(await db.as('select public.of_bibeli()', 'authenticated')).toEqual(['1']);
-    const { readFileSync } = await import('node:fs'); await friends(); await db.admin(`set role postgres; ${readFileSync('supabase/migrations/0090_lacquan.sql', 'utf8')}`); expect(await links()).toBe('1');
+  it('leaves the default grants alone, and can run twice', async () => {
+    await db.admin('set role postgres; create function public.of_others() returns int language sql as $$ select 1 $$'); expect(await db.as('select public.of_others()', 'authenticated')).toEqual(['1']);
+    const { readFileSync } = await import('node:fs'); await friends(); await db.admin(`set role postgres; ${readFileSync('supabase/migrations/0001_lacquan.sql', 'utf8')}`); expect(await links()).toBe('1');
   });
   it('keeps only a hash of the secret code, and a wrong code opens nothing', async () => {
     const [a, b] = await friends(); expect((await db.admin(`select row_to_json(d) from ${TABLE} d`)).join()).not.toContain(a.key);
@@ -42,7 +42,7 @@ describe.skipIf(why)('the shared database', () => {
 
   it('joining twice with one code makes one person', async () => {
     const args = { p_key: code(), p_name: ' Mây  Nhỏ ', p_nickname: '@May.Nho' }, r = await db.together([['lq_join', args], ['lq_join', args], ['lq_join', args]]);
-    for (const x of r) expect(x).toEqual({ code: 'ok', profile: { name: 'Mây Nhỏ', nickname: 'may.nho', garden_open: true } }); expect(await db.value(`select count(*) from ${TABLE}`)).toBe('1');
+    for (const x of r) expect(x).toEqual({ code: 'ok', profile: { name: 'Mây Nhỏ', nickname: 'may.nho', garden_open: true } }); expect(await db.value(`select count(*) from ${TABLE} where kind = 'person'`)).toBe('1');
   });
   it('gives a nickname to one of two people, and offers free ones to the other', async () => {
     const r = await db.together([1, 2].map(() => ['lq_join', { p_key: code(), p_name: 'Mây', p_nickname: 'maynho' }])); expect(r.map((x) => x.code).sort()).toEqual(['ok', 'taken']);
@@ -103,23 +103,22 @@ describe.skipIf(why)('the shared database', () => {
     expect(await db.admin('select item, people from lacquan.usage_by_day')).toEqual(['garden|2', 'let-go|1']);
     for (const [d, i] of [[x, 'Chuyện riêng'], [null, 'jar'], [x, null]]) expect(await log(d, i)).toEqual({ code: 'bad' });
     expect(Object.entries(JSON.parse(await db.value(`select row_to_json(d) from ${TABLE} d where device = '${y}'`))).filter(([, v]) => v !== null).map(([k]) => k).sort()).toEqual(['at', 'day', 'device', 'id', 'item', 'kind']);
-    await db.admin('update public.db_health set logging_paused = true'); expect(await log(y, 'jar')).toEqual({ code: 'slow' });
   });
   it('limits one address, and keeps it only in an unreadable form', async () => {
-    const log = (ip) => db.rpc('lq_log', { p_device: uuid(), p_item: 'jar' }, ip); await log('203.0.113.7'); expect((await db.admin('select identifier from public.rate_limit_hits')).join()).not.toContain('203.0.113.7');
-    await db.admin('update public.rate_limit_hits set count = 600'); expect(await log('203.0.113.7')).toEqual({ code: 'slow' }); expect(await log('203.0.113.8')).toEqual({ code: 'ok' });
+    const log = (ip) => db.rpc('lq_log', { p_device: uuid(), p_item: 'jar' }, ip); await log('203.0.113.7'); expect((await db.admin(`select d::text from ${TABLE} d`)).join()).not.toContain('203.0.113.7');
+    await db.admin(`update ${TABLE} set tries = 600 where kind = 'try'`); expect(await log('203.0.113.7')).toEqual({ code: 'slow' }); expect(await log('203.0.113.8')).toEqual({ code: 'ok' });
   });
   it('deletes everything about one person and nobody else', async () => {
     const [a, b] = await friends(), c = await join('ban.chi'), d = uuid(); await ask(c, a); await ask(c, b); await db.rpc('lq_rename', { p_key: a.key, p_name: 'An', p_nickname: 'an.moi' }); await db.rpc('lq_log', { p_device: d, p_item: 'jar' }); await db.rpc('lq_log', { p_device: uuid(), p_item: 'jar' });
     expect(await db.rpc('lq_delete', { p_key: a.key, p_device: d })).toEqual({ code: 'ok' });
-    expect(await db.value(`select count(*) from ${TABLE} where '${a.id}' in (id, a, b) or device = '${d}'`)).toBe('0'); expect(await db.admin(`select kind, count(*) from ${TABLE} group by 1 order by 1`)).toEqual(['link|1', 'person|2', 'use|1']); expect(await people(b)).toEqual([['ban.chi', 'asked']]); await join('ban.an');
+    expect(await db.value(`select count(*) from ${TABLE} where '${a.id}' in (id, a, b) or device = '${d}'`)).toBe('0'); expect(await db.admin(`select kind, count(*) from ${TABLE} where kind <> 'try' group by 1 order by 1`)).toEqual(['link|1', 'person|2', 'use|1']); expect(await people(b)).toEqual([['ban.chi', 'asked']]); await join('ban.an');
   });
   it('deleting while the other side acts never hangs or fails', async () => {
     for (let i = 0; i < 5; i += 1) { const a = await join(`ban.an${i}`), b = await join(`ban.binh${i}`); await ask(a, b); const r = await db.together([['lq_delete', { p_key: a.key }], ['lq_answer', { p_key: b.key, p_id: a.id, p_yes: true }], ['lq_ask', { p_key: b.key, p_nickname: a.nickname }]]); expect(r[0]).toEqual({ code: 'ok' }); expect(await people(b)).toEqual([]); }
   });
   it('clears what is past its time', async () => {
     const [a] = await friends(); await db.rpc('lq_rename', { p_key: a.key, p_name: 'An', p_nickname: 'an.moi' }); for (const n of [30, 31]) await db.admin(`insert into ${TABLE} (kind, day, device, item) values ('use', (now() at time zone 'Asia/Ho_Chi_Minh')::date - ${n}, gen_random_uuid(), 'jar')`);
-    expect(await db.value('select lacquan.purge()')).toBe('1'); await db.admin(`update ${TABLE} set at = now() - interval '91 days'`); expect(await db.value('select lacquan.purge()')).toBe('1'); expect(await db.admin(`select kind from ${TABLE} order by 1`)).toEqual(['link', 'person', 'person', 'use']);
+    expect(await db.value('select lacquan.purge()')).toBe('1'); await db.admin(`delete from ${TABLE} where kind = 'try'; insert into ${TABLE} (kind, key_hash, tries) values ('try', sha256('a'), 1); update ${TABLE} set at = now() - interval '91 days'`); expect(await db.value('select lacquan.purge()')).toBe('2'); expect(await db.admin(`select kind from ${TABLE} order by 1`)).toEqual(['link', 'person', 'person', 'use']);
   });
   it('writes no typed word into the database log', async () => {
     const word = 'chuyenrieng'; for (const n of [word, `${word}!`, 'ban.an']) { await db.rpc('lq_join', { p_key: code(), p_name: `${word}\u202e`, p_nickname: n }); await db.rpc('lq_join', { p_key: code(), p_name: 'Mây', p_nickname: word }); }

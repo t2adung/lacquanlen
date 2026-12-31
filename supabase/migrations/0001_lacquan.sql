@@ -1,29 +1,22 @@
--- ─────────────────────────────────────────────────────────────────────────────
--- 0090 — Lạc quan lên! (lacquanlen.bibeli.net): kết bạn + đếm mục được dùng
+-- Lạc quan lên!: kết bạn + đếm mục được dùng. Chạy trên project Supabase riêng của app này.
 --
--- App khác, dùng chung database. Mọi thứ nằm trong schema riêng `lacquan` với
--- ĐÚNG 1 BẢNG; không đụng bảng, policy, auth hay quyền mặc định của Bibeli.
+-- Cách chạy: Supabase > SQL Editor > dán cả file > Run. Chạy lại lần nữa cũng không hỏng gì.
 --
---   * Người chơi không đăng nhập Supabase Auth. Máy giữ một mã bí mật 256 bit,
---     bảng chỉ giữ SHA-256 của mã. Vì vậy họ không có quyền gì với dữ liệu Bibeli.
---   * Bảng không mở ra API: schema không expose, không grant, RLS bật và không có
---     policy. Đường vào duy nhất là các hàm public.lq_* (security definer, chỉ anon).
---   * Đếm mục được dùng: ngày + mã ngẫu nhiên của máy + tên mục. Không nội dung,
---     không nối với tên hay nickname. Xoá sau 30 ngày.
---   * Dùng lại check_rate_limit (0033), db_health (0056), pg_cron (0057).
+--   * ĐÚNG 1 BẢNG, lacquan.data, trong schema không mở ra API. RLS bật, không có policy, không cấp quyền cho ai.
+--     Đường vào duy nhất là các hàm public.lq_* (security definer, chỉ anon gọi được).
+--   * Không dùng Supabase Auth. Máy giữ một mã bí mật 256 bit, bảng chỉ giữ SHA-256 của mã.
+--   * Đếm mục được dùng: ngày + mã ngẫu nhiên của máy + tên mục. Không nội dung, không nối với tên hay nickname. Xoá sau 30 ngày.
 --
 -- Lỗi dự kiến trả về mã, không raise: raise ghi chữ người dùng gõ vào log.
--- Safe-to-retry. File gốc ở repo bibeli; repo lacquanlen giữ bản y hệt để test.
--- Gỡ bỏ: drop schema lacquan cascade; drop các hàm public.lq_*; cron.unschedule('lacquan_purge').
--- ─────────────────────────────────────────────────────────────────────────────
+-- Gỡ bỏ: drop schema lacquan cascade; drop các hàm public.lq_*; select cron.unschedule('lacquan_purge').
 
 create schema if not exists lacquan;
 revoke all on schema lacquan from public, anon, authenticated;
 
--- One table, four kinds of rows.
+-- One table, five kinds of rows.
 create table if not exists lacquan.data (
   id              uuid primary key default gen_random_uuid(),
-  kind            text not null check (kind in ('person', 'link', 'hold', 'use')),
+  kind            text not null check (kind in ('person', 'link', 'hold', 'use', 'try')),
   at              timestamptz not null default now(),
   -- person: someone who turned friends on. hold: the nickname they had before, kept from others for 90 days (a = owner).
   key_hash        bytea unique,
@@ -40,11 +33,14 @@ create table if not exists lacquan.data (
   day             date,
   device          uuid,
   item            text check (item in ('garden', 'jar', 'let-go', 'wheel', 'note', 'breathe', 'mind', 'self-care', 'share', 'friends')),
+  -- try: how often one caller tried one thing in one stretch of time. key_hash names all three and cannot be read back.
+  tries           int,
   constraint data_shape check (case kind
-    when 'person' then num_nonnulls(key_hash, name, nickname, garden_open, bed) = 5 and num_nonnulls(a, b, state, day, device, item) = 0
-    when 'link' then num_nonnulls(a, b, state) = 3 and a <> b and num_nonnulls(key_hash, name, nickname, nick_changed_at, garden_open, bed, day, device, item) = 0
-    when 'hold' then num_nonnulls(a, nickname) = 2 and num_nonnulls(key_hash, name, nick_changed_at, garden_open, bed, b, state, day, device, item) = 0
-    else num_nonnulls(day, device, item) = 3 and num_nonnulls(key_hash, name, nickname, nick_changed_at, garden_open, bed, a, b, state) = 0 end)
+    when 'person' then num_nonnulls(key_hash, name, nickname, garden_open, bed) = 5 and num_nonnulls(a, b, state, day, device, item, tries) = 0
+    when 'link' then num_nonnulls(a, b, state) = 3 and a <> b and num_nonnulls(key_hash, name, nickname, nick_changed_at, garden_open, bed, day, device, item, tries) = 0
+    when 'hold' then num_nonnulls(a, nickname) = 2 and num_nonnulls(key_hash, name, nick_changed_at, garden_open, bed, b, state, day, device, item, tries) = 0
+    when 'try' then num_nonnulls(key_hash, tries) = 2 and num_nonnulls(name, nickname, nick_changed_at, garden_open, bed, a, b, state, day, device, item) = 0
+    else num_nonnulls(day, device, item) = 3 and num_nonnulls(key_hash, name, nickname, nick_changed_at, garden_open, bed, a, b, state, tries) = 0 end)
 );
 create unique index if not exists data_pair on lacquan.data (least(a, b), greatest(a, b)) where kind = 'link';
 create index if not exists data_a on lacquan.data (a) where a is not null;
@@ -77,7 +73,7 @@ create or replace function lacquan.words() returns table (word text, kind text) 
   ('dcmm', 'bad_nick'), ('clmm', 'bad_nick'), ('vcl', 'bad_nick'), ('vkl', 'bad_nick')
 $$;
 
--- Names: the same rules as src/services/nickname.js (docs/specs/1.11.md), plus the stricter ones in docs/specs/3.md in the lacquanlen repo.
+-- Names: the same rules as src/services/nickname.js (docs/specs/1.11.md), plus the stricter ones in docs/specs/3.md.
 create or replace function lacquan.has_domain(p text) returns boolean language sql immutable set search_path = '' as $$
   select p ~* '\.(com|net|org|vn|me|io)($|[^a-z0-9_])'
 $$;
@@ -172,10 +168,10 @@ $$;
 
 -- The caller. Null when the code belongs to nobody.
 create or replace function lacquan.who(p_key text) returns uuid language sql stable set search_path = '' as $$
-  select id from lacquan.data where key_hash = lacquan.hash(p_key)
+  select id from lacquan.data where kind = 'person' and key_hash = lacquan.hash(p_key)
 $$;
 
--- An unreadable form of the caller's address, only for counting tries; check_rate_limit rows go after a day.
+-- An unreadable form of the caller's address, only for counting tries; the rows of kind 'try' go after a day.
 create or replace function lacquan.address() returns text language plpgsql stable set search_path = '' as $$
 declare h json;
 begin
@@ -186,7 +182,9 @@ end $$;
 
 -- False when there were too many tries.
 create or replace function lacquan.may(p_what text, p_who text, p_max int, p_seconds int) returns boolean language sql volatile set search_path = '' as $$
-  select public.check_rate_limit('lq_' || p_what, p_who, p_max, p_seconds)
+  insert into lacquan.data as d (kind, key_hash, tries)
+    values ('try', sha256(convert_to(concat_ws('|', p_what, p_who, p_seconds, floor(extract(epoch from now()) / p_seconds)), 'UTF8')), 1)
+    on conflict (key_hash) do update set tries = d.tries + 1 returning tries <= p_max
 $$;
 
 -- Everything between two people happens one at a time: both rows are locked, always in the same order. False when one is gone.
@@ -220,6 +218,7 @@ create or replace function lacquan.purge() returns bigint language sql volatile 
       (kind = 'use' and day < (now() at time zone 'Asia/Ho_Chi_Minh')::date - 30)
       or (kind = 'hold' and at < now() - interval '90 days')
       or (kind = 'link' and state = 'declined' and at < now() - interval '30 days')
+      or (kind = 'try' and at < now() - interval '1 day')
     returning 1) select count(*) from gone
 $$;
 
@@ -361,7 +360,6 @@ language plpgsql volatile security definer set search_path = '' as $$
 declare v_day date := (now() at time zone 'Asia/Ho_Chi_Minh')::date;
 begin
   if p_device is null or p_item is null or p_item not in ('garden', 'jar', 'let-go', 'wheel', 'note', 'breathe', 'mind', 'self-care', 'share', 'friends') then return '{"code":"bad"}'; end if;
-  if (select logging_paused from public.db_health where id) then return '{"code":"slow"}'; end if;
   if not lacquan.may('log', lacquan.address(), 600, 3600) then return '{"code":"slow"}'; end if;
   if (select count(*) from lacquan.data where kind = 'use' and day = v_day) >= 10000 then return '{"code":"slow"}'; end if;
   insert into lacquan.data (kind, day, device, item) values ('use', v_day, p_device, p_item) on conflict do nothing;
@@ -390,5 +388,6 @@ begin
   end loop;
 end $$;
 
--- 03:30 UTC, after db_housekeeping (03:15).
+-- Every night, 03:30 UTC. The privacy page promises these deletions.
+do $$ begin if to_regnamespace('cron') is null then create extension pg_cron; end if; end $$;
 select cron.schedule('lacquan_purge', '30 3 * * *', $$select lacquan.purge()$$);

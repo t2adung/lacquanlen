@@ -14,7 +14,7 @@ Gộp pull request vào `main` là bản chính thức tự cập nhật. Mỗi 
 - Biến môi trường khi cần: `VITE_SUPABASE_URL`, `VITE_SUPABASE_KEY`, `VITE_ADSENSE_CLIENT`, `VITE_ADSENSE_SLOT`. Chỉ đặt khóa công khai, vì mọi biến `VITE_` đều nằm trong mã gửi tới trình duyệt.
 
 ## Bật kết bạn (khi đã sẵn sàng)
-Làm theo mục 5 của `docs/specs/3.md`: gộp migration ở repo `bibeli` trước, rồi mới đặt `VITE_SUPABASE_URL` và `VITE_SUPABASE_KEY` (khóa công khai, không phải `service_role`). Thiếu một trong hai biến thì màn Bạn bè giữ dòng "chưa mở" và app không đếm lượt dùng. Sau khi đặt, đọc lại trang riêng tư: các đoạn `deviceOn`, `usage`, `friends`, `serverOn`, `eraseOn` sẽ hiện.
+Làm theo mục 5 của `docs/specs/3.md`: chạy file SQL trong Supabase trước, rồi mới đặt `VITE_SUPABASE_URL` và `VITE_SUPABASE_KEY` (khóa công khai, không phải `service_role`). Thiếu một trong hai biến thì màn Bạn bè giữ dòng "chưa mở" và app không đếm lượt dùng. Sau khi đặt, đọc lại trang riêng tư: các đoạn `deviceOn`, `usage`, `friends`, `serverOn`, `eraseOn` sẽ hiện.
 Đã có người bật kết bạn rồi thì đừng gỡ hai biến này: khi đó nút xóa chỉ xóa được trên máy, phần trên máy chủ vẫn còn.
 
 ## Trước khi mở cho người khác

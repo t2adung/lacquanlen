@@ -1,4 +1,4 @@
-// The only place that talks to the shared database: functions lq_* of supabase/migrations/0090_lacquan.sql, over plain HTTPS.
+// The only place that talks to the database: functions lq_* of supabase/migrations/0001_lacquan.sql, over plain HTTPS.
 // Every answer has a code; 'net' means that no usable answer came back. Nothing about the visitor is ever put in the address.
 import { logEvent } from './log.js';
 

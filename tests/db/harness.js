@@ -1,4 +1,4 @@
-// Runs the real SQL (supabase/migrations, the same file as in the bibeli repo) on a throwaway PostgreSQL: unix socket only, own folder in the temp dir, removed at the end.
+// Runs the real SQL (supabase/migrations) on a throwaway PostgreSQL: unix socket only, own folder in the temp dir, removed at the end.
 // No driver: everything goes through psql. PG_BIN changes where the programs are looked for.
 import { execFileSync, spawn } from 'node:child_process';
 import { chownSync, closeSync, existsSync, mkdtempSync, openSync, readFileSync, readdirSync } from 'node:fs';
@@ -26,7 +26,7 @@ export function missing() {
   return '';
 }
 
-// What the shared project has before our SQL. "postgres" is not a superuser there, so it is not one here.
+// What a Supabase project has before our SQL. "postgres" is not a superuser there, so it is not one here.
 // anon and authenticated start with every default grant in "public", to prove that the SQL takes them away.
 const SUPABASE = `
   create role postgres login createdb createrole bypassrls;
@@ -38,19 +38,6 @@ const PROJECT = `
   alter default privileges for role postgres in schema public grant all on tables to anon, authenticated, service_role;
   alter default privileges for role postgres in schema public grant all on functions to anon, authenticated, service_role;
   alter default privileges for role postgres in schema public grant all on sequences to anon, authenticated, service_role;`;
-
-// The three things our SQL borrows from bibeli, copied from its migrations 0033, 0056 and 0078.
-const BIBELI = `
-  create table public.db_health (id boolean primary key default true check (id), logging_paused boolean not null default false); insert into public.db_health (id) values (true); alter table public.db_health enable row level security;
-  create table public.rate_limit_hits (bucket text not null, identifier text not null, window_start timestamptz not null, count int not null default 0, primary key (bucket, identifier, window_start)); alter table public.rate_limit_hits enable row level security;
-  create function public.check_rate_limit(p_bucket text, p_identifier text, p_max int, p_window_seconds int) returns boolean language plpgsql security definer set search_path = public, pg_temp as $$
-  declare v_window timestamptz := to_timestamp(floor(extract(epoch from now()) / p_window_seconds) * p_window_seconds); v_count int;
-  begin
-    insert into rate_limit_hits (bucket, identifier, window_start, count) values (p_bucket, p_identifier, v_window, 1)
-      on conflict (bucket, identifier, window_start) do update set count = rate_limit_hits.count + 1 returning count into v_count;
-    return v_count <= p_max;
-  end; $$;
-  revoke all on function public.check_rate_limit(text, text, int, int) from public, anon, authenticated;`;
 
 export const lit = (v) => {
   if (v === null || v === undefined) return 'null';
@@ -96,7 +83,6 @@ export async function startCluster() {
     await run('super', 'postgres', SUPABASE);
     await run('super', 'postgres', 'create database base owner postgres');
     await run('super', 'base', PROJECT);
-    await run('postgres', 'base', BIBELI);
     for (const f of readdirSync(MIGRATIONS).filter((x) => x.endsWith('.sql')).sort()) await run('postgres', 'base', readFileSync(join(MIGRATIONS, f), 'utf8'));
   } catch (e) { await stop(); throw e; }
 

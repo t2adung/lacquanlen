@@ -19,7 +19,7 @@ Chưa có: kết bạn thật (chờ đưa SQL lên), quảng cáo thật, app �
 | Nhật ký (log) | Chỉ ghi lỗi kỹ thuật và số đếm: máy nào (mã ngẫu nhiên) đã dùng mục gì, ngày nào. Cấm ghi chữ người dùng gõ. Xóa sau 30 ngày |
 | Chia sẻ | Chỉ ảnh khu vườn, qua bảng chia sẻ của máy. Mặc định ẩn nickname |
 | Bạn bè | Hai bên cùng đồng ý, thăm vườn của nhau, không chat, có chặn (chốt lại 31/12/2026: bỏ tặng hạt và báo cáo để chỉ còn 1 bảng) |
-| Database | Dùng chung với bibeli.net, đúng 1 bảng `lacquan.data` (chốt 31/12/2026). Mỗi máy giữ mã bí mật riêng, không dùng phần đăng nhập của bibeli |
+| Database | Project Supabase riêng, không dùng chung với bibeli.net; đúng 1 bảng `lacquan.data` (chốt 31/12/2026). Mỗi máy giữ mã bí mật riêng, không dùng Supabase Auth |
 | Hoa | Mỗi việc tốt nở 1 bông. 10 bông loài 1 mở loài 2, 20 bông loài 2 mở loài 3, rồi 30, 40… Loài đã mở thì trồng thêm thoải mái, nhưng chỉ bông của cấp hiện tại giúp lên cấp. Hoa không héo, cấp không tụt. Quá 1000 bông thì cất vườn cũ thành ảnh kỷ niệm và mở vườn mới. Thay cho kiểu đổi hoa hiếm bằng hạt |
 | Vườn | Hiển thị được tới 1000 bông (`src/services/gardenField.js`, luôn dùng `clear: true`): trời xanh, cây có thân cành lá, cỏ xanh phủ tới chân đồi |
 | Web | Nội dung nằm trong khung cố định 1080 px giữa trang; riêng cảnh vườn phủ hết chiều ngang |
@@ -78,13 +78,13 @@ Xong khi: người lạ mở link, tự chơi được mà không cần hướng
 
 ## Giai đoạn 3: Kết bạn (cần máy chủ)
 
-Làm lại ngày 31/12/2026 theo `docs/specs/3.md`: 1 bảng trong database của bibeli.net. Mã và kiểm thử đã xong, **chưa đưa lên database thật**, nên màn Bạn bè vẫn ghi "chưa mở".
+Làm lại ngày 31/12/2026 theo `docs/specs/3.md`: 1 bảng trong project Supabase riêng. Mã và kiểm thử đã xong, **chưa đưa lên database thật**, nên màn Bạn bè vẫn ghi "chưa mở".
 
 - [x] 3.1 SQL: 1 bảng, bật RLS, chỉ vào được qua hàm `lq_*`; mã bí mật thay cho đăng nhập.
 - [x] 3.2 Mời, đồng ý, chặn, thăm vườn; nickname duy nhất, lọc từ cấm ở máy chủ, đổi mỗi 30 ngày.
 - [x] 3.3 Đếm số người dùng từng mục, không lưu nội dung, không nối với tên.
 - [x] 3.4 Xóa tài khoản là xóa sạch trên máy chủ. Trang Riêng tư đã cập nhật.
-- [ ] 3.5 Gộp migration 0090 ở repo `bibeli`, đặt hai biến `VITE_SUPABASE_*` trên Vercel, thử bằng hai trình duyệt.
+- [ ] 3.5 Chạy `supabase/migrations/0001_lacquan.sql` trong SQL Editor, đặt hai biến `VITE_SUPABASE_*` trên Vercel, thử bằng hai trình duyệt.
 
 Xong khi: có test chứng minh một tài khoản không đọc hay sửa được dữ liệu của người khác.
 

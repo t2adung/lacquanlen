@@ -1,4 +1,4 @@
-// Names: `name` is shown and may repeat, `nick` is for adding friends. The server checks again with the same rules (supabase/migrations/0090_lacquan.sql, clean_name to nick_banned).
+// Names: `name` is shown and may repeat, `nick` is for adding friends. The server checks again with the same rules (supabase/migrations/0001_lacquan.sql, clean_name to nick_banned).
 const reserved = ['admin', 'moderator', 'support', 'system', 'official', 'hotro', 'quantri'], brand = ['lacquanlen', 'staypositive'];
 const blocked = ['fuck', 'shit', 'bitch', 'nigger', 'faggot', 'đụ', 'địt', 'lồn', 'cặc'];
 // Only for nicknames, where Vietnamese has no accents. Clear phrases only: "lon", "cac", "du", "buoi" are everyday words.
