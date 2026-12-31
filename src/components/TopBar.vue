@@ -6,7 +6,7 @@ defineProps({ title: String, back: String, seeds: Boolean });
 <template>
   <header class="topbar">
     <button v-if="back" class="round" :aria-label="$t('back')" @click="go(back)"><Icon name="back" /></button>
-    <h1>{{ title }}</h1>
+    <h1><slot name="title">{{ title }}</slot></h1>
     <slot />
     <button v-if="seeds" class="pill" :aria-label="$t('seedsN', { n: $n(store.wallet.seeds) }, store.wallet.seeds)" @click="go('seeds')"><Seed />{{ $t('seedsShort', { n: $n(store.wallet.seeds) }, store.wallet.seeds) }}</button>
   </header>

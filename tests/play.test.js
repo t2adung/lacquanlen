@@ -22,7 +22,8 @@ describe('speaking', () => {
     expect([r.lang, r.processLocally]).toEqual(['vi-VN', true]); r.onresult({ results: [[{ transcript: 'trời ' }], [{ transcript: ' đẹp' }]] }); r.onerror({ error: 'no-speech' }); r.onend(); expect(got).toEqual(['trời đẹp', 'no-speech']);
     listen({ lang: 'en', local: false, say: {} }, Rec); expect(Rec.last.processLocally).toBeUndefined();
   });
-  it('trusts the device only when it says so', async () => { expect(await staysHere('vi', Rec)).toBe(false); for (const [x, ok] of [['available', true], ['downloadable', false], ['unavailable', false]]) expect(await staysHere('vi', { available: async () => x })).toBe(ok); });
+  it('trusts the device only when it says so', async () => { const chrome = { userAgentData: { mobile: false, brands: [{ brand: 'Google Chrome' }] } }; expect(await staysHere('vi', Rec, chrome)).toBe(false); for (const [x, ok] of [['available', true], ['downloadable', false], ['unavailable', false]]) expect(await staysHere('vi', { available: async () => x }, chrome)).toBe(ok); });
+  it('never asks a browser where the question itself can crash the page', async () => { const available = vi.fn(async () => 'available'); for (const nav of [{}, { userAgentData: { mobile: false, brands: [{ brand: 'HeadlessChrome' }] } }, { userAgentData: { mobile: true, brands: [{ brand: 'Google Chrome' }] } }]) expect(await staysHere('vi', { available }, nav)).toBe(false); expect(available).not.toHaveBeenCalled(); });
   it('shows a microphone for joys and good deeds, but not for worries unless the sound stays here', async () => {
     vi.resetModules(); vi.stubGlobal('webkitSpeechRecognition', Rec); page();
     const { change, i18n } = await import('../src/i18n/index.js'); await change('vi'); const draw = async (v) => renderToString(createSSRApp((await import(`../src/views/${v}.vue`)).default).use(i18n));

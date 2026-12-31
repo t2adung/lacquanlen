@@ -5,7 +5,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Lexend,sy
 h1,h2,p{margin:0}h1,h2,strong,b{font-weight:500}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}button:disabled{cursor:default}h2{font-size:17px;line-height:1.3}
 :focus-visible{outline:3px solid var(--pri);outline-offset:3px}.sheet:focus,h1:focus{outline:0}
 .app{height:100%;height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--bg)}
-.stage{flex:1;min-height:0;position:relative;overflow:auto}
+.stage{flex:1;min-height:0;position:relative;overflow:auto;overflow-x:hidden}
 .icon{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .seed{width:18px;height:18px;flex:none}.seed.mid{width:56px;height:56px}.seed.big{width:88px;height:88px}
 
@@ -72,6 +72,19 @@ nav button{display:flex;flex-direction:column;align-items:center;justify-content
 @keyframes drop{from{transform:translateY(-240px) rotate(-120deg)}75%{transform:translateY(0) rotate(8deg)}88%{transform:translateY(-8px)}}
 @keyframes shake{20%{transform:rotate(-4deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
 @keyframes blow{from{transform:translateY(220px) scale(.3)}}@keyframes bob{50%{transform:translateY(-9px)}}
+/* arriving on the jar, wheel and let-go screens: played once, over in about two seconds, and nothing waits for it */
+.jarbox{animation:land .75s ease-out}.star.tumble{animation:tumble .6s ease-in var(--in) backwards}
+.wheel{animation:rollin .95s cubic-bezier(.2,.8,.3,1)}.wheel .disc{animation:roll 1.15s cubic-bezier(.2,.8,.3,1)}.wheel svg{animation:peg .5s ease-out .8s backwards}.disc span{animation:mark .4s ease-out calc(.65s + var(--n) * .06s) backwards}
+.split .side,.letgo .narrow,.letgo .told{animation:arrive .5s ease-out .2s backwards}
+.waft{position:absolute;bottom:0;margin-left:-20px;opacity:0;pointer-events:none;animation:waft 2.6s ease-out}
+@keyframes arrive{from{transform:translateY(10px);opacity:0}}
+@keyframes land{from{transform:translateY(-50%);opacity:0}50%{transform:translateY(0) scale(1.05,.94);opacity:1}72%{transform:translateY(-3%) scale(.98,1.02)}}
+@keyframes tumble{from{transform:translateY(calc(-230 * var(--u))) rotate(-160deg);opacity:0}20%{opacity:1}78%{transform:translateY(0) rotate(var(--r))}90%{transform:translateY(-7px) rotate(var(--r))}}
+@keyframes rollin{from{transform:translateX(-115%)}80%{transform:translateX(2%)}}
+@keyframes roll{from{rotate:-400deg}}
+@keyframes peg{from{transform:translateY(-34px);opacity:0}65%{transform:translateY(5px);opacity:1}}
+@keyframes mark{from{scale:0;opacity:0}70%{scale:1.35}}
+@keyframes waft{from{transform:translateY(30%) scale(.4);opacity:0}25%{opacity:.9}100%{transform:translate(14px,-46vh) scale(1.05);opacity:0}}
 @keyframes hear{50%{box-shadow:0 0 0 7px rgba(47,74,63,.18)}}
 @keyframes joy{0%{transform:translate(-50%,0) scale(.3);opacity:1}45%{transform:translate(calc(-50% + var(--dx)),var(--dy)) rotate(var(--r)) scale(1);opacity:1}100%{transform:translate(calc(-50% + var(--dx) * 1.25),calc(var(--dy) + 46vh)) rotate(calc(var(--r) * 2));opacity:0}}
 @keyframes care{0%{transform:translateY(20px) scale(.5);opacity:0}25%{opacity:.9}100%{transform:translate(var(--dx),-46vh) scale(1);opacity:0}}

@@ -1,7 +1,7 @@
 // Tiếng Việt. Only data and pure functions, no imports: scripts/shots.mjs reads this file in Node.
 export default {
   messages: {
-    brand: 'Lạc quan lên!', short: 'lacquanlen.', slogan: 'Những ngày tốt đẹp hơn đang ở phía trước', tagline: 'Mỗi ngày, thêm một chút tích cực',
+    brand: 'Lạc quan lên!', slogan: 'Những ngày tốt đẹp hơn đang ở phía trước', tagline: 'Mỗi ngày, thêm một chút tích cực',
     home: 'Trang chủ', explore: 'Khám phá', friends: 'Bạn bè', me: 'Tôi', menu: 'Menu chính', back: 'Quay lại', close: 'Đóng',
     enterGarden: 'Vào vườn của bạn', playLittle: 'Hôm nay trong vườn', seeAll: 'Xem tất cả',
     garden: 'Gieo điều tốt', gardenSub: 'Việc nhỏ, đổi thay lớn', jar: 'Gom niềm vui', jarSub: 'Cất giữ những điều đẹp đẽ',

@@ -2,7 +2,7 @@
 // With `partial: true` beside `messages`, missing words are shown in English.
 export default {
   messages: {
-    brand: 'Stay positive!', short: 'lacquanlen.', slogan: 'Better days are ahead', tagline: 'A little brighter, every day',
+    brand: 'Stay positive!', slogan: 'Better days are ahead', tagline: 'A little brighter, every day',
     home: 'Home', explore: 'Explore', friends: 'Friends', me: 'Me', menu: 'Main menu', back: 'Back', close: 'Close',
     enterGarden: 'Enter your garden', playLittle: 'Today in your garden', seeAll: 'See all',
     garden: 'Sow some good', gardenSub: 'Small acts, big change', jar: 'Gather joy', jarSub: 'Keep the lovely things',
