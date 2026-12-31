@@ -212,6 +212,16 @@ async function shoot({ lang, size: [width, height], list }) {
       if (!await page.locator(`.app.v-${want}`).count()) say(`${at}: không tới được màn ${want}`);
       if (['garden', 'gaze'].includes(want) && !await page.locator('.stage .scene canvas').count()) say(`${at}: không có cảnh 3D`);
       if (main[v] && !messages[lang][main[v]]) say(`${at}: thiếu chữ của nút chính "${main[v]}"`);
+      // The logo stands on every activity screen, whole and clear of the title and the buttons.
+      if (/^(flowers|past|jar|let-go|wheel|out|breathe|mind|self-care|garden)/.test(v) && !['breathe-run', 'breathe-body', 'breathe-held'].includes(v)) {
+        const wrong = await page.evaluate(() => {
+          const logo = document.querySelector('.stage .logo.mini'); if (!logo) return 'thiếu logo'; const a = logo.getBoundingClientRect();
+          if (a.width < 100 || a.left < 0 || a.top < 0 || a.right > innerWidth) return 'logo nhỏ hoặc bị cắt';
+          const hit = [...document.querySelectorAll('.topbar :is(button, h1), .total > :not(.logo)')].find((e) => { const b = e.getBoundingClientRect(); return b.width && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1; });
+          return hit && `logo đè lên "${hit.innerText || hit.ariaLabel}"`;
+        });
+        if (wrong) say(`${at}: ${wrong}`);
+      }
       const pic = page.locator('.pic img');
       if (v === 'share' || v === 'share-save') {
         const size = await pic.evaluate(async (i) => { await i.decode(); return `${i.naturalWidth}×${i.naturalHeight}`; }, null, { timeout: 60000 }).catch(() => 'không có');

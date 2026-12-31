@@ -12,7 +12,7 @@ function won() { over.value = true; moveTo(() => ended.value); }
 function back() { if (on.value < 0) { go('explore'); return; } const was = on.value; on.value = -1; over.value = false; moveTo(() => list.value.children[was]); }
 </script>
 <template>
-  <div class="page slim fit"><TopBar :title="$t(on < 0 ? 'mind' : `game_${games[on][0]}`)" :back="back" /><Drift kind="leaf" />
+  <div class="page slim fit"><TopBar logo :title="$t(on < 0 ? 'mind' : `game_${games[on][0]}`)" :back="back" /><Drift kind="leaf" />
     <div v-if="on < 0" class="slot"><p id="tro" class="lead want">{{ $t('mindAsk') }}</p>
       <div ref="list" class="opts" role="group" aria-labelledby="tro"><button v-for="([k, id], i) in games" :key="k" :style="{ '--i': i }" class="opt" @click="play(i)"><FlowerPic :id="id" /><span><b>{{ $t(`game_${k}`) }}</b><small>{{ $t(`game_${k}Sub`) }}</small></span></button></div>
       <p class="fine">{{ $t('mindSafe') }}</p></div>

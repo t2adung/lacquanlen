@@ -21,7 +21,7 @@ function back() {
 function plant() { ui.draft.garden = seedDraft(ui.draft.garden, task.value[2]); go('garden'); }
 </script>
 <template>
-  <div class="page slim fit"><TopBar :title="$t('care')" :back="back" /><Drift kind="heart" />
+  <div class="page slim fit"><TopBar logo :title="$t('care')" :back="back" /><Drift kind="heart" />
     <div v-if="step === 'pick'" class="slot"><p id="cam" class="lead want">{{ $t('careAsk') }}</p>
       <div ref="ways" class="feels" role="group" aria-labelledby="cam"><button v-for="([name], i) in lists.feels" :key="i" :style="{ '--i': i }" :class="look[i][0]" @click="choose(i)"><svg viewBox="0 0 44 44" aria-hidden="true"><path :d="look[i][1]" /></svg>{{ name }}</button></div>
       <p class="fine">{{ $t('careSafe') }}</p><button class="link end" @click="go('rules')">{{ $t('careHelp') }}</button></div>

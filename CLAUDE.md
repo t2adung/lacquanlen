@@ -23,7 +23,7 @@ Tên hiện trên màn hình: Gieo điều tốt (`garden`), Gom niềm vui (`ja
 - Không thêm chat, tìm người lạ, hay thu thập email, số điện thoại.
 - Nội dung ở "Nhẹ lòng" (tên cũ "Thả nỗi lo") không được lưu hay gửi. Không ghi bất kỳ chữ nào người dùng gõ vào log.
 - Không nói app "tốt cho não" hay chữa bệnh. Không giả lập tính năng chưa có.
-- Làm theo `docs/design/`. Nội dung web nằm trong khung 1080 px giữa trang, cảnh vườn phủ ngang; slogan nhỏ hơn logo; logo thẳng; vòng quay không lộ thử thách trước khi quay.
+- Làm theo `docs/design/`. Nội dung web nằm trong khung 1080 px giữa trang, cảnh vườn phủ ngang; slogan nhỏ hơn logo; logo thẳng; mọi màn hoạt động có logo nhỏ (`TopBar` với `logo`): điện thoại ở trên tên, web ở cạnh tên; vòng quay không lộ thử thách trước khi quay.
 - Nút tối thiểu 44px (chip gợi ý 32px). Tôn trọng `prefers-reduced-motion`.
 - Sửa giao diện xong, xem lại ở 360×640, 390×844, 820×1180, 1440×900, cả hai ngôn ngữ.
 - Không nói "xong" khi chưa có kết quả test hoặc ảnh chụp.

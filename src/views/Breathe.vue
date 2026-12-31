@@ -28,7 +28,7 @@ onUnmounted(() => { rest(); document.removeEventListener('visibilitychange', see
 </script>
 <template>
   <div class="hush" :class="{ sky: step !== 'pick' }"><Drift kind="petal" />
-    <div v-if="step === 'pick'" class="page slim fit"><TopBar :title="$t('breathe')" back="explore" />
+    <div v-if="step === 'pick'" class="page slim fit"><TopBar logo :title="$t('breathe')" back="explore" />
       <div class="slot"><p class="lead want" id="kieu">{{ $t('breatheAsk') }}</p>
         <div class="opts" role="group" aria-labelledby="kieu"><button v-for="([k, mark, c], i) in kinds" :key="k" :style="{ '--i': i }" class="opt" :aria-pressed="kind === k" @click="kind = k"><i :class="c" aria-hidden="true">{{ mark }}</i><span><b>{{ $t(`breath_${k}`) }}</b><small>{{ $t(`breath_${k}Sub`) }}</small></span></button></div>
         <p class="fine end">{{ $t('breatheSafe') }}</p><button ref="main" class="pri" data-main @click="start">{{ $t('breatheGo') }}</button></div>
