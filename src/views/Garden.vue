@@ -5,7 +5,7 @@ import { store, ui, go, newDay, useSeed, pace, toast } from '../store.js';
 import { RULES } from '../services/economy.js'; import { config, inLang } from '../services/config.js'; import { isOpen, plantFlower, progress } from '../services/flowers.js';
 import { lists } from '../i18n/index.js';
 import { human } from '../services/human.js';
-import GardenScene from '../components/GardenScene.vue'; import Mic from '../components/Mic.vue'; import Seed from '../components/Seed.vue'; import Sheet from '../components/Sheet.vue'; import FlowerPic, { tintOf } from '../components/FlowerPic.vue';
+import GardenScene from '../components/GardenScene.vue'; import Mic from '../components/Mic.vue'; import Seed from '../components/Seed.vue'; import LogoMark from '../components/LogoMark.vue'; import Drift from '../components/Drift.vue'; import Sheet from '../components/Sheet.vue'; import FlowerPic, { tintOf } from '../components/FlowerPic.vue';
 const { t, n: num } = useI18n();
 const input = ref(null), left = ref(0), opened = ref(null), panel = ref(null), looks = ref(null), halt = ref(null);
 // What was just said, kept as a function, so it changes with the language.
@@ -41,9 +41,9 @@ onUnmounted(stop);
 </script>
 <template>
   <div class="garden">
-    <div class="view"><GardenScene look="garden" :over="[panel, looks]" />
+    <div class="view"><GardenScene look="garden" :over="[panel, looks]" /><Drift kind="petal" />
       <div v-if="!ui.calm" class="frame">
-        <div class="total"><h1>{{ $t('flowersN', { n: $n(store.bed.length) }, store.bed.length) }}</h1><p>{{ store.name ? $t('gardenOf', { x: store.name }) : $t('yourGarden') }}</p></div>
+        <div class="total"><LogoMark class="mini" /><h1>{{ $t('flowersN', { n: $n(store.bed.length) }, store.bed.length) }}</h1><p>{{ store.name ? $t('gardenOf', { x: store.name }) : $t('yourGarden') }}</p></div>
         <div ref="looks" class="looks"><button type="button" @click="rest">{{ $t('rest') }}</button><button type="button" @click="go('gaze')">{{ $t('gaze') }}</button></div>
         <button class="pill" :aria-label="$t('seedsN', { n: $n(store.wallet.seeds) }, store.wallet.seeds)" @click="go('seeds')"><Seed />{{ $t('seedsShort', { n: $n(store.wallet.seeds) }, store.wallet.seeds) }}</button>
       </div>

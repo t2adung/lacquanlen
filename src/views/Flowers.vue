@@ -24,7 +24,7 @@ onMounted(() => { if (old.value) { io = new IntersectionObserver((e) => { if (e.
 onUnmounted(() => { gone = true; io?.disconnect(); pics.forEach((u) => u && URL.revokeObjectURL(u)); });
 </script>
 <template>
-  <div class="page"><TopBar :title="$t('flowers')" back="garden" seeds />
+  <div class="page"><TopBar logo :title="$t('flowers')" back="garden" seeds />
     <div class="gather">
       <div class="one">
         <div class="bloom" :class="{ shut: !cur.open }" :style="{ background: cur.bg }" aria-live="polite"><FlowerPic :id="cur.id" />

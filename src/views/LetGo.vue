@@ -31,7 +31,7 @@ async function pop(b, e) {
 }
 </script>
 <template>
-  <div class="page slim fit letgo"><TopBar :title="$t('letgo')" back="explore" />
+  <div class="page slim fit letgo"><TopBar logo :title="$t('letgo')" back="explore" />
     <p class="told" aria-live="polite">{{ said }}</p>
     <div class="air">
       <img v-for="[x, size, wait, pic] in drift" :key="x" class="waft" :src="src[pic]" alt="" :style="{ left: `${x}%`, width: `${size}px`, animationDelay: `${wait}s` }">

@@ -24,7 +24,7 @@ Chưa có: máy chủ, kết bạn thật, quảng cáo thật, app điện tho�
 | Vườn | Hiển thị được tới 1000 bông (`src/services/gardenField.js`, luôn dùng `clear: true`): trời xanh, cây có thân cành lá, cỏ xanh phủ tới chân đồi |
 | Web | Nội dung nằm trong khung cố định 1080 px giữa trang; riêng cảnh vườn phủ hết chiều ngang |
 | Chống spam | Mỗi 60 phút tối đa 10 bông hoa và 10 lần thả hũ. Phím Enter trong ô nhập không trồng, không thả. Bấm dồn dưới 0,8 giây chỉ tính một lần. Đã có trong mã: `hold()` ở `economy.js` |
-| Ngôn ngữ | Mặc định theo trình duyệt: máy tiếng Việt thì vi, còn lại en. Người dùng đổi bằng nút VI/EN, lựa chọn lưu trên máy. Không tự dịch chữ người dùng viết |
+| Ngôn ngữ | Mặc định tiếng Việt cho mọi máy (chủ dự án chốt 31/12/2026); link `?lang=en` mở tiếng Anh. Người dùng đổi bằng nút VI/EN, lựa chọn lưu trên máy. Không tự dịch chữ người dùng viết |
 | Địa chỉ | https://lacquanlen.bibeli.net |
 | Nơi đặt web | Vercel (chốt 31/12/2026) |
 | Nội dung | Đã duyệt 30/12/2026. Trích dẫn, hoa, thử thách, luật hạt giống nằm trong `content/noi-dung-duyet.xlsx`; app tải từ API lúc khởi động |
@@ -54,6 +54,14 @@ Lỗi đã thấy khi chạy thử:
 
 - [x] 1.12 Ngôn ngữ: tách `messages.js` thành `src/i18n/vi.js` và `en.js`, mỗi máy chỉ tải ngôn ngữ đang dùng; ngày và số dùng `Intl`; `?lang=en` trên link mở đúng ngôn ngữ; tiêu đề trang đổi theo ngôn ngữ. Thêm ngôn ngữ mới chỉ cần thêm một file; thiếu câu nào thì hiện tiếng Anh. Test: hai file cùng bộ khóa, không câu nào trống, chữ tiếng Anh không làm tràn nút ở 360 px.
 - [x] 1.13 Dựng lại giao diện web và điện thoại theo `docs/design/` (xem bảng đối chiếu trong `docs/DEM.md`).
+
+Bốn hoạt động mới ở Khám phá (1.16 tạm gác theo chủ dự án). BA: `docs/ba/kham-pha-moi.md`, bản vẽ: `docs/design/kham-pha-moi/`, đặc tả: `docs/specs/1.14.md` đến `1.17.md`:
+
+- [x] 1.14 Khám phá thêm ô, một lưới không chia nhóm; Một phút bình yên: thở theo hoa, 3 kiểu, khoảng 1 phút.
+- [x] 1.15 Thương mình: chọn cảm giác, nhận một việc nhỏ, gieo được vào vườn.
+- [ ] 1.16 Đổi góc nhìn (**tạm gác**): ô đã hiện ở Khám phá với nhãn "Sắp có", chưa bấm được. Khi làm: xem một chuyện từ 4 góc; chữ người dùng gõ không lưu, không gửi.
+- [x] 1.17 Khỏe trí: Tìm cặp hoa, Theo lối hoa, Bông khác lạ; không điểm, không tính giờ.
+- [x] 1.17b Hiệu ứng nhỏ khi mở tính năng (cánh hoa, tim, lá bay một lượt; thẻ hiện lần lượt), tắt khi máy bật giảm chuyển động.
 
 Xong khi: `npm test` đạt; nút chính luôn thấy được ở 360×640 mà không cuộn.
 
@@ -110,3 +118,4 @@ Xong khi: có test chứng minh một tài khoản không đọc hay sửa đư�
 
 1. Bỏ banner ở màn "Thả nỗi lo"? Đề xuất: bỏ, vì người dùng đang viết điều khó chịu.
 2. Android trước hay cả hai? Đề xuất: Android trước.
+3. Bốn hoạt động mới ở Khám phá: các câu còn mở ở mục 10 của `docs/ba/kham-pha-moi.md`, gồm việc có dùng AI ở Đổi góc nhìn không.

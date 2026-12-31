@@ -14,7 +14,8 @@ function find(x) {
   const s = String(x ?? '').toLowerCase(), all = codes();
   return all.find((c) => c.toLowerCase() === s) || all.find((c) => c.toLowerCase() === s.split('-')[0]);
 }
-export const choose = (search, saved, browser) => find(new URLSearchParams(search).get('lang')) || find(saved) || find(browser) || 'en';
+// The link, then the saved choice, then Vietnamese for everyone, whatever the browser speaks.
+export const choose = (search, saved) => find(new URLSearchParams(search).get('lang')) || find(saved) || 'vi';
 
 async function load(code) {
   const own = (await files[`./${code}.js`]()).default;
@@ -40,6 +41,6 @@ export async function change(to) {
 }
 // Before the first screen: the right language, or else English. false when neither can be fetched.
 export async function firstLang(saved) {
-  const code = choose(location.search, saved, navigator.language);
+  const code = choose(location.search, saved);
   return (await change(code)) || (code !== 'en' && (await change('en')));
 }

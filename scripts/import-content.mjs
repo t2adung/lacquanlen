@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import ExcelJS from 'exceljs';
 import { checkConfig } from '../src/services/checkConfig.js';
+import { careOk } from '../src/services/care.js';
 
 const all = process.argv.includes('--all'), out = new URL('../server/config.json', import.meta.url);
 const file = process.argv.slice(2).find((a) => a.endsWith('.xlsx')) || new URL('../content/noi-dung-duyet.xlsx', import.meta.url).pathname;
@@ -41,10 +42,13 @@ function guide(o) {
 const old = JSON.parse(readFileSync(out, 'utf8'));
 const keep = (rows, prev, what) => { if (rows.length) return rows; console.log(`- ${what}: chưa có dòng nào "Duyệt", giữ nội dung cũ`); return prev; };
 
+const feels = { 'Người mỏi': 'tired', 'Đầu óc rối': 'busy', 'Thấy cô đơn': 'alone', 'Đang tự trách': 'hard', 'Hết năng lượng': 'low', 'Đang ổn': 'fine' };
+
 const next = {
   quotes: keep(read('Trich dan').map((o) => ({ id: o['Mã'], topic: o['Chủ đề'], vi: o['Tiếng Việt'], en: o['Tiếng Anh (nguyên văn)'], ...source(o) })), old.quotes, 'Trích dẫn'),
   flowers: keep(read('Hoa').map((o) => ({ id: o['Mã'], level: num(o, 'Cấp'), vi: o['Tên tiếng Việt'], en: o['Tên tiếng Anh'], need: o['Số bông cần để lên cấp'] === '' ? null : num(o, 'Số bông cần để lên cấp'), price: num(o, 'Hạt giống mỗi bông') })), old.flowers, 'Hoa'),
   challenges: keep(read('Thu thach').map((o) => ({ id: o['Mã'], group: o['Nhóm'], vi: [o['Thử thách (tiếng Việt)'], o['Gợi ý (tiếng Việt)']], en: [o['Thử thách (tiếng Anh)'], o['Gợi ý (tiếng Anh)']], who: { 'Một mình': 'alone', 'Cùng người khác': 'together' }[o['Làm với ai']] || 'any', quiet: o['Độ ồn'] === 'Yên lặng', minutes: num(o, 'Số phút'), ...guide(o) })), old.challenges, 'Thử thách'),
+  care: keep(read('Thuong minh').map((o) => ({ id: o['Mã'], feel: feels[o['Cảm giác']], ...Object.fromEntries([['vi', 'tiếng Việt'], ['en', 'tiếng Anh']].map(([k, l]) => [k, ['Việc', 'Câu dẫn', 'Tên ngắn'].map((h) => o[`${h} (${l})`])])) })), old.care, 'Thương mình'),
   economy: { ...old.economy, ...Object.fromEntries(read('Luat hat giong').map((o) => [o['Mã'], num(o, 'Giá trị')])) },
 };
 // The sheet is sorted by topic; the app reads in order, so mix the topics once, the same way every time.
@@ -52,7 +56,7 @@ const mix = (q) => createHash('sha256').update(q.id).digest('hex');
 next.quotes = [...next.quotes].sort((a, b) => (mix(a) < mix(b) ? -1 : 1));
 const version = createHash('sha256').update(JSON.stringify(next)).digest('hex').slice(0, 12);
 const config = { schema: 1, version, ...next };
-const bad = checkConfig(config);
+const bad = checkConfig(config) || (careOk(config.care) ? '' : 'Thuong minh (mỗi cảm giác cần ít nhất 1 việc, đủ hai ngôn ngữ, tên ngắn tối đa 60 ký tự)');
 if (bad) throw new Error(`Nội dung chưa hợp lệ: ${bad}`);
 writeFileSync(out, `${JSON.stringify(config, null, 1)}\n`);
-console.log(`Xong. Phiên bản ${version}: ${config.quotes.length} câu, ${config.flowers.length} loài hoa, ${config.challenges.length} thử thách.`);
+console.log(`Xong. Phiên bản ${version}: ${config.quotes.length} câu, ${config.flowers.length} loài hoa, ${config.challenges.length} thử thách, ${config.care.length} việc chăm mình.`);
