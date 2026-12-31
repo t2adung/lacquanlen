@@ -93,3 +93,5 @@ describe('ads that are not connected yet', () => {
   it('gives no seeds for one', async () => { const { store, watchAd } = await import('../src/store.js'); const { seeds, ads } = store.wallet; expect(await watchAd()).toBe(0); expect(store.wallet).toMatchObject({ seeds, ads }); });
   it('says so on the privacy page, and has no sample left in the texts', () => { for (const f of Object.values(files)) { expect(sections()).toContain('ads'); expect(JSON.stringify(f)).not.toMatch(/quảng cáo mẫu|chỗ quảng cáo|sample ad|ad space/i); } });
 });
+
+it('the coffee code is offered on the Me page, and only shown when asked for', async () => { const html = await draw('Me'); expect(html).toContain(viFile.messages.coffee); expect(html).not.toContain('coffee-qr'); });
