@@ -1,33 +1,238 @@
-// Opens the built app like a real visitor and takes a picture of every screen.
-// npm run build && npm run shots   -> anh-chup/<ngôn ngữ>-<cỡ>-<màn>.png and a list of problems
-import { existsSync, mkdirSync, rmSync } from 'node:fs';
+// Opens the built app like a real visitor, takes a picture of every screen and checks it (docs/specs/1.13.md, part 6, points 1 to 7).
+// npm run build && npm run shots              -> anh-chup/<ngôn ngữ>-<cỡ>-<màn>.png and a list of problems
+// npm run shots garden past                   -> only these screens or passes
+// PORT=4190 DIST=/tmp/a/dist OUT=/tmp/a/anh npm run shots   -> two people can run it at the same time
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { chromium } from 'playwright-core';
-import { preview } from 'vite';
+import { build, preview } from 'vite';
+import vi from '../src/i18n/vi.js';
+import en from '../src/i18n/en.js';
+import { missing, startCluster } from '../tests/db/harness.js'; import { fakeServer } from '../tests/db/fakeServer.js';
 
-const chrome = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((p) => p && existsSync(p));
-const only = process.argv.slice(2);
+const messages = { vi: vi.messages, en: en.messages };
+const { PORT = 4179, DIST = 'dist', OUT = 'anh-chup' } = process.env;
+const chrome = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/opt/pw-browsers/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((p) => p && existsSync(p));
 const sizes = [[360, 640], [390, 844], [820, 1180], [1440, 900]];
-const views = ['home', 'explore', 'garden', 'jar', 'let-go', 'wheel', 'seeds', 'friends', 'me', 'alerts', 'nickname', 'rules', 'backup'].filter((v) => !only.length || only.includes(v));
-const server = await preview({ preview: { port: 4179 } }), url = server.resolvedUrls.local[0];
+const views = ['home', 'explore', 'garden', 'gaze', 'flowers', 'jar', 'let-go', 'wheel', 'seeds', 'friends', 'me', 'alerts', 'nickname', 'rules', 'backup', 'privacy', 'contact'];
+const passes = ['first', 'first-privacy', 'first-contact', 'calm', 'share', 'share-save', 'share-empty', 'out', 'wheel-open', 'wheel-swapped', 'past']; // no data yet; the two pages open to people who have not signed up; resting for 40 seconds; a browser that can send pictures, one that cannot, a garden with no flowers; no seeds left, seen after a press on the wheel; the longest challenge open, before and after the free swap; a garden of 1,000 flowers put away
+// Friends switched on: a second build that talks to tests/db/fakeServer.js, with the real SQL on a throwaway PostgreSQL. One visitor goes through all of them, in this order.
+const mates = ['friends-start', 'friends-taken', 'friends-on', 'friends-menu', 'friends-asked', 'visit', 'nickname-on', 'privacy-on', 'me-wiping', 'first-on'];
+// The main button of each screen, marked data-main, and the text it carries.
+const main = { home: 'enterGarden', garden: 'plant', flowers: 'plantThis', jar: 'drop', 'let-go': 'blow', wheel: 'spin', 'wheel-open': 'spin', 'wheel-swapped': 'spin', first: 'begin', nickname: 'save', share: 'shareGo', 'share-save': 'savePic', 'share-empty': 'giftGo', 'friends-start': 'turnOn', 'friends-taken': 'turnOn', visit: 'visitGive', 'nickname-on': 'save', 'first-on': 'begin' };
+// Words each screen must show, and words it must not.
+const says = { me: ['Mây Nhỏ', '@maynho'], friends: ['Mây Nhỏ', '@maynho', 'nickLocal'], first: ['showName', 'nickname', 'startNote', 'privacy'], privacy: ['privacy'], contact: ['contact', 'contactText', 'contactBug', 'contactNote'], 'first-privacy': ['privacy'], 'first-contact': ['contact', 'contactText'], nickname: ['nickLocal'], share: ['showNick', 'savePic', 'shareSafe'], 'share-save': ['shareNo', 'shareSafe'], 'share-empty': ['gazeEmpty'], out: ['outTitle', 'outText', 'outAd', 'outJar', 'tomorrow'], 'wheel-open': ['swap', 'challenge', 'didIt'], 'wheel-swapped': ['challenge', 'didIt'], 'friends-start': ['turnOnText', 'bothAgree'], 'friends-taken': ['taken'], 'friends-on': ['seenAs', 'letVisit', 'addBy', 'accept', 'decline', 'giveOne', 'visitGo', 'gardenShut', 'given'], 'friends-menu': ['blockHint', 'block', 'report'], 'friends-asked': ['blockHint', 'block', 'report', 'given'], 'first-on': ['startOn'], visit: ['visitSafe', 'visitAsk'], 'nickname-on': ['nickKeep'], 'privacy-on': ['Supabase'] };
+const never = { me: ['#1234'], friends: ['#1234'], 'share-save': ['shareGo'], 'share-empty': ['showNick', 'shareGo', 'savePic'], wheel: ['swap', 'didIt'], 'wheel-swapped': ['swap'] };
+const still = ['home', 'garden', 'jar', 'let-go', 'wheel', 'wheel-open', 'wheel-swapped']; // never scroll at 360×640
+const only = process.argv.slice(2), odd = only.filter((v) => ![...views, ...passes, ...mates].includes(v));
+if (odd.length) { console.log(`Không có màn: ${odd.join(', ')}. Chọn trong: ${[...views, ...passes, ...mates].join(', ')}`); process.exit(1); }
+const { challenges } = JSON.parse(readFileSync(new URL('../server/config.json', import.meta.url)));
+const longest = (lang) => challenges.reduce((a, b) => (b[lang].join('').length > a[lang].join('').length ? b : a));
+const wanted = (v) => !only.length || only.includes(v);
+
+const joys = {
+  vi: ['Cà phê sáng nay rất ngon', 'Mẹ gọi điện hỏi thăm', 'Được khen ở chỗ làm', 'Trời mát, đi bộ về nhà', 'Con mèo nằm cạnh cả buổi', 'Ăn tối cùng cả nhà', 'Ngủ một giấc thật sâu'],
+  en: ['The coffee was perfect today', 'Mom called to say hi', 'Got praised at work', 'Walked home in cool air', 'The cat sat with me all day', 'Dinner with the whole family', 'Slept really well'],
+};
+const sample = (lang, planted, seeds = 6) => ({ v: 1, lang, ready: true, nick: 'Mây Nhỏ', tag: '1234', planted, jar: joys[lang].map((t, i) => ({ t, d: `2026-03-${10 + i}T09:20:00.000Z` })), wallet: { seeds, day: new Date().toLocaleDateString('sv'), jar: 0, challenge: 0, ads: 0 } });
+
+// Runs inside the page. Returns the problems found, in Vietnamese.
+function inspect({ view, width, height, need, fixed }) {
+  const out = [], $$ = (q, el = document) => [...el.querySelectorAll(q)], box = (el) => el.getBoundingClientRect(), px = (n) => Math.round(n * 10) / 10;
+  const stage = document.querySelector('.stage'), area = box(stage);
+  const seen = (el) => { const r = box(el); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
+  const name = (el) => `<${el.tagName.toLowerCase()}${typeof el.className === 'string' && el.className ? `.${el.className.trim().replace(/\s+/g, '.')}` : ''}> "${(el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40)}"`;
+
+  // 1. nothing wider than the screen
+  for (const el of [document.documentElement, ...$$('.app,.stage,.scrim')]) if (el.scrollWidth > el.clientWidth) out.push(`1 tràn ngang ${el.scrollWidth - el.clientWidth}px ở ${el === document.documentElement ? 'html' : name(el).split('>')[0]}>`);
+
+  // 2. the main button is in full view and nothing covers it
+  if (need) {
+    const all = $$('[data-main]').filter(seen);
+    if (all.length !== 1) out.push(`2 cần đúng 1 nút data-main, đang có ${all.length}`);
+    for (const el of all) {
+      const r = box(el);
+      if (!el.textContent.includes(need)) out.push(`2 data-main phải là nút "${need}", đang là ${name(el)}`);
+      const l = Math.max(0, area.left), t = Math.max(0, area.top), rr = Math.min(width, area.right), b = Math.min(height, area.bottom);
+      if (r.left < l - 0.5 || r.top < t - 0.5 || r.right > rr + 0.5 || r.bottom > b + 0.5) out.push(`2 nút chính nằm ngoài vùng nhìn thấy: ${px(r.left)},${px(r.top)} tới ${px(r.right)},${px(r.bottom)}, vùng thấy ${px(l)},${px(t)} tới ${px(rr)},${px(b)}`);
+      else if ([0.1, 0.5, 0.9].some((k) => !el.contains(document.elementFromPoint(r.left + r.width * k, r.top + r.height / 2)))) out.push('2 nút chính bị che');
+    }
+  }
+
+  // 3. no scrolling on the smallest phone
+  if (fixed) for (const el of [stage, ...$$('*', stage).filter((e) => !e.matches('textarea,select') && /auto|scroll/.test(getComputedStyle(e).overflowY))]) if (el.scrollHeight > el.clientHeight + 1) out.push(`3 phải cuộn ${el.scrollHeight - el.clientHeight}px ở ${name(el).split('>')[0]}>`);
+
+  // 4. no cut text in buttons, headings and cards. A picture may run past its card on purpose, so the words are measured too.
+  const textOut = (el) => {
+    const r = box(el), walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), range = document.createRange();
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) { if (!n.data.trim()) continue; range.selectNodeContents(n); for (const q of range.getClientRects()) if (q.left < r.left - 1 || q.right > r.right + 1 || q.top < r.top - 1 || q.bottom > r.bottom + 1) return true; }
+    return false;
+  };
+  const ask = view === 'garden' ? document.querySelector('label[for=viec]') : null, told = new Set();
+  for (const el of $$('button,h1,h2,h3,label,.card,.tile,.box,.bloom,.preview,.preview>div,.rows>*,[data-card]')) {
+    if (!seen(el) || (ask && (el === ask || ask.contains(el)))) continue;
+    for (const e of [el, ...$$('*', el)]) {
+      if (told.has(e) || e instanceof SVGElement || e.matches('input,select,textarea,option,img') || (ask && (e === ask || e.contains(ask))) || !e.textContent.trim() || !e.clientWidth) continue;
+      const css = getComputedStyle(e); if (e !== el && !/hidden|clip/.test(css.overflow)) continue;
+      const dx = e.scrollWidth - e.clientWidth, dy = e.scrollHeight - e.clientHeight;
+      if ((dx > 1 || dy > 1) && (css.textOverflow === 'ellipsis' || textOut(e))) { told.add(e); out.push(`4 chữ bị cắt ${dx > 1 ? `ngang ${dx}px ` : ''}${dy > 1 ? `dọc ${dy}px ` : ''}ở ${name(e)}`); }
+    }
+  }
+
+  // 5. big enough to tap
+  for (const el of $$('.app button,.app a[href],.app input[type=range]').filter(seen)) {
+    const r = box(el), min = el.closest('.chips') ? 32 : 44;
+    if (r.width < min - 0.01 || r.height < min - 0.01) out.push(`5 nút nhỏ ${px(r.width)}×${px(r.height)}, cần ${min}: ${name(el)}`);
+  }
+
+  // 6. centred column on the web, short fields on a tablet
+  if (width === 1440) {
+    const pages = $$('.page').filter(seen);
+    if (!pages.length && !['home', 'garden', 'gaze', 'calm', 'visit'].includes(view)) out.push('6 không thấy .page');
+    for (const el of pages) { const r = box(el), off = (r.left + r.right) / 2 - (area.left + area.right) / 2; if (r.width > 1080.5) out.push(`6 .page rộng ${px(r.width)}px`); if (Math.abs(off) > 1) out.push(`6 .page lệch giữa ${px(off)}px`); }
+  }
+  if (width === 820 && ['jar', 'wheel', 'wheel-open', 'wheel-swapped', 'let-go'].includes(view)) for (const el of $$('input,.pri,.sec,.soft', stage).filter(seen)) if (box(el).width > 560.5) out.push(`6 rộng ${px(box(el).width)}px, tối đa 560: ${name(el)}`);
+
+  // 7. enough garden to look at
+  if (view === 'garden' && width === 360) { const c = document.querySelector('.stage canvas'), h = c ? box(c).height : 0; if (h < 270) out.push(`7 cảnh vườn cao ${px(h)}px, cần 270`); }
+  if (view.startsWith('wheel')) { const h = box(document.querySelector('.wheel')).height; if (h < 200) out.push(`7 vòng quay cao ${px(h)}px, cần 200`); }
+  return out;
+}
+
+const server = await preview({ build: { outDir: DIST }, preview: { port: Number(PORT) } }), url = server.resolvedUrls.local[0];
 const browser = await chromium.launch({ executablePath: chrome, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-rmSync('anh-chup', { recursive: true, force: true }); mkdirSync('anh-chup');
+mkdirSync(OUT, { recursive: true });
+for (const f of readdirSync(OUT)) if (/^(vi|en)-\d+-[a-z-]+\.png$/.test(f)) rmSync(join(OUT, f)); // only our own pictures, OUT may be any folder
 let bad = 0;
 const say = (x) => { bad += 1; console.log('LỖI', x); };
-for (const lang of ['vi', 'en']) for (const [width, height] of sizes) {
+
+async function shoot({ lang, size: [width, height], list }) {
   const page = await browser.newPage({ viewport: { width, height }, locale: lang });
-  let at = '';
-  page.on('pageerror', (e) => say(`${at}: ${e.message}`));
-  await page.addInitScript(([l, day]) => { if (!localStorage.getItem('lacquan.v1')) localStorage.setItem('lacquan.v1', JSON.stringify({ v: 1, lang: l, ready: true, nick: 'may.nho', tag: '1234', planted: 28, wallet: { seeds: 6, day, jar: 0, challenge: 0, ads: 0 } })); }, [lang, new Date().toLocaleDateString('sv')]);
-  await page.goto(url);
-  for (const v of views) {
-    at = `${lang} ${width}×${height} ${v}`;
-    await page.evaluate((h) => { location.hash = h; }, v);
-    await page.waitForTimeout(v === 'home' || v === 'garden' ? 1500 : 350);
-    if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) say(`${at}: tràn ngang`);
-    await page.screenshot({ path: `anh-chup/${lang}-${width}-${v}.png` });
+  const turn = list[0].startsWith('wheel-') ? { id: longest(lang).id, out: list[0] === 'wheel-swapped' ? challenges.find((c) => c !== longest(lang)).id : '', done: false } : undefined;
+  let at = `${lang} ${width}×${height}`;
+  try {
+    page.on('pageerror', (e) => say(`${at}: ${e.message}`));
+    if (!list[0].startsWith('first')) await page.addInitScript((s) => { if (!localStorage.getItem('lacquan.v1') && !localStorage.getItem('lacquan.v2')) localStorage.setItem('lacquan.v1', JSON.stringify(s)); }, { ...sample(lang, { past: 1028, 'share-empty': 0 }[list[0]] ?? 28, list[0] === 'out' ? 0 : 6), turn });
+    if (list[0].startsWith('share')) await page.addInitScript((can) => { navigator.canShare = can ? () => true : undefined; navigator.share = can ? async () => {} : undefined; }, list[0] === 'share');
+    await page.goto(list[0].startsWith('first-') ? `${url}#${list[0].slice(6)}` : url); // straight to the page, as from a link
+    await page.waitForSelector('.app', { timeout: 10000 }); // drawn once the language file is here
+    // Half-typed names survive a visit to the privacy and contact pages, are never saved, and each page opens at its top with the title in focus.
+    if (list[0] === 'first') {
+      at = `${lang} ${width}×${height} first, đi và về`; const t = messages[lang], link = (name) => page.getByRole('button', { name, exact: true });
+      const top = async (what) => { await page.waitForTimeout(100); const [y, tag] = await page.evaluate(() => [document.querySelector('.stage').scrollTop, document.activeElement.tagName]); if (y || tag !== 'H1') say(`${at}: ${what} mở ở ${y}px, tiêu điểm ở ${tag}`); };
+      await page.fill('#ten', 'Dở Dang'); await page.fill('#nick', 'tu.go'); await link(t.privacy).click(); await top('riêng tư'); await link(t.contact).click(); await top('liên hệ'); await link(t.back).click(); await page.waitForTimeout(100);
+      const got = await page.evaluate(() => [document.querySelector('#ten')?.value, document.querySelector('#nick')?.value, JSON.stringify(localStorage)]);
+      if (got[0] !== 'Dở Dang' || got[1] !== 'tu.go') say(`${at}: mất tên đang gõ, còn "${got[0]}" và "${got[1]}"`);
+      if (/Dở Dang|tu\.go/.test(got[2])) say(`${at}: tên đang gõ bị ghi xuống máy`);
+      await page.goto('about:blank'); await page.goto(url); await page.waitForSelector('.app', { timeout: 10000 });
+    }
+    for (const v of list) {
+      at = `${lang} ${width}×${height} ${v}`;
+      if (!v.startsWith('first')) await page.evaluate((h) => { location.hash = h; }, { calm: 'garden', past: 'flowers', 'share-save': 'share', 'share-empty': 'share', out: 'wheel', 'wheel-open': 'wheel', 'wheel-swapped': 'wheel' }[v] || v);
+      await page.waitForTimeout(350);
+      await page.evaluate(() => document.fonts.ready);
+      // A canvas means a 3D scene: wait until it is built, then give it time to draw.
+      const built = await page.waitForFunction(() => { const c = document.querySelector('.stage canvas'); return !c || (c.__garden && c.classList.contains('on')); }, null, { timeout: 60000 }).catch(() => null);
+      if (!built) say(`${at}: cảnh 3D không dựng được`);
+      // The right screen, not Home after a wrong address, and a scene where there must be one.
+      const want = { first: 'nickname', 'first-privacy': 'privacy', 'first-contact': 'contact', calm: 'garden', past: 'flowers', 'share-save': 'share', 'share-empty': 'share', out: 'wheel', 'wheel-open': 'wheel', 'wheel-swapped': 'wheel' }[v] || v;
+      if (!await page.locator(`.app.v-${want}`).count()) say(`${at}: không tới được màn ${want}`);
+      if (['garden', 'gaze'].includes(want) && !await page.locator('.stage canvas').count()) say(`${at}: không có cảnh 3D`);
+      if (main[v] && !messages[lang][main[v]]) say(`${at}: thiếu chữ của nút chính "${main[v]}"`);
+      const pic = page.locator('.pic img');
+      if (v === 'share' || v === 'share-save') {
+        const size = await pic.evaluate(async (i) => { await i.decode(); return `${i.naturalWidth}×${i.naturalHeight}`; }, null, { timeout: 60000 }).catch(() => 'không có');
+        if (size !== '960×1280') say(`${at}: ảnh chia sẻ ${size}, cần 960×1280`);
+        const h = (await pic.boundingBox().catch(() => null))?.height || 0; if (h < 160) say(`${at}: ảnh chia sẻ cao ${h}px, cần 160`);
+      }
+      if (v === 'out') await page.locator('[data-main]').click();
+      const text = await page.locator(v === 'out' ? '.sheet' : '.stage').innerText();
+      for (const k of says[v] || []) if (!text.includes(messages[lang][k] || k)) say(`${at}: thiếu chữ "${messages[lang][k] || k}"`);
+      if (turn && !longest(lang)[lang].every((x) => text.includes(x))) say(`${at}: thiếu chữ của thử thách dài nhất`);
+      for (const k of never[v] || []) if (text.split('\n').some((x) => (k === '#1234' ? x.includes(k) : x.trim() === messages[lang][k]))) say(`${at}: thừa chữ "${messages[lang][k] || k}"`);
+      if (v === 'calm') await page.getByRole('button', { name: messages[lang].rest, exact: true }).click({ timeout: 60000 });
+      if (await page.evaluate(() => !!document.querySelector('.stage canvas'))) await page.waitForTimeout(1500);
+      if (v === 'calm' && await page.locator('.ad,nav').count()) say(`${at}: còn quảng cáo hoặc menu khi đang ngắm`);
+      if (v.startsWith('first') && await page.locator('.ad,nav').count()) say(`${at}: có quảng cáo hoặc menu khi chưa đăng ký`);
+      if (v === 'past') {
+        const head = page.getByRole('heading', { name: messages[lang].past, exact: true });
+        await head.evaluate((h) => h.scrollIntoView({ block: 'start' }), null, { timeout: 10000 });
+        const drawn = await head.evaluateHandle((h) => new Promise((done) => { const end = Date.now() + 60000, look = () => { const ok = [...document.querySelectorAll('.stage img')].some((i) => h.compareDocumentPosition(i) & 4 && i.complete && i.naturalWidth >= 900); if (ok || Date.now() > end) done(ok); else setTimeout(look, 250); }; look(); })).then((h) => h.jsonValue());
+        if (!drawn) say(`${at}: chưa có ảnh kỷ niệm của vườn đã cất`);
+      }
+      // Short animations jump to their end, so nothing is caught half way; endless ones keep going.
+      await page.evaluate(() => document.getAnimations().forEach((a) => { try { a.finish(); } catch { /* endless */ } }));
+      const key = main[v];
+      for (const x of await page.evaluate(inspect, { view: v, width, height, need: key && messages[lang][key], fixed: width === 360 && still.includes(v) })) say(`${at}: ${x}`);
+      await page.screenshot({ path: join(OUT, `${lang}-${width}-${v}.png`) });
+    }
+  } catch (e) { say(`${at}: ${e.message.split('\n')[0]}`); } finally { await page.close(); }
+}
+const run = async (jobs, n) => { await Promise.all(Array.from({ length: n }, async () => { while (jobs.length) await shoot(jobs.shift()); })); };
+const each = (list) => (list.length ? ['vi', 'en'].flatMap((lang) => sizes.map((size) => ({ lang, size, list }))) : []);
+// Four visitors at a time: the 3D garden is drawn by the CPU here, so more would only slow each other down. The garden of 1,000 comes last, two at a time.
+await run([...each(views.filter(wanted)), ...['first', 'first-privacy', 'first-contact'].filter(wanted).flatMap((v) => each([v])), ...each(['calm'].filter(wanted))], 4);
+for (const v of ['share', 'share-save', 'share-empty', 'out', 'wheel-open', 'wheel-swapped'].filter(wanted)) await run(each([v]), 2);
+await run(each(['past'].filter(wanted)), 2);
+
+async function meet(db, back, page0, { lang, size: [width, height] }) {
+  const t = messages[lang], page = await browser.newPage({ viewport: { width, height }, locale: lang }); let at = `${lang} ${width}×${height}`;
+  const press = (name) => page.getByRole('button', { name, exact: true }).click(), hash = (h) => page.evaluate((x) => { location.hash = x; }, h);
+  const join_ = async (nick, name, bed = 0) => { const id = crypto.randomUUID(); await db.admin(`insert into auth.users (id) values ('${id}')`); await db.rpc(id, 'create_profile', name, nick, 10); await db.admin(`update app.gardens set bed = array_fill('F01'::text, array[${bed}]) || array_fill('F02'::text, array[${bed}]) where user_id = '${id}'`); return id; };
+  const look = async (v) => {
+    at = `${lang} ${width}×${height} ${v}`; if (!wanted(v)) return;
+    await page.waitForTimeout(350); await page.evaluate(() => document.fonts.ready);
+    if (v === 'visit') { if (!await page.waitForFunction(() => document.querySelector('.stage canvas.on')?.__garden, null, { timeout: 60000 }).catch(() => null)) say(`${at}: cảnh 3D không dựng được`); await page.waitForTimeout(800); }
+    const text = await page.locator('.stage').innerText(); for (const k of says[v] || []) if (!text.includes(t[k] || k)) say(`${at}: thiếu chữ "${t[k] || k}"`);
+    if (v === 'visit' && await page.locator('.ad,nav').count()) say(`${at}: có quảng cáo hoặc menu khi thăm vườn`);
+    await page.evaluate(() => document.getAnimations().forEach((a) => { try { a.finish(); } catch { /* endless */ } }));
+    for (const x of await page.evaluate(inspect, { view: v, width, height, need: main[v] && t[main[v]] })) say(`${at}: ${x}`);
+    await page.screenshot({ path: join(OUT, `${lang}-${width}-${v}.png`) });
+  };
+  try {
+    page.on('pageerror', (e) => say(`${at}: ${e.message}`));
+    await page.addInitScript((s) => { if (!localStorage.length) localStorage.setItem('lacquan.v1', JSON.stringify(s)); }, sample(lang, 28, 14));
+    await page.goto(page0); await page.waitForSelector('.app'); await hash('friends'); await page.waitForSelector('#nick'); await look('friends-start');
+    const held = async (what, want) => { await page.waitForTimeout(120); const got = await page.evaluate(() => { const e = document.activeElement; return e.tagName === 'H1' ? 'H1' : e.id || e.getAttribute('aria-label') || e.textContent.trim(); }); if (got !== want) say(`${at}: bàn phím sau khi ${what} ở "${got}", cần "${want}"`); };
+    const key = async (name) => { await page.getByRole('button', { name, exact: true }).focus(); await page.keyboard.press('Enter'); };
+    if (back.calls.length || await page.evaluate(() => performance.getEntriesByType('resource').some((r) => /supabase|\/dist-/.test(r.name)))) say(`${at}: đã gọi máy chủ hoặc tải thư viện khi chưa bấm bật`);
+    await join_('maynho', 'Người Khác'); await press(t.turnOn); await page.waitForSelector('.chips button'); await look('friends-taken');
+    await page.locator('.chips button').first().focus(); await page.keyboard.press('Enter'); await held('chọn gợi ý', t.turnOn); await page.keyboard.press('Enter'); await page.waitForSelector('.mates'); await held('bật kết bạn', 'H1');
+    const nick = await db.value(`select nickname from app.profiles where nickname like 'maynho_%'`), me = await db.value(`select id from app.profiles where nickname = '${nick}'`);
+    const names = lang === 'vi' ? ['Sóc Nâu', 'Nắng Sớm', 'Trà Đào', 'Lá Xanh'] : ['Brown Squirrel', 'Early Sun', 'Peach Tea', 'Green Leaf'];
+    const ids = [await join_('socnau', names[0]), await join_('nangsom', names[1], 60), await join_('tradao', names[2], 10), await join_('laxanh', names[3]), await join_('w.mmmmmmmmmmmmmmmmmm', 'WMWMWMWMWMWMWMWMWMWM', 5)];
+    for (const id of ids) await db.rpc(id, 'ask_friend', nick); for (const id of ids.slice(1)) await db.rpc(me, 'answer_friend', id, true); await db.rpc(ids[3], 'set_garden_open', false);
+    await db.admin(`update app.profiles set created_at = now() - interval '9 days'`); await page.reload(); await page.waitForSelector('.people'); await key(t.giveX.replace('{x}', names[2])); await page.getByText(t.gave.replace('{x}', names[2])).waitFor(); await held('tặng hạt', `${t.given}, ${names[2]}`); await look('friends-on');
+    if (await db.value(`select seeds from app.wallets where user_id = '${me}'`) !== '9') say(`${at}: tặng hạt không trừ đúng 1`);
+    const dots = page.getByRole('button', { name: t.optionsX.replace('{x}', names[1]), exact: true }); await dots.click(); await page.locator('.people li', { hasText: names[1] }).locator('button').last().click(); await page.waitForTimeout(100); await look('friends-menu');
+    if (await db.value('select count(*) from app.blocks') !== '0') say(`${at}: bấm dồn vào ••• làm báo cáo nhầm`);
+    await press(t.close); await held('đóng bảng chọn', t.optionsX.replace('{x}', names[1]));
+    await key(t.optionsX.replace('{x}', names[0])); await held('mở bảng chọn của lời mời', t.blockX.replace('{x}', names[0])); await look('friends-asked'); await page.keyboard.press('Escape'); await held('bấm Esc', t.optionsX.replace('{x}', names[0]));
+    await key(t.acceptX.replace('{x}', names[0])); await page.getByRole('button', { name: t.giveX.replace('{x}', names[0]), exact: true }).waitFor(); await held('đồng ý', t.visitX.replace('{x}', names[0]));
+    await key(t.optionsX.replace('{x}', 'WMWMWMWMWMWMWMWMWMWM')); await page.waitForTimeout(850); await page.keyboard.press('Enter'); await page.getByText(t.blocked.replace('{x}', 'WMWMWMWMWMWMWMWMWMWM')).waitFor(); await page.waitForTimeout(120);
+    if (!await page.evaluate(() => !!document.activeElement.closest('.people li,#ma'))) say(`${at}: bàn phím mất chỗ sau khi chặn`); if (await db.value('select count(*) from app.blocks') !== '1') say(`${at}: chưa chặn được`);
+    await hash('let-go'); await page.fill('.letgo input', 'DAU-NOI-LO'); await page.locator('[data-main]').click(); await page.waitForSelector('.bub'); if (back.calls.some((c) => c.text.includes('DAU-NOI-LO')) || await page.evaluate(() => JSON.stringify(localStorage).includes('DAU-NOI-LO'))) say(`${at}: nỗi lo bị lưu hoặc gửi`);
+    await hash('friends'); await page.waitForSelector('.people'); await press(t.visitX.replace('{x}', names[1])); await page.waitForSelector('.visit .pri'); await look('visit');
+    await key(t.visitGive); await page.getByText(t.visitGave, { exact: true }).waitFor(); await held('tặng khi thăm vườn', t.visitGiven);
+    if (await page.evaluate(() => location.href).then((u) => u.includes(ids[1]))) say(`${at}: mã người bạn nằm trên địa chỉ`);
+    await hash('nickname'); await page.waitForSelector('#nick'); await look('nickname-on'); await hash('privacy'); await page.waitForSelector('.by'); await look('privacy-on');
+    at = `${lang} ${width}×${height} xóa tài khoản`; const answered = back.rule; await hash('me'); back.rule = () => 'lost'; await press(t.wipe); await press(t.wipeYes); await page.getByText(t.wipeFail).waitFor();
+    if (!await page.evaluate(() => JSON.parse(localStorage.getItem('lacquan.v2')).jar.length)) say(`${at}: mất dữ liệu khi không có mạng`);
+    let go; back.rule = () => new Promise((ok) => { go = ok; }); await press(t.wipe); await press(t.wipeYes); await look('me-wiping'); at = `${lang} ${width}×${height} đang xóa`;
+    await page.keyboard.press('Escape'); await page.locator('.scrim').click({ position: { x: 5, y: 5 } }); await page.getByRole('button', { name: t.keep, exact: true }).click({ force: true }); if (!await page.getByRole('button', { name: t.wiping, exact: true }).count()) say(`${at}: bảng đóng được khi đang xóa`);
+    back.rule = answered; go(); await page.waitForSelector('#ten'); if (await page.getByText(t.wipeFail).count()) say(`${at}: còn báo chưa xóa sau khi đã xóa`); await look('first-on'); if (await db.value(`select count(*) from auth.users where id = '${me}'`) !== '0' || await page.evaluate(() => localStorage.getItem('lacquan.friends'))) say(`${at}: tài khoản vẫn còn`);
+  } catch (e) { say(`${at}: ${e.message.split('\n')[0]}`); await page.screenshot({ path: join(OUT, 'loi.png') }).catch(() => {}); } finally { await page.close(); }
+}
+if (mates.some(wanted)) {
+  const why = missing(); if (why) console.log(`BỎ QUA các màn kết bạn: ${why}`);
+  else {
+    const folder = mkdtempSync(join(tmpdir(), 'lacquan-ban-')), back = Number(PORT) + 2; Object.assign(process.env, { VITE_SUPABASE_URL: `http://127.0.0.1:${back}`, VITE_SUPABASE_KEY: 'khoa' });
+    await build({ logLevel: 'error', build: { outDir: folder, emptyOutDir: true } });
+    const pg = await startCluster(), site = await preview({ build: { outDir: folder }, preview: { port: Number(PORT) + 1 } });
+    try { for (const job of each(['friends-on'])) { const db = await pg.database(), fake = await fakeServer(db, back); await meet(db, fake, site.resolvedUrls.local[0], job); await fake.stop(); } } finally { await site.close(); await pg.stop(); rmSync(folder, { recursive: true, force: true }); }
   }
-  await page.close();
 }
 await browser.close(); await server.close();
-console.log(bad ? `${bad} lỗi` : 'Không có lỗi', '- ảnh ở anh-chup/');
+console.log(bad ? `${bad} lỗi` : 'Không có lỗi', `- ảnh ở ${OUT}/`);
 process.exit(bad ? 1 : 0);

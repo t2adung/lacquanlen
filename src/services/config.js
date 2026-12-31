@@ -4,6 +4,7 @@ import { shallowRef } from 'vue';
 import bundled from '../../server/config.json';
 import { checkConfig } from './checkConfig.js';
 import { RULES } from './economy.js';
+import { lang } from '../i18n/index.js';
 
 const KEY = 'lacquan.config.v1', URL_ = import.meta.env.VITE_CONFIG_URL || '';
 export const config = shallowRef(bundled);
@@ -23,6 +24,6 @@ export async function loadConfig(url = URL_, get = globalThis.fetch) {
     return 'fresh';
   } catch { return 'failed'; }
 }
-export const notes = (lang) => config.value.quotes.map((q) => [q[lang], (lang === 'vi' && q.byVi) || [q.by, q.work, q.part].filter(Boolean).join(', ')]);
-export const tasks = (lang) => config.value.challenges.map((t) => t[lang]);
-export const rares = () => config.value.flowers.filter((f) => f.group === 'rare').slice(0, 4);
+export const inLang = (o) => o[lang.value] ?? o.en; // a language without its own content shows the English one
+export const notes = () => config.value.quotes.map((q) => [inLang(q), (lang.value === 'vi' && q.byVi) || [q.by, q.work, q.part].filter(Boolean).join(', ')]);
+export const tasks = () => config.value.challenges.map((c) => ({ id: c.id, words: inLang(c) }));

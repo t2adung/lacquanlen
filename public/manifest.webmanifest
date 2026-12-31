@@ -1,1 +1,1 @@
-{ "name": "Lạc quan lên! / Stay positive!", "short_name": "Lạc quan lên!", "start_url": "./", "display": "standalone", "background_color": "#f6f8f6", "theme_color": "#d3e7f1", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }
+{ "name": "Lạc quan lên!", "short_name": "Lạc quan lên!", "start_url": "./", "display": "standalone", "background_color": "#f6f8f6", "theme_color": "#d3e7f1", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }

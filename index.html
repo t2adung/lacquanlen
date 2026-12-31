@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Lạc quan lên!</title>
+<title>Lạc quan lên! / Stay positive!</title>
 <meta name="claude:search" content="A calm, minimalist break-time web app called Lạc quan lên! or Stay positive!, in Vietnamese and English. Plant small good deeds in a 3D flower garden, keep happy moments in a jar of stars, turn worries into bubbles, spin a wheel of surprise challenges and read short encouraging quotes. Seeds are earned and spent while playing.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#d3e7f1">
@@ -11,6 +11,8 @@
 </head>
 <body>
 <div id="app"></div>
+<!-- Shown by main.js when no language file can be fetched, so its words cannot live in src/i18n/. -->
+<div id="fail" role="alert" hidden style="position:fixed;inset:0;padding:30vh 24px 0;text-align:center"><p>Chưa tải được trang / <span lang="en">Couldn’t load the page</span></p><button type="button" class="pri" style="margin:16px auto 0;padding:0 24px"><span>Tải lại / <span lang="en">Reload</span></span></button></div>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>

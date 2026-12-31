@@ -36,3 +36,12 @@ export function earn(w, kind) {
   w.seeds += amount;
   return amount;
 }
+// What the queued actions will still change in the server's wallet. price: flower id to its cost.
+export function owed(ops, price) {
+  const sum = { seeds: 0, jar: 0, challenge: 0, ads: 0 };
+  for (const { kind, flower } of ops) {
+    if (kind === 'plant') sum.seeds -= price(flower); else if (kind === 'spin') sum.seeds -= RULES.spinCost;
+    else { const [amount, key] = { jar: [RULES.jarReward, 'jar'], challenge: [RULES.challengeReward, 'challenge'], ad: [RULES.adReward, 'ads'] }[kind]; sum.seeds += amount; sum[key] += 1; }
+  }
+  return sum;
+}

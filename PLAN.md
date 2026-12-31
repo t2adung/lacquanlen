@@ -37,22 +37,22 @@ Chưa có: máy chủ, kết bạn thật, quảng cáo thật, app điện tho�
 
 Lỗi đã thấy khi chạy thử:
 
-- [ ] 1.1 Ô "Thả nỗi lo" cao bất thường ở Trang chủ và Khám phá, đẩy nút "Vào khu vườn" lệch khỏi ảnh vườn trên điện thoại. Class `.sky` của ô trùng với `.sky` của màn Thả nỗi lo (`min-height: 340px`).
-- [ ] 1.2 Ngắm vườn 40 giây: bảng nhịp thở nhảy lên đầu trang. `.garden` dùng `space-between`, khi ẩn thanh tiêu đề thì chỉ còn một phần tử.
-- [ ] 1.3 Màn chào: logo đè lên hoa nên khó đọc.
-- [ ] 1.4 Màn hình rộng: hoa và cỏ chỉ phủ phần giữa, hai bên trống; slogan đè lên cây.
-- [ ] 1.5 Máy tính bảng: ô nhập và nút của Hũ niềm vui, Vòng quay bị kéo quá rộng.
-- [ ] 1.6 Máy 360×640: Hũ, Vòng quay, Thả nỗi lo phải cuộn mới thấy nút chính.
-- [ ] 1.7 Tiêu đề màn đổi Nickname to hơn các màn khác.
-- [ ] 1.8 Kiểm tra nốt: mọi màn ở 1440×900, tiếng Anh ở mọi cỡ, độ mượt của vườn trên Android tầm trung, bàn phím ảo che ô nhập.
+- [x] 1.1 Ô "Thả nỗi lo" cao bất thường ở Trang chủ và Khám phá, đẩy nút "Vào khu vườn" lệch khỏi ảnh vườn trên điện thoại. Class `.sky` của ô trùng với `.sky` của màn Thả nỗi lo (`min-height: 340px`).
+- [x] 1.2 Ngắm vườn 40 giây: bảng nhịp thở nhảy lên đầu trang. `.garden` dùng `space-between`, khi ẩn thanh tiêu đề thì chỉ còn một phần tử.
+- [x] 1.3 Màn chào: logo đè lên hoa nên khó đọc.
+- [x] 1.4 Màn hình rộng: hoa và cỏ chỉ phủ phần giữa, hai bên trống; slogan đè lên cây.
+- [x] 1.5 Máy tính bảng: ô nhập và nút của Hũ niềm vui, Vòng quay bị kéo quá rộng.
+- [x] 1.6 Máy 360×640: Hũ, Vòng quay, Thả nỗi lo phải cuộn mới thấy nút chính.
+- [x] 1.7 Tiêu đề màn đổi Nickname to hơn các màn khác.
+- [x] 1.8 Kiểm tra nốt: mọi màn ở 1440×900, tiếng Anh ở mọi cỡ, độ mượt của vườn trên Android tầm trung, bàn phím ảo che ô nhập. Đã rà bằng Chromium; độ mượt và bàn phím ảo còn chờ thử trên máy thật.
 
-- [ ] 1.9 Excel đã duyệt và nạp ngày 30/12/2026 (205 câu, 10 loài hoa, 40 thử thách, 15 luật). Vòng quay đã rút kiểu xáo bài; còn thiếu nút đổi 1 lần miễn phí.
-- [ ] 1.10 Hoa lên cấp: chọn loài khi trồng, đếm bông theo loài, màn Bộ sưu tập, thay `garden3d.js` bằng `gardenField.js`. Chuyển dữ liệu cũ (`planted`, `rare`) sang cách đếm mới.
+- [x] 1.9 Excel đã duyệt và nạp ngày 30/12/2026 (205 câu, 10 loài hoa, 40 thử thách, 15 luật). Vòng quay đã rút kiểu xáo bài; còn thiếu nút đổi 1 lần miễn phí.
+- [x] 1.10 Hoa lên cấp: chọn loài khi trồng, đếm bông theo loài, màn Bộ sưu tập, thay `garden3d.js` bằng `gardenField.js`. Chuyển dữ liệu cũ (`planted`, `rare`) sang cách đếm mới.
 
-- [ ] 1.11 Cập nhật mã theo thiết kế mới: bỏ năm sinh, tách tên hiển thị và nickname, thêm màn Chia sẻ khu vườn. Bản web không có máy chủ thì chưa kiểm tra trùng được, nên phải ghi rõ nickname chỉ được giữ khi có mạng ở Giai đoạn 3.
+- [x] 1.11 Cập nhật mã theo thiết kế mới: bỏ năm sinh, tách tên hiển thị và nickname, thêm màn Chia sẻ khu vườn. Bản web không có máy chủ thì chưa kiểm tra trùng được, nên phải ghi rõ nickname chỉ được giữ khi có mạng ở Giai đoạn 3.
 
-- [ ] 1.12 Ngôn ngữ: tách `messages.js` thành `src/i18n/vi.js` và `en.js`, mỗi máy chỉ tải ngôn ngữ đang dùng; ngày và số dùng `Intl`; `?lang=en` trên link mở đúng ngôn ngữ; tiêu đề trang đổi theo ngôn ngữ. Thêm ngôn ngữ mới chỉ cần thêm một file; thiếu câu nào thì hiện tiếng Anh. Test: hai file cùng bộ khóa, không câu nào trống, chữ tiếng Anh không làm tràn nút ở 360 px.
-- [ ] 1.13 Dựng lại giao diện web và điện thoại theo `docs/design/` (xem bảng đối chiếu trong `docs/DEM.md`).
+- [x] 1.12 Ngôn ngữ: tách `messages.js` thành `src/i18n/vi.js` và `en.js`, mỗi máy chỉ tải ngôn ngữ đang dùng; ngày và số dùng `Intl`; `?lang=en` trên link mở đúng ngôn ngữ; tiêu đề trang đổi theo ngôn ngữ. Thêm ngôn ngữ mới chỉ cần thêm một file; thiếu câu nào thì hiện tiếng Anh. Test: hai file cùng bộ khóa, không câu nào trống, chữ tiếng Anh không làm tràn nút ở 360 px.
+- [x] 1.13 Dựng lại giao diện web và điện thoại theo `docs/design/` (xem bảng đối chiếu trong `docs/DEM.md`).
 
 Xong khi: `npm test` đạt; nút chính luôn thấy được ở 360×640 mà không cuộn.
 
@@ -61,21 +61,23 @@ Xong khi: `npm test` đạt; nút chính luôn thấy được ở 360×640 mà 
 - [ ] 2.0 API cấu hình: web và `/api/config` cùng nằm trên Cloudflare Pages (`functions/api/config.js`), đọc `server/config.json`. Bản cho Vercel vẫn còn trong `server/` nếu muốn dùng; gói Vercel Hobby không cho dùng thương mại.
 - [ ] 2.1 Repo Git, chạy test và build tự động mỗi pull request.
 - [ ] 2.2 Cloudflare Pages (gói miễn phí dùng được cho mục đích thương mại; Vercel Hobby thì không).
-- [ ] 2.3 Tên miền `lacquanlen.bibeli.net`, trang chính sách riêng tư, trang liên hệ.
+- [ ] 2.3 Tên miền `lacquanlen.bibeli.net`, trang chính sách riêng tư, trang liên hệ. (Đã xong hai trang riêng tư và liên hệ; còn tên miền, email và tên người vận hành.)
 - [ ] 2.4 Mời 5–10 người chơi thử, ghi lại chỗ họ bối rối.
 
 Xong khi: người lạ mở link, tự chơi được mà không cần hướng dẫn.
 
 ## Giai đoạn 3: Kết bạn (cần máy chủ)
 
-- [ ] 3.1 Supabase: đăng nhập ẩn danh kèm CAPTCHA.
-- [ ] 3.2 Bảng `profiles`, `friendships`, `seed_gifts`, `gardens`, `reports`. Bật phân quyền theo dòng (RLS) cho mọi bảng.
-- [ ] 3.3 Giới hạn số lời mời và số hạt tặng mỗi ngày ở máy chủ. Không gợi ý người lạ; phải gõ đúng nickname.
-- [ ] 3.4 Lọc nickname lại ở máy chủ, danh sách từ theo từng ngôn ngữ.
-- [ ] 3.5 Xóa tài khoản là xóa sạch trên máy chủ. Cập nhật trang Riêng tư.
-- [ ] 3.6 Thăm vườn: máy chủ chỉ lưu số khóm hoa và loại hoa hiếm, không lưu chữ người dùng gõ. Khi có tặng hạt, số hạt phải do máy chủ giữ.
-- [ ] 3.7 Nickname duy nhất: cột `nickname` viết thường, có ràng buộc UNIQUE; máy chủ lưu là bước quyết định, kiểm tra khi đang gõ chỉ để gợi ý. Hai người bấm cùng lúc thì một người nhận lỗi và được gợi ý tên khác. Giữ lại tên cấm (admin, support). Đổi tối đa 1 lần mỗi 30 ngày; nickname cũ khóa 90 ngày để tránh giả danh. Giới hạn số lần kiểm tra mỗi phút.
-- [ ] 3.8 Log: danh sách trường được phép ghi, có test chặn nội dung người dùng lọt vào log.
+Mã và kiểm thử 3.1–3.8 đã xong, chạy trên PostgreSQL tạm. **Chưa nối Supabase thật**, nên màn Bạn bè vẫn ghi "chưa mở". Việc cần làm để mở: mục 10 của `docs/specs/3.md`.
+
+- [x] 3.1 Supabase: đăng nhập ẩn danh kèm CAPTCHA.
+- [x] 3.2 Bảng `profiles`, `friendships`, `seed_gifts`, `gardens`, `reports`. Bật phân quyền theo dòng (RLS) cho mọi bảng.
+- [x] 3.3 Giới hạn số lời mời và số hạt tặng mỗi ngày ở máy chủ. Không gợi ý người lạ; phải gõ đúng nickname.
+- [x] 3.4 Lọc nickname lại ở máy chủ, danh sách từ theo từng ngôn ngữ.
+- [x] 3.5 Xóa tài khoản là xóa sạch trên máy chủ. Cập nhật trang Riêng tư.
+- [x] 3.6 Thăm vườn: máy chủ chỉ lưu số khóm hoa và loại hoa hiếm, không lưu chữ người dùng gõ. Khi có tặng hạt, số hạt phải do máy chủ giữ.
+- [x] 3.7 Nickname duy nhất: cột `nickname` viết thường, có ràng buộc UNIQUE; máy chủ lưu là bước quyết định, kiểm tra khi đang gõ chỉ để gợi ý. Hai người bấm cùng lúc thì một người nhận lỗi và được gợi ý tên khác. Giữ lại tên cấm (admin, support). Đổi tối đa 1 lần mỗi 30 ngày; nickname cũ khóa 90 ngày để tránh giả danh. Giới hạn số lần kiểm tra mỗi phút.
+- [x] 3.8 Log: danh sách trường được phép ghi, có test chặn nội dung người dùng lọt vào log.
 
 Xong khi: có test chứng minh một tài khoản không đọc hay sửa được dữ liệu của người khác.
 

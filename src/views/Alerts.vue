@@ -12,9 +12,9 @@ async function flip(k) {
 </script>
 <template>
   <div class="page slim"><TopBar :title="$t('alerts')" back="me" />
-    <div class="preview"><div><img :src="icon" alt="" width="44" height="44"><p><b>{{ $t('brand') }}<time>{{ store.alerts.time }}</time></b>{{ $t('alertSample') }}</p></div><small>{{ $t('alertLook') }}</small></div>
-    <div class="rows"><button v-for="[k, a, b] in rows" :key="k" role="switch" :aria-checked="store.alerts[k]" @click="flip(k)"><span>{{ $t(a) }}<small>{{ $t(b) }}</small></span><i class="switch" /></button>
+    <div class="duo tall"><div class="preview"><div><img :src="icon" alt="" width="44" height="44"><p><b>{{ $t('brand') }}<time>{{ store.alerts.time }}</time></b>{{ $t('alertSample') }}</p></div><small>{{ $t('alertLook') }}</small></div>
+    <div class="rows high"><button v-for="[k, a, b] in rows" :key="k" role="switch" :aria-checked="store.alerts[k]" @click="flip(k)"><span>{{ $t(a) }}<small>{{ $t(b) }}</small></span><i class="switch" /></button>
       <div><label for="gio">{{ $t('dailyTime') }}</label><select id="gio" v-model="store.alerts.time"><option v-for="h in times" :key="h">{{ h }}</option></select></div></div>
-    <p class="fine">{{ $t('alertWeb') }}</p>
+    <div class="foot"><p class="fine">{{ $t('alertCap') }}</p><p class="fine">{{ $t('alertWeb') }}</p></div></div>
   </div>
 </template>
