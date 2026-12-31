@@ -24,7 +24,7 @@ Chưa có: máy chủ, kết bạn thật, quảng cáo thật, app điện tho�
 | Vườn | Hiển thị được tới 1000 bông (`src/services/gardenField.js`, luôn dùng `clear: true`): trời xanh, cây có thân cành lá, cỏ xanh phủ tới chân đồi |
 | Web | Nội dung nằm trong khung cố định 1080 px giữa trang; riêng cảnh vườn phủ hết chiều ngang |
 | Chống spam | Mỗi 60 phút tối đa 10 bông hoa và 10 lần thả hũ. Phím Enter trong ô nhập không trồng, không thả. Bấm dồn dưới 0,8 giây chỉ tính một lần. Đã có trong mã: `hold()` ở `economy.js` |
-| Ngôn ngữ | Mặc định theo trình duyệt: máy tiếng Việt thì vi, còn lại en. Người dùng đổi bằng nút VI/EN, lựa chọn lưu trên máy. Không tự dịch chữ người dùng viết |
+| Ngôn ngữ | Mặc định tiếng Việt cho mọi máy (chủ dự án chốt 31/12/2026); link `?lang=en` mở tiếng Anh. Người dùng đổi bằng nút VI/EN, lựa chọn lưu trên máy. Không tự dịch chữ người dùng viết |
 | Địa chỉ | https://lacquanlen.bibeli.net |
 | Nơi đặt web | Vercel (chốt 31/12/2026) |
 | Nội dung | Đã duyệt 30/12/2026. Trích dẫn, hoa, thử thách, luật hạt giống nằm trong `content/noi-dung-duyet.xlsx`; app tải từ API lúc khởi động |

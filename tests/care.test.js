@@ -14,9 +14,9 @@ beforeEach(() => {
   vi.stubGlobal('document', { documentElement: {}, createElement: () => ({}), querySelector: () => null }); vi.stubGlobal('navigator', { language: 'vi' }); vi.stubGlobal('location', { hash: '', search: '', href: 'https://a.b/' });
 });
 describe('the small things', () => {
-  it('three for each of six feelings, in both languages, short enough for the garden', () => {
-    expect(careOk(bundled.care)).toBe(true); expect(bundled.care).toHaveLength(18); expect(new Set(bundled.care.map((c) => c.id)).size).toBe(18);
-    for (const f of FEELS) expect(bundled.care.filter((c) => c.feel === f), f).toHaveLength(3);
+  it('at least three for each of six feelings, in both languages, short enough for the garden', () => {
+    expect(careOk(bundled.care)).toBe(true); expect(new Set(bundled.care.map((c) => c.id)).size).toBe(bundled.care.length);
+    for (const f of FEELS) expect(bundled.care.filter((c) => c.feel === f).length, f).toBeGreaterThanOrEqual(3);
     for (const c of bundled.care) for (const l of ['vi', 'en']) { expect(c[l], c.id).toHaveLength(3); expect(c[l][2].length, c.id).toBeLessThanOrEqual(SHORT); }
     for (const f of [viFile, enFile]) expect(f.lists.feels).toHaveLength(FEELS.length);
   });
@@ -27,7 +27,7 @@ describe('an older or broken copy', () => {
     const next = but(care); expect(checkConfig(next)).toBe('');
     const { loadConfig, cares, config } = await import('../src/services/config.js'), { RULES } = await import('../src/services/economy.js'), { change, i18n } = await import('../src/i18n/index.js'); await change('vi');
     expect(await loadConfig('x', async () => ({ ok: true, json: async () => next }))).toBe('fresh'); expect([config.value.version, RULES.adReward]).toEqual(['v2', 7]);
-    for (const f of FEELS) expect(cares(f)).toHaveLength(3);
+    for (const f of FEELS) expect(cares(f).length).toBeGreaterThanOrEqual(3);
     expect(await renderToString(createSSRApp((await import('../src/views/SelfCare.vue')).default).use(i18n))).toContain('Đang tự trách');
   });
   it('a good new list is used', async () => { const { loadConfig, cares } = await import('../src/services/config.js'), { change } = await import('../src/i18n/index.js'); await change('en'); await loadConfig('x', async () => ({ ok: true, json: async () => but(bundled.care.map((c) => ({ ...c, en: ['New', 'line', 'short'] }))) })); expect(cares('low')[0].words[0]).toBe('New'); });

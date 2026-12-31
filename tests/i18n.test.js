@@ -66,12 +66,15 @@ for (const code of ['vi', 'en']) it(`tells every date of 2026 as before, in ${co
 });
 
 describe('which language', () => {
-  it('goes by the link, the saved choice, the browser, then English', () => {
-    for (const [search, saved, browser, want] of [
-      ['?lang=en', 'vi', 'vi', 'en'], ['?lang=EN', 'vi', 'vi', 'en'], ['?a=1&lang=en-US', 'vi', 'vi', 'en'], ['?lang=xx', 'vi', 'en', 'vi'], ['?lang=', 'en', 'vi', 'en'],
-      ['', 'vi', 'en', 'vi'], ['', '', 'vi-VN', 'vi'], ['', '', 'fr', 'en'], ['', undefined, undefined, 'en'],
-      ['', 'xx', 'vi-VN', 'vi'], ['', null, 'vi', 'vi'], ['', 5, 'vi', 'vi'], ['', {}, 'vi', 'vi'], ['', '__proto__', 'vi', 'vi'], ['', 'index', 'vi', 'vi'],
-    ]) expect(I.choose(search, saved, browser), JSON.stringify([search, saved, browser])).toBe(want);
+  it('goes by the link, the saved choice, then Vietnamese', () => {
+    for (const [search, saved, want] of [
+      ['?lang=en', 'vi', 'en'], ['?lang=EN', 'vi', 'en'], ['?a=1&lang=en-US', 'vi', 'en'], ['?lang=xx', 'en', 'en'], ['?lang=', 'en', 'en'],
+      ['', 'vi', 'vi'], ['', 'en', 'en'], ['', '', 'vi'], ['', undefined, 'vi'], ['?lang=xx', '', 'vi'],
+      ['', 'xx', 'vi'], ['', null, 'vi'], ['', 5, 'vi'], ['', {}, 'vi'], ['', '__proto__', 'vi'], ['', 'index', 'vi'],
+    ]) expect(I.choose(search, saved), JSON.stringify([search, saved])).toBe(want);
+  });
+  it('is Vietnamese on a first visit, even with an English browser', async () => {
+    vi.stubGlobal('navigator', { language: 'en-US' }); const { store } = await import('../src/store.js'); expect(store.lang).toBe('vi'); expect(await I.firstLang(store.lang)).toBe(true); expect(I.lang.value).toBe('vi');
   });
   it('opens with a damaged saved choice', async () => {
     for (const bad of [5, null, {}, [], 'xx', '']) {

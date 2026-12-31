@@ -131,15 +131,16 @@ async function kind(page, v, lang, say, at) {
   const all = care.map((c) => ({ feel: c.feel, words: c[lang] })), top = all.reduce((a, b) => (b.words[0].length + b.words[1].length > a.words[0].length + a.words[1].length ? b : a)), same = all.filter((c) => c.feel === top.feel);
   const was = await saved(), i = [...new Set(all.map((c) => c.feel))].indexOf(top.feel), open = () => page.locator('.feels button').nth(i).click(); await open();
   if (await page.evaluate(() => document.activeElement.tagName) !== 'STRONG') say(`${at}: tiêu điểm không ở việc vừa hiện`);
-  for (const c of [...same.slice(1), same[0]]) { await press(t.careOther); if (await words() !== c.words[0]) say(`${at}: "Việc khác" sai thứ tự`); }
-  for (let n = same.indexOf(top); n > 0; n -= 1) await press(t.careOther);
+  const first = await words(), met = new Set([first]); for (let n = 1; n < same.length; n += 1) { await press(t.careOther); met.add(await words()); } await press(t.careOther);
+  if (met.size !== same.length || await words() !== first) say(`${at}: "Việc khác" không đi đủ một vòng ${same.length} việc`);
+  const find = async () => { for (let n = 0; n < same.length && await words() !== top.words[0]; n += 1) await press(t.careOther); }; await find();
   if (v === 'self-care-done') {
     await press(t.careDid); await press(t.back); if (await words() !== top.words[0]) say(`${at}: quay lại không về đúng việc`); await press(t.back); if (!await page.locator('.feels').count()) say(`${at}: quay lại không về bước chọn`);
-    for (const [typed, want] of [['', same[0].words[2]], ['Đang gõ dở', 'Đang gõ dở']]) {
-      await page.evaluate(() => { location.hash = 'garden'; }); await page.fill('#viec', typed); await page.evaluate(() => { location.hash = 'self-care'; }); await page.waitForSelector('.feels'); await open(); await press(t.careDid); await press(t.careGo); await page.waitForSelector('#viec');
+    for (const [typed, want] of [['', top.words[2]], ['Đang gõ dở', 'Đang gõ dở']]) {
+      await page.evaluate(() => { location.hash = 'garden'; }); await page.fill('#viec', typed); await page.evaluate(() => { location.hash = 'self-care'; }); await page.waitForSelector('.feels'); await open(); await find(); await press(t.careDid); await press(t.careGo); await page.waitForSelector('#viec');
       if (await page.inputValue('#viec') !== want) say(`${at}: ô ở vườn là "${await page.inputValue('#viec')}", cần "${want}"`);
     }
-    await page.evaluate(() => { location.hash = 'self-care'; }); await page.waitForSelector('.feels'); await open(); await press(t.careDid);
+    await page.evaluate(() => { location.hash = 'self-care'; }); await page.waitForSelector('.feels'); await open(); await find(); await press(t.careDid);
   }
   if (await saved() !== was) say(`${at}: có ghi xuống máy`);
 }
@@ -185,7 +186,8 @@ async function shoot({ lang, size: [width, height], list }) {
     page.on('pageerror', (e) => say(`${at}: ${e.message}`));
     if (!list[0].startsWith('first')) await page.addInitScript((s) => { if (!localStorage.getItem('lacquan.v1') && !localStorage.getItem('lacquan.v2')) localStorage.setItem('lacquan.v1', JSON.stringify(s)); }, { ...sample(lang, { past: 1028, 'share-empty': 0 }[list[0]] ?? 28, list[0] === 'out' ? 0 : 6), turn });
     if (list[0].startsWith('share')) await page.addInitScript((can) => { navigator.canShare = can ? () => true : undefined; navigator.share = can ? async () => {} : undefined; }, list[0] === 'share');
-    await page.goto(list[0].startsWith('first-') ? `${url}#${list[0].slice(6)}` : url); // straight to the page, as from a link
+    const home = `${url}?lang=${lang}`; // a first visit is in Vietnamese unless the link says otherwise
+    await page.goto(list[0].startsWith('first-') ? `${home}#${list[0].slice(6)}` : home); // straight to the page, as from a link
     await page.waitForSelector('.app', { timeout: 10000 }); // drawn once the language file is here
     // Half-typed names survive a visit to the privacy and contact pages, are never saved, and each page opens at its top with the title in focus.
     if (list[0] === 'first') {
@@ -195,7 +197,7 @@ async function shoot({ lang, size: [width, height], list }) {
       const got = await page.evaluate(() => [document.querySelector('#ten')?.value, document.querySelector('#nick')?.value, JSON.stringify(localStorage)]);
       if (got[0] !== 'Dở Dang' || got[1] !== 'tu.go') say(`${at}: mất tên đang gõ, còn "${got[0]}" và "${got[1]}"`);
       if (/Dở Dang|tu\.go/.test(got[2])) say(`${at}: tên đang gõ bị ghi xuống máy`);
-      await page.goto('about:blank'); await page.goto(url); await page.waitForSelector('.app', { timeout: 10000 });
+      await page.goto('about:blank'); await page.goto(home); await page.waitForSelector('.app', { timeout: 10000 });
     }
     for (const v of list) {
       at = `${lang} ${width}×${height} ${v}`;

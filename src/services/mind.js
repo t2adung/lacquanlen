@@ -1,6 +1,6 @@
 // Three small garden games. Pure functions, `rand` is passed in. No score, no time, nothing kept.
 export const FLOWERS = ['F01', 'F02', 'F03', 'F04', 'F05', 'F06', 'F07', 'F08', 'F09', 'F10'];
-const mix = (a, rand) => { const d = [...a]; for (let i = d.length - 1; i > 0; i -= 1) { const j = Math.floor(rand() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; } return d; };
+export const mix = (a, rand) => { const d = [...a]; for (let i = d.length - 1; i > 0; i -= 1) { const j = Math.floor(rand() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; } return d; };
 
 // Flower pairs: 12 cards, 6 pairs. Two cards that differ stay open until `settle`; nothing else turns meanwhile.
 export const PAIRS = 6;

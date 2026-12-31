@@ -1,16 +1,16 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { ui, go } from '../store.js';
-import { cares } from '../services/config.js'; import { FEELS, seedDraft } from '../services/care.js'; import { moveTo } from '../services/focus.js';
+import { cares } from '../services/config.js'; import { FEELS, seedDraft } from '../services/care.js'; import { mix } from '../services/mind.js'; import { moveTo } from '../services/focus.js';
 import { lists } from '../i18n/index.js';
 import TopBar from '../components/TopBar.vue'; import Feel from '../components/Feel.vue'; import Drift from '../components/Drift.vue';
 import heart from '../assets/care-tile.svg';
 // How someone feels lives in this screen only: not in the store, never sent.
 const look = [['sand', 'M10 30h24M14 30V18a8 8 0 0 1 16 0v12'], ['sky', 'M10 26c6-16 12 12 18-4s8 4 6 8'], ['lilac', 'M15 18a5 5 0 1 0 .1 0M29 18a5 5 0 1 0 .1 0M7 34c0-6 16-6 16 0M21 34c0-6 16-6 16 0'], ['rose', 'M22 34C8 24 10 12 17 12q4 0 5 4 1-4 5-4c7 0 9 12-5 22z'], ['butter', 'M8 16h24v14H8zM35 21v4M13 21v4'], ['mint', 'M22 15a7 7 0 1 0 .1 0M22 6v3M22 35v3M7 22h3M34 22h3']];
-const step = ref('pick'), feel = ref(0), turn = ref(0); // step: pick, do, done
+const step = ref('pick'), feel = ref(0), turn = ref(0), order = ref([]); // step: pick, do, done; order: every idea once, in a new order each time, then around again
 const words = ref(null), ways = ref(null);
-const all = computed(() => cares(FEELS[feel.value])), task = computed(() => all.value[turn.value % all.value.length].words);
-function choose(i) { feel.value = i; turn.value = 0; step.value = 'do'; moveTo(() => words.value); }
+const all = computed(() => cares(FEELS[feel.value])), task = computed(() => (all.value.find((c) => c.id === order.value[turn.value % order.value.length]) || all.value[0]).words);
+function choose(i) { feel.value = i; turn.value = 0; order.value = mix(all.value.map((c) => c.id), Math.random); step.value = 'do'; moveTo(() => words.value); }
 function finish() { step.value = 'done'; moveTo(() => words.value); }
 function back() {
   if (step.value === 'pick') go('explore');
