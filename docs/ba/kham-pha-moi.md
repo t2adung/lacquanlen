@@ -34,7 +34,7 @@ Khám phá hiện có 5 hoạt động, thiên về ghi điều vui và chơi ma
 ## 5. Yêu cầu
 | Mã | Người dùng có thể | Mục |
 |---|---|---|
-| R1 | thấy Khám phá chia hai nhóm: Vui trong vườn, Chăm mình trong vườn | 1.14 |
+| R1 | thấy 8 hoạt động trong một lưới liền ở Khám phá, không chia nhóm | 1.14 |
 | R2 | thở theo hoa khoảng 1 phút với 1 trong 3 kiểu, dừng bất cứ lúc nào | 1.14 |
 | R3 | chọn cảm giác lúc này, nhận một việc nhỏ, đổi việc khác, báo đã làm | 1.15 |
 | R4 | đem việc vừa làm sang vườn để gieo | 1.15 |
@@ -62,7 +62,7 @@ App không có công cụ thống kê, nên không đo được số lượt dù
 ## 9. Rủi ro
 | Rủi ro | Cách xử lý |
 |---|---|
-| Khám phá dài, mục mới nằm dưới màn hình đầu | Hai nhóm có tiêu đề. Nếu người thử không tìm thấy thì đổi thứ tự nhóm |
+| Khám phá dài, mục mới nằm dưới màn hình đầu | Nếu người thử không tìm thấy thì đổi thứ tự ô |
 | Người đang khủng hoảng gặp lời khuyên quá nhẹ | Lối tới "Khi bạn thấy quá sức" luôn hiện ở màn chọn |
 | Điện thoại tự tắt màn hình khi đang thở | Xin giữ sáng; không được thì tạm dừng và cho tiếp tục |
 | Trang riêng tư không còn đúng | 1.16 sửa trang riêng tư cả hai ngôn ngữ và ngày cập nhật |
@@ -70,8 +70,31 @@ App không có công cụ thống kê, nên không đo được số lượt dù
 ## 10. Cần chủ dự án quyết định
 | # | Câu hỏi | Đề xuất |
 |---|---|---|
-| 1 | Bốn mục mới có thưởng hạt không? | Không |
-| 2 | Khám phá chia 2 nhóm, "Gửi mình" thành thanh ngang ở cuối, bỏ ô "Điều mới đang đến"? | Đồng ý |
+| 1 | Bốn mục mới có thưởng hạt không? | **Đã chốt: không** |
+| 2 | Khám phá chia 2 nhóm? | **Đã chốt: không chia** |
+| 2b | "Gửi mình" thành thanh ngang ở cuối, bỏ ô "Điều mới đang đến" khi đủ 8 ô? | Đồng ý |
 | 3 | Duyệt câu chữ trong `1.15-1.16-noi-dung.md`? Có nhờ chuyên gia tâm lý xem không? | Duyệt để làm; nên có người xem trước khi quảng bá rộng |
 | 4 | Tên tiếng Anh: One calm minute, Another angle, Playful mind, Kind to myself? | Đồng ý |
 | 5 | Thứ tự làm: 1.14 → 1.15 → 1.16 → 1.17? | Đồng ý |
+| 6 | Đổi góc nhìn có dùng AI cho chuyện tự viết không? | Làm 1.16 không AI trước, thêm AI ở mục 1.18 sau khi thử chất lượng (mục 11) |
+
+## 11. Đổi góc nhìn dùng AI (chờ quyết định, chưa làm)
+**Đề xuất: lai.** 6 chuyện có sẵn dùng câu đã duyệt, không gọi AI. Chỉ chuyện tự viết mới có nút "Nhờ AI gợi ý"; không bấm thì vẫn xem ví dụ chung.
+
+**Chi phí** (ước tính, chưa đo): một lượt khoảng 1.000 token vào, 500 token ra, trả đủ 4 góc trong một lần gọi.
+| Model | Giá vào / ra, USD mỗi triệu token | 10.000 lượt | Nguồn giá |
+|---|---|---|---|
+| GPT-5 nano | 0,05 / 0,40 | 2,5 USD | bên thứ ba |
+| Claude Haiku 5.5 | 0,10 / 0,50 | 3,5 USD | [trang giá chính thức](https://platform.claude.com/docs/en/about-claude/pricing) |
+| Gemini 3.5 Flash-Lite | 0,30 / 2,50 | 15,5 USD | bên thứ ba |
+
+Token suy nghĩ tính vào phần ra, nên phải tắt hoặc để thấp, nếu không giá tăng.
+
+**Điều kiện bắt buộc nếu làm**
+1. Chữ chỉ rời máy khi người dùng bấm nút, sau dòng báo rõ là gửi cho AI. Sửa dòng "không được lưu hay gửi đi", trang riêng tư và `tests/privacy.test.js` cho đúng sự thật. Nhẹ lòng giữ nguyên: không gửi.
+2. Gọi qua hàm máy chủ `api/angle.js`; khóa chỉ nằm ở biến môi trường Vercel; không ghi chữ người dùng vào log.
+3. Tối đa 200 ký tự vào, 600 token ra, 3 lượt mỗi người mỗi ngày, chặn bot. Trần chi phí đặt ở nhà cung cấp, mua trước và tắt tự nạp.
+4. Chuyện có dấu hiệu nguy hiểm: không đưa góc nhìn, dẫn tới "Khi bạn thấy quá sức".
+5. AI lỗi, từ chối hay hết hạn mức: về ví dụ chung, không báo lỗi khó hiểu.
+6. Ghi rõ câu do AI viết. App có người từ 14 tuổi: nhà cung cấp phải cho phép dùng với người dưới 18. Anthropic cho phép kèm [điều kiện](https://support.claude.com/en/articles/9307344-responsible-use-of-anthropic-s-models-guidelines-for-organizations-serving-minors). Bản điều khoản Gemini API năm 2025 đã tra thì cấm; chưa đọc được bản hiện hành.
+7. Trước khi bật: thử 40 chuyện (20 vi, 20 en, có chuyện nguy hiểm), chủ dự án đọc và chấm.

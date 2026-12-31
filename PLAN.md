@@ -57,7 +57,7 @@ Lỗi đã thấy khi chạy thử:
 
 Bốn hoạt động mới ở Khám phá (**chờ duyệt**, chưa viết mã). BA: `docs/ba/kham-pha-moi.md`, bản vẽ: `docs/design/kham-pha-moi/`, đặc tả: `docs/specs/1.14.md` đến `1.17.md`:
 
-- [ ] 1.14 Khám phá chia hai nhóm; Một phút bình yên: thở theo hoa, 3 kiểu, khoảng 1 phút.
+- [ ] 1.14 Khám phá thêm ô, một lưới không chia nhóm; Một phút bình yên: thở theo hoa, 3 kiểu, khoảng 1 phút.
 - [ ] 1.15 Thương mình: chọn cảm giác, nhận một việc nhỏ, gieo được vào vườn.
 - [ ] 1.16 Đổi góc nhìn: xem một chuyện từ 4 góc; chữ người dùng gõ không lưu, không gửi.
 - [ ] 1.17 Khỏe trí: Tìm cặp hoa, Theo lối hoa, Bông khác lạ; không điểm, không tính giờ.
@@ -117,4 +117,4 @@ Xong khi: có test chứng minh một tài khoản không đọc hay sửa đư�
 
 1. Bỏ banner ở màn "Thả nỗi lo"? Đề xuất: bỏ, vì người dùng đang viết điều khó chịu.
 2. Android trước hay cả hai? Đề xuất: Android trước.
-3. Bốn hoạt động mới ở Khám phá: 5 câu hỏi ở mục 10 của `docs/ba/kham-pha-moi.md`.
+3. Bốn hoạt động mới ở Khám phá: các câu còn mở ở mục 10 của `docs/ba/kham-pha-moi.md`, gồm việc có dùng AI ở Đổi góc nhìn không.
