@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "6de21c7f5170",
+ "version": "96aebaec7904",
  "quotes": [
   {
    "id": "Q031",
@@ -3048,6 +3048,4206 @@
     "Thank someone for something specific",
     "Say it or text it.",
     "Thanked someone"
+   ]
+  },
+  {
+   "id": "S19",
+   "feel": "tired",
+   "vi": [
+    "Nhún vai lên sát tai rồi thả xuống, 5 lần",
+    "Thả xuống chậm hơn lúc nhún lên.",
+    "Thả lỏng hai vai"
+   ],
+   "en": [
+    "Lift your shoulders to your ears and drop them, 5 times",
+    "Go down slower than you go up.",
+    "Relaxed my shoulders"
+   ]
+  },
+  {
+   "id": "S20",
+   "feel": "tired",
+   "vi": [
+    "Ngâm chân nước ấm 10 phút",
+    "Thử nước bằng tay trước nhé.",
+    "Ngâm chân nước ấm"
+   ],
+   "en": [
+    "Soak your feet in warm water for 10 minutes",
+    "Test the water with your hand first.",
+    "Soaked my feet"
+   ]
+  },
+  {
+   "id": "S21",
+   "feel": "tired",
+   "vi": [
+    "Xoa hai lòng bàn tay cho ấm rồi áp lên mắt nhắm",
+    "Áp nhẹ, đừng ấn vào mắt.",
+    "Ủ ấm đôi mắt"
+   ],
+   "en": [
+    "Rub your palms warm and rest them over closed eyes",
+    "Lightly, without pressing.",
+    "Warmed my eyes"
+   ]
+  },
+  {
+   "id": "S22",
+   "feel": "tired",
+   "vi": [
+    "Đi bộ thật chậm quanh nhà một vòng",
+    "Không cần đi cho đủ bước.",
+    "Đi bộ một vòng"
+   ],
+   "en": [
+    "Walk slowly around your home once",
+    "No steps to count.",
+    "Took a slow walk"
+   ]
+  },
+  {
+   "id": "S23",
+   "feel": "tired",
+   "vi": [
+    "Nằm xuống và gác chân lên gối 5 phút",
+    "Để hai tay buông tự nhiên.",
+    "Gác chân nghỉ"
+   ],
+   "en": [
+    "Lie down with your feet on a pillow for 5 minutes",
+    "Let your arms rest wherever they fall.",
+    "Put my feet up"
+   ]
+  },
+  {
+   "id": "S24",
+   "feel": "tired",
+   "vi": [
+    "Tắm nước ấm, không vội",
+    "Hôm nay tắm lâu hơn một chút cũng được.",
+    "Tắm nước ấm"
+   ],
+   "en": [
+    "Take a warm shower without rushing",
+    "A little longer than usual is fine.",
+    "Took a warm shower"
+   ]
+  },
+  {
+   "id": "S25",
+   "feel": "tired",
+   "vi": [
+    "Xoay cổ tay mỗi bên 10 vòng",
+    "Cổ tay làm việc cả ngày rồi.",
+    "Xoay cổ tay"
+   ],
+   "en": [
+    "Circle each wrist 10 times",
+    "They have been working all day.",
+    "Circled my wrists"
+   ]
+  },
+  {
+   "id": "S26",
+   "feel": "tired",
+   "vi": [
+    "Thay một bộ đồ rộng và mềm",
+    "Người thoải mái trước đã.",
+    "Mặc đồ thoải mái"
+   ],
+   "en": [
+    "Change into something loose and soft",
+    "Comfort first.",
+    "Put on comfy clothes"
+   ]
+  },
+  {
+   "id": "S27",
+   "feel": "tired",
+   "vi": [
+    "Đứng dậy khỏi ghế và đi lấy một thứ ở phòng khác",
+    "Một thứ nhỏ thôi cũng được.",
+    "Đứng dậy khỏi ghế"
+   ],
+   "en": [
+    "Get up and fetch something from another room",
+    "Anything small will do.",
+    "Got up from my chair"
+   ]
+  },
+  {
+   "id": "S28",
+   "feel": "tired",
+   "vi": [
+    "Kê một chiếc gối sau lưng",
+    "Chỉnh đến khi lưng thấy dễ chịu.",
+    "Kê gối cho lưng"
+   ],
+   "en": [
+    "Put a cushion behind your back",
+    "Move it until your back feels good.",
+    "Gave my back a cushion"
+   ]
+  },
+  {
+   "id": "S29",
+   "feel": "tired",
+   "vi": [
+    "Bóp nhẹ bàn tay trái, rồi bàn tay phải",
+    "Đi từ cổ tay ra từng ngón.",
+    "Bóp tay cho mình"
+   ],
+   "en": [
+    "Gently massage your left hand, then your right",
+    "From the wrist out to each finger.",
+    "Massaged my hands"
+   ]
+  },
+  {
+   "id": "S30",
+   "feel": "tired",
+   "vi": [
+    "Lăn một quả bóng nhỏ dưới lòng bàn chân",
+    "Không có bóng thì dùng chai nước tròn.",
+    "Lăn bóng dưới chân"
+   ],
+   "en": [
+    "Roll a small ball under your foot",
+    "A round bottle works too.",
+    "Rolled out my feet"
+   ]
+  },
+  {
+   "id": "S31",
+   "feel": "tired",
+   "vi": [
+    "Ngả người ra ghế và thả lỏng hàm",
+    "Hai hàm răng không cần chạm nhau.",
+    "Thả lỏng hàm"
+   ],
+   "en": [
+    "Lean back and let your jaw go loose",
+    "Your teeth do not have to touch.",
+    "Loosened my jaw"
+   ]
+  },
+  {
+   "id": "S32",
+   "feel": "tired",
+   "vi": [
+    "Mở cửa sổ và đứng đó một phút",
+    "Để gió chạm vào mặt.",
+    "Đứng bên cửa sổ"
+   ],
+   "en": [
+    "Open a window and stand there for a minute",
+    "Feel the air on your face.",
+    "Stood by the window"
+   ]
+  },
+  {
+   "id": "S33",
+   "feel": "tired",
+   "vi": [
+    "Đắp một chiếc khăn ấm lên cổ",
+    "Ấm vừa thôi, đừng để nóng.",
+    "Chườm ấm cổ"
+   ],
+   "en": [
+    "Lay a warm towel on your neck",
+    "Warm, not hot.",
+    "Warmed my neck"
+   ]
+  },
+  {
+   "id": "S34",
+   "feel": "tired",
+   "vi": [
+    "Rửa mặt bằng nước mát",
+    "Lau khô thật nhẹ.",
+    "Rửa mặt cho tỉnh"
+   ],
+   "en": [
+    "Rinse your face with cool water",
+    "Pat it dry gently.",
+    "Freshened my face"
+   ]
+  },
+  {
+   "id": "S35",
+   "feel": "tired",
+   "vi": [
+    "Đi ngủ sớm hơn 20 phút tối nay",
+    "Việc còn dở để mai làm tiếp.",
+    "Đi ngủ sớm một chút"
+   ],
+   "en": [
+    "Go to bed 20 minutes earlier tonight",
+    "The rest can wait for morning.",
+    "Went to bed earlier"
+   ]
+  },
+  {
+   "id": "S36",
+   "feel": "tired",
+   "vi": [
+    "Đan hai tay và duỗi thẳng ra trước",
+    "Để lưng hơi cong lại một chút.",
+    "Duỗi hai tay"
+   ],
+   "en": [
+    "Link your fingers and stretch your arms forward",
+    "Let your back round a little.",
+    "Stretched my arms"
+   ]
+  },
+  {
+   "id": "S37",
+   "feel": "tired",
+   "vi": [
+    "Chỉnh lại màn hình cho ngang tầm mắt",
+    "Kê thêm vài quyển sách là được.",
+    "Chỉnh lại chỗ ngồi"
+   ],
+   "en": [
+    "Raise your screen to eye level",
+    "A few books underneath will do.",
+    "Fixed my desk setup"
+   ]
+  },
+  {
+   "id": "S38",
+   "feel": "tired",
+   "vi": [
+    "Pha một tách trà ấm",
+    "Cầm tách bằng cả hai tay.",
+    "Pha một tách trà"
+   ],
+   "en": [
+    "Make a warm cup of tea",
+    "Hold it with both hands.",
+    "Made a cup of tea"
+   ]
+  },
+  {
+   "id": "S39",
+   "feel": "tired",
+   "vi": [
+    "Nằm ngửa trên sàn hoặc giường 3 phút",
+    "Để cả người được đỡ.",
+    "Nằm nghỉ một lát"
+   ],
+   "en": [
+    "Lie flat on the floor or bed for 3 minutes",
+    "Let it hold all of you.",
+    "Lay down for a bit"
+   ]
+  },
+  {
+   "id": "S40",
+   "feel": "tired",
+   "vi": [
+    "Thoa kem dưỡng lên bàn tay",
+    "Xoa cả kẽ ngón tay nữa.",
+    "Chăm đôi bàn tay"
+   ],
+   "en": [
+    "Rub some hand cream in",
+    "Between the fingers too.",
+    "Looked after my hands"
+   ]
+  },
+  {
+   "id": "S41",
+   "feel": "tired",
+   "vi": [
+    "Gập duỗi mười ngón chân 10 lần",
+    "Ngồi hay nằm đều làm được.",
+    "Cử động ngón chân"
+   ],
+   "en": [
+    "Curl and stretch your toes 10 times",
+    "Sitting or lying down.",
+    "Wiggled my toes"
+   ]
+  },
+  {
+   "id": "S42",
+   "feel": "tired",
+   "vi": [
+    "Nhìn ra xa trong 20 giây",
+    "Chọn điểm xa nhất bạn thấy được.",
+    "Cho mắt nhìn xa"
+   ],
+   "en": [
+    "Look into the distance for 20 seconds",
+    "Pick the farthest thing you can see.",
+    "Rested my eyes on far things"
+   ]
+  },
+  {
+   "id": "S43",
+   "feel": "tired",
+   "vi": [
+    "Đặt túi xuống và chia bớt đồ ra",
+    "Mang đúng thứ cần cho hôm nay.",
+    "Làm nhẹ chiếc túi"
+   ],
+   "en": [
+    "Put your bag down and take some things out",
+    "Carry only what today needs.",
+    "Lightened my bag"
+   ]
+  },
+  {
+   "id": "S44",
+   "feel": "tired",
+   "vi": [
+    "Ngồi xổm hoặc ngồi bệt vài phút rồi đứng lên chậm",
+    "Vịn vào đâu đó nếu cần.",
+    "Đổi tư thế"
+   ],
+   "en": [
+    "Sit on the floor for a few minutes, then rise slowly",
+    "Hold on to something if you need to.",
+    "Changed my position"
+   ]
+  },
+  {
+   "id": "S45",
+   "feel": "tired",
+   "vi": [
+    "Bỏ kính, bỏ đồng hồ, tháo buộc tóc ra một lúc",
+    "Cái gì đang siết thì nới ra.",
+    "Nới lỏng mọi thứ"
+   ],
+   "en": [
+    "Take off your watch, glasses or hair tie for a while",
+    "Loosen whatever feels tight.",
+    "Loosened everything"
+   ]
+  },
+  {
+   "id": "S46",
+   "feel": "tired",
+   "vi": [
+    "Nghiêng đầu sang từng bên, giữ 10 giây",
+    "Dừng ở chỗ còn thấy dễ chịu.",
+    "Nghiêng cổ nhẹ nhàng"
+   ],
+   "en": [
+    "Tilt your head to each side for 10 seconds",
+    "Stop where it still feels easy.",
+    "Eased my neck"
+   ]
+  },
+  {
+   "id": "S47",
+   "feel": "tired",
+   "vi": [
+    "Lót một chiếc khăn mềm rồi gục xuống bàn 5 phút",
+    "Đặt chuông nếu sợ ngủ quên.",
+    "Gục đầu nghỉ 5 phút"
+   ],
+   "en": [
+    "Rest your head on a folded towel at your desk for 5 minutes",
+    "Set an alarm if you like.",
+    "Rested my head"
+   ]
+  },
+  {
+   "id": "S48",
+   "feel": "tired",
+   "vi": [
+    "Bật một bài nhạc chậm và đung đưa theo",
+    "Không cần ra điệu gì cả.",
+    "Đung đưa theo nhạc"
+   ],
+   "en": [
+    "Play a slow song and sway to it",
+    "It does not need to be a dance.",
+    "Swayed to a song"
+   ]
+  },
+  {
+   "id": "S49",
+   "feel": "tired",
+   "vi": [
+    "Đi thang máy thay cho thang bộ hôm nay",
+    "Đỡ mệt được chỗ nào hay chỗ đó.",
+    "Chọn cách đỡ mệt"
+   ],
+   "en": [
+    "Take the lift today",
+    "Easier is allowed.",
+    "Took the easy way up"
+   ]
+  },
+  {
+   "id": "S50",
+   "feel": "tired",
+   "vi": [
+    "Xoay hai cổ chân mỗi bên 10 vòng",
+    "Tháo giày ra thì thích hơn.",
+    "Xoay cổ chân"
+   ],
+   "en": [
+    "Circle each ankle 10 times",
+    "Nicer without shoes.",
+    "Circled my ankles"
+   ]
+  },
+  {
+   "id": "S51",
+   "feel": "tired",
+   "vi": [
+    "Trải lại chiếc ga giường cho phẳng",
+    "Tối nay nằm sẽ dễ chịu hơn.",
+    "Dọn chỗ ngủ gọn gàng"
+   ],
+   "en": [
+    "Smooth out your bed sheet",
+    "Tonight will feel nicer.",
+    "Made my bed cozy"
+   ]
+  },
+  {
+   "id": "S52",
+   "feel": "tired",
+   "vi": [
+    "Vuốt nhẹ từ trán ra hai thái dương",
+    "Làm chậm, 5 lần.",
+    "Vuốt nhẹ vầng trán"
+   ],
+   "en": [
+    "Stroke from your forehead out to your temples",
+    "Slowly, 5 times.",
+    "Smoothed my forehead"
+   ]
+  },
+  {
+   "id": "S53",
+   "feel": "tired",
+   "vi": [
+    "Ra nắng sớm hoặc nắng chiều 5 phút",
+    "Tránh lúc nắng gắt.",
+    "Ra nắng nhẹ 5 phút"
+   ],
+   "en": [
+    "Step into soft sunlight for 5 minutes",
+    "Skip the harsh midday sun.",
+    "Got some soft sun"
+   ]
+  },
+  {
+   "id": "S54",
+   "feel": "tired",
+   "vi": [
+    "Ngồi tựa hẳn lưng vào tường",
+    "Để tường đỡ giúp bạn.",
+    "Tựa lưng nghỉ"
+   ],
+   "en": [
+    "Sit with your whole back against a wall",
+    "Let the wall do the work.",
+    "Leaned back and rested"
+   ]
+  },
+  {
+   "id": "S55",
+   "feel": "tired",
+   "vi": [
+    "Nhờ người khác xách giúp một thứ",
+    "Một câu nhờ thôi là đủ.",
+    "Nhờ người xách giúp"
+   ],
+   "en": [
+    "Ask someone to carry something for you",
+    "One short question is enough.",
+    "Asked for a hand"
+   ]
+  },
+  {
+   "id": "S56",
+   "feel": "tired",
+   "vi": [
+    "Đứng lên, lắc nhẹ hai tay và hai chân",
+    "Như đang rũ nước vậy.",
+    "Lắc cho người lỏng ra"
+   ],
+   "en": [
+    "Stand up and shake out your arms and legs",
+    "As if shaking off water.",
+    "Shook it out"
+   ]
+  },
+  {
+   "id": "S57",
+   "feel": "tired",
+   "vi": [
+    "Chia việc nặng đang làm thành hai lượt",
+    "Giữa hai lượt thì ngồi nghỉ.",
+    "Chia nhỏ việc nặng"
+   ],
+   "en": [
+    "Split a heavy chore into two rounds",
+    "Sit down in between.",
+    "Split a heavy chore"
+   ]
+  },
+  {
+   "id": "S58",
+   "feel": "tired",
+   "vi": [
+    "Ăn một bữa có món nóng",
+    "Canh hay cháo đều được.",
+    "Ăn món nóng"
+   ],
+   "en": [
+    "Have something hot to eat",
+    "Soup counts.",
+    "Ate something hot"
+   ]
+  },
+  {
+   "id": "S59",
+   "feel": "tired",
+   "vi": [
+    "Tắt bớt đèn sáng trong phòng",
+    "Mắt sẽ thấy dịu hơn.",
+    "Giảm bớt ánh sáng"
+   ],
+   "en": [
+    "Turn off the brightest light in the room",
+    "Softer on the eyes.",
+    "Dimmed the lights"
+   ]
+  },
+  {
+   "id": "S60",
+   "feel": "tired",
+   "vi": [
+    "Ôm một chiếc gối và cuộn người lại",
+    "Cuộn thế nào thấy êm là được.",
+    "Cuộn mình trong chăn"
+   ],
+   "en": [
+    "Curl up with a pillow",
+    "Whatever shape feels good.",
+    "Curled up for a while"
+   ]
+  },
+  {
+   "id": "S61",
+   "feel": "tired",
+   "vi": [
+    "Đổi giày cao hoặc giày chật sang dép",
+    "Mang theo dép dự phòng cũng hay.",
+    "Đổi sang đôi dép êm"
+   ],
+   "en": [
+    "Swap tight shoes for soft slippers",
+    "A spare pair is worth carrying.",
+    "Switched to soft slippers"
+   ]
+  },
+  {
+   "id": "S62",
+   "feel": "tired",
+   "vi": [
+    "Ngồi xuống khi làm việc nhà",
+    "Gấp đồ hay nhặt rau ngồi vẫn xong.",
+    "Ngồi làm việc nhà"
+   ],
+   "en": [
+    "Sit down while doing a chore",
+    "Folding works fine from a chair.",
+    "Did a chore sitting down"
+   ]
+  },
+  {
+   "id": "S63",
+   "feel": "tired",
+   "vi": [
+    "Nằm nghiêng, kê gối giữa hai đầu gối",
+    "Nằm vậy vài phút xem sao.",
+    "Nằm nghiêng cho êm"
+   ],
+   "en": [
+    "Lie on your side with a pillow between your knees",
+    "Try it for a few minutes.",
+    "Found a cozy position"
+   ]
+  },
+  {
+   "id": "S64",
+   "feel": "tired",
+   "vi": [
+    "Chải tóc thật chậm",
+    "Từ ngọn lên dần cho đỡ rối.",
+    "Chải tóc thật chậm"
+   ],
+   "en": [
+    "Brush your hair slowly",
+    "Start at the ends.",
+    "Brushed my hair slowly"
+   ]
+  },
+  {
+   "id": "S65",
+   "feel": "tired",
+   "vi": [
+    "Bỏ qua buổi tập nặng hôm nay",
+    "Nghỉ cũng là một phần của tập.",
+    "Cho mình nghỉ tập"
+   ],
+   "en": [
+    "Skip the hard workout today",
+    "Rest is part of training.",
+    "Took a rest day"
+   ]
+  },
+  {
+   "id": "S66",
+   "feel": "tired",
+   "vi": [
+    "Ưỡn nhẹ người khi ngồi trên ghế",
+    "Hai tay chống lên lưng ghế.",
+    "Ưỡn lưng một chút"
+   ],
+   "en": [
+    "Arch gently over the back of your chair",
+    "Go only as far as it feels good.",
+    "Stretched my back"
+   ]
+  },
+  {
+   "id": "S67",
+   "feel": "tired",
+   "vi": [
+    "Đặt lịch nghỉ 10 phút vào buổi chiều",
+    "Ghi vào lịch như một cuộc hẹn.",
+    "Hẹn giờ nghỉ"
+   ],
+   "en": [
+    "Book a 10-minute rest this afternoon",
+    "Put it in the calendar like a meeting.",
+    "Booked a rest"
+   ]
+  },
+  {
+   "id": "S68",
+   "feel": "tired",
+   "vi": [
+    "Hỏi cơ thể xem chỗ nào mỏi nhất, rồi cho chỗ đó nghỉ",
+    "Chỉ một chỗ thôi.",
+    "Lắng nghe cơ thể"
+   ],
+   "en": [
+    "Ask your body where it is most tired, and rest that part",
+    "Just that one place.",
+    "Listened to my body"
+   ]
+  },
+  {
+   "id": "S69",
+   "feel": "busy",
+   "vi": [
+    "Viết ra giấy mọi thứ đang nghĩ trong 3 phút",
+    "Không cần câu cú, viết xong bỏ đi cũng được.",
+    "Viết hết ra giấy"
+   ],
+   "en": [
+    "Write down everything on your mind for 3 minutes",
+    "No neat sentences. You can throw it away after.",
+    "Wrote it all down"
+   ]
+  },
+  {
+   "id": "S70",
+   "feel": "busy",
+   "vi": [
+    "Đếm ngược từ 20 về 1",
+    "Lạc chỗ nào thì đếm tiếp từ chỗ đó.",
+    "Đếm ngược thật chậm"
+   ],
+   "en": [
+    "Count down from 20 to 1",
+    "If you lose your place, carry on from there.",
+    "Counted down slowly"
+   ]
+  },
+  {
+   "id": "S71",
+   "feel": "busy",
+   "vi": [
+    "Nghe xem quanh mình có 3 âm thanh nào",
+    "Tiếng gần trước, tiếng xa sau.",
+    "Lắng nghe xung quanh"
+   ],
+   "en": [
+    "Listen for 3 sounds around you",
+    "Near ones first, then far.",
+    "Listened around me"
+   ]
+  },
+  {
+   "id": "S72",
+   "feel": "busy",
+   "vi": [
+    "Dọn sạch mặt bàn trước mặt",
+    "Dồn tạm vào một hộp cũng được.",
+    "Dọn trống mặt bàn"
+   ],
+   "en": [
+    "Clear the desk in front of you",
+    "Piling it into one box is fine.",
+    "Cleared my desk"
+   ]
+  },
+  {
+   "id": "S73",
+   "feel": "busy",
+   "vi": [
+    "Đóng bớt các tab đang mở, giữ lại 3",
+    "Cần thì tìm lại được mà.",
+    "Đóng bớt tab"
+   ],
+   "en": [
+    "Close your tabs down to 3",
+    "You can find them again.",
+    "Closed some tabs"
+   ]
+  },
+  {
+   "id": "S74",
+   "feel": "busy",
+   "vi": [
+    "Viết 3 việc của hôm nay, gạch đi 1",
+    "Còn 2 việc là vừa.",
+    "Rút gọn việc hôm nay"
+   ],
+   "en": [
+    "Write 3 things for today and cross one out",
+    "Two is enough.",
+    "Shortened my list"
+   ]
+  },
+  {
+   "id": "S75",
+   "feel": "busy",
+   "vi": [
+    "Tắt thông báo trong một tiếng",
+    "Ai gấp sẽ gọi.",
+    "Tắt thông báo một tiếng"
+   ],
+   "en": [
+    "Mute notifications for an hour",
+    "Anyone in a hurry will call.",
+    "Muted my phone"
+   ]
+  },
+  {
+   "id": "S76",
+   "feel": "busy",
+   "vi": [
+    "Chạm vào một vật gần đó và tả nó",
+    "Nhám hay mịn, nóng hay mát?",
+    "Để ý một vật nhỏ"
+   ],
+   "en": [
+    "Touch something nearby and describe it",
+    "Rough or smooth, warm or cool?",
+    "Noticed one small thing"
+   ]
+  },
+  {
+   "id": "S77",
+   "feel": "busy",
+   "vi": [
+    "Đi bộ và chỉ đếm bước đến 50",
+    "Đếm xong thì bắt đầu lại nếu muốn.",
+    "Đi bộ và đếm bước"
+   ],
+   "en": [
+    "Walk and count your steps to 50",
+    "Start over if you like.",
+    "Counted my steps"
+   ]
+  },
+  {
+   "id": "S78",
+   "feel": "busy",
+   "vi": [
+    "Tô hoặc vẽ nguệch ngoạc kín một góc giấy",
+    "Không cần ra hình gì.",
+    "Vẽ nguệch ngoạc"
+   ],
+   "en": [
+    "Doodle until a corner of the page is full",
+    "It does not have to be anything.",
+    "Doodled for a while"
+   ]
+  },
+  {
+   "id": "S79",
+   "feel": "busy",
+   "vi": [
+    "Hẹn giờ 10 phút để lo, hết giờ thì thôi",
+    "Trong 10 phút đó cứ nghĩ thoải mái.",
+    "Hẹn giờ cho nỗi lo"
+   ],
+   "en": [
+    "Give your worries 10 minutes, then stop",
+    "Think freely until the timer rings.",
+    "Gave my worries a timer"
+   ]
+  },
+  {
+   "id": "S80",
+   "feel": "busy",
+   "vi": [
+    "Rửa vài cái bát và để ý dòng nước",
+    "Từng cái một.",
+    "Rửa bát thật chậm"
+   ],
+   "en": [
+    "Wash a few dishes and notice the water",
+    "One at a time.",
+    "Washed dishes slowly"
+   ]
+  },
+  {
+   "id": "S81",
+   "feel": "busy",
+   "vi": [
+    "Đọc hai trang của một quyển sách giấy",
+    "Đọc lại cũng được tính.",
+    "Đọc hai trang sách"
+   ],
+   "en": [
+    "Read two pages of a paper book",
+    "Rereading counts.",
+    "Read two pages"
+   ]
+  },
+  {
+   "id": "S82",
+   "feel": "busy",
+   "vi": [
+    "Nói to điều đang làm bạn rối, chỉ một câu",
+    "Nói một mình trong phòng cũng được.",
+    "Gọi tên điều đang rối"
+   ],
+   "en": [
+    "Say what is tangling you up, in one sentence",
+    "Out loud, even alone in a room.",
+    "Named what was on my mind"
+   ]
+  },
+  {
+   "id": "S83",
+   "feel": "busy",
+   "vi": [
+    "Sắp lại một ngăn kéo",
+    "Chỉ một ngăn thôi.",
+    "Sắp lại một ngăn kéo"
+   ],
+   "en": [
+    "Sort one drawer",
+    "Only one.",
+    "Sorted a drawer"
+   ]
+  },
+  {
+   "id": "S84",
+   "feel": "busy",
+   "vi": [
+    "Thở ra dài hơn hít vào, 5 lần",
+    "Thấy khó chịu thì thở lại như thường.",
+    "Thở chậm 5 nhịp"
+   ],
+   "en": [
+    "Breathe out longer than you breathe in, 5 times",
+    "If it feels uneasy, breathe as usual.",
+    "Took 5 slow breaths"
+   ]
+  },
+  {
+   "id": "S85",
+   "feel": "busy",
+   "vi": [
+    "Tìm 5 thứ màu xanh lá quanh mình",
+    "Đồ vật hay cây cối đều tính.",
+    "Tìm màu xanh quanh mình"
+   ],
+   "en": [
+    "Find 5 green things around you",
+    "Objects and plants both count.",
+    "Spotted green things"
+   ]
+  },
+  {
+   "id": "S86",
+   "feel": "busy",
+   "vi": [
+    "Ghi điều đang lo vào giấy và hẹn mai xem lại",
+    "Tờ giấy sẽ nhớ giúp bạn.",
+    "Để nỗi lo sang mai"
+   ],
+   "en": [
+    "Write a worry down and plan to look at it tomorrow",
+    "The paper will remember it for you.",
+    "Left a worry for tomorrow"
+   ]
+  },
+  {
+   "id": "S87",
+   "feel": "busy",
+   "vi": [
+    "Làm xong một việc chỉ mất 2 phút",
+    "Bớt được một thứ phải nhớ.",
+    "Xong một việc 2 phút"
+   ],
+   "en": [
+    "Finish one 2-minute task",
+    "One less thing to remember.",
+    "Finished a tiny task"
+   ]
+  },
+  {
+   "id": "S88",
+   "feel": "busy",
+   "vi": [
+    "Bật nhạc không lời",
+    "Để nhỏ thôi.",
+    "Nghe nhạc không lời"
+   ],
+   "en": [
+    "Play music without words",
+    "Keep it low.",
+    "Played quiet music"
+   ]
+  },
+  {
+   "id": "S89",
+   "feel": "busy",
+   "vi": [
+    "Gấp vài chiếc áo",
+    "Vuốt phẳng từng nếp.",
+    "Gấp quần áo"
+   ],
+   "en": [
+    "Fold a few shirts",
+    "Smooth out each crease.",
+    "Folded some clothes"
+   ]
+  },
+  {
+   "id": "S90",
+   "feel": "busy",
+   "vi": [
+    "Nhìn lên trời một phút",
+    "Có mây thì nhìn xem mây trôi về đâu.",
+    "Nhìn trời một phút"
+   ],
+   "en": [
+    "Look at the sky for a minute",
+    "If there are clouds, see where they are going.",
+    "Watched the sky"
+   ]
+  },
+  {
+   "id": "S91",
+   "feel": "busy",
+   "vi": [
+    "Chép lại vài dòng bạn thích",
+    "Viết tay, chậm thôi.",
+    "Chép vài dòng hay"
+   ],
+   "en": [
+    "Copy out a few lines you like",
+    "By hand, slowly.",
+    "Copied out some lines"
+   ]
+  },
+  {
+   "id": "S92",
+   "feel": "busy",
+   "vi": [
+    "Đứng lên và rời khỏi phòng 3 phút",
+    "Chỗ khác đôi khi cho ý khác.",
+    "Đổi chỗ 3 phút"
+   ],
+   "en": [
+    "Leave the room for 3 minutes",
+    "A new place can bring a new thought.",
+    "Took a short break away"
+   ]
+  },
+  {
+   "id": "S93",
+   "feel": "busy",
+   "vi": [
+    "Chia một việc lớn thành 3 bước nhỏ",
+    "Chỉ cần nhìn bước đầu tiên.",
+    "Chia nhỏ một việc lớn"
+   ],
+   "en": [
+    "Break one big task into 3 small steps",
+    "Look only at the first.",
+    "Broke a task into steps"
+   ]
+  },
+  {
+   "id": "S94",
+   "feel": "busy",
+   "vi": [
+    "Uống một ngụm nước và để ý nó đi xuống",
+    "Một ngụm thôi.",
+    "Uống một ngụm thật chậm"
+   ],
+   "en": [
+    "Take one sip of water and follow it down",
+    "Just one sip.",
+    "Sipped slowly"
+   ]
+  },
+  {
+   "id": "S95",
+   "feel": "busy",
+   "vi": [
+    "Tưới một chậu cây",
+    "Sờ đất trước xem đã khô chưa.",
+    "Tưới cây"
+   ],
+   "en": [
+    "Water a plant",
+    "Feel the soil first.",
+    "Watered a plant"
+   ]
+  },
+  {
+   "id": "S96",
+   "feel": "busy",
+   "vi": [
+    "Hoãn một quyết định đến ngày mai",
+    "Nếu nó không gấp.",
+    "Hoãn một quyết định"
+   ],
+   "en": [
+    "Put off one decision until tomorrow",
+    "If it is not urgent.",
+    "Let a decision wait"
+   ]
+  },
+  {
+   "id": "S97",
+   "feel": "busy",
+   "vi": [
+    "Xếp hình hoặc giải một ô chữ nhỏ",
+    "Bỏ dở giữa chừng cũng không sao.",
+    "Giải một câu đố nhỏ"
+   ],
+   "en": [
+    "Do a small puzzle",
+    "Leaving it half done is fine.",
+    "Did a small puzzle"
+   ]
+  },
+  {
+   "id": "S98",
+   "feel": "busy",
+   "vi": [
+    "Lau sạch màn hình điện thoại hoặc kính",
+    "Lau tới khi hết vết tay.",
+    "Lau sạch màn hình"
+   ],
+   "en": [
+    "Wipe your phone screen or glasses",
+    "Until the smudges are gone.",
+    "Wiped my screen clean"
+   ]
+  },
+  {
+   "id": "S99",
+   "feel": "busy",
+   "vi": [
+    "Nói \"Để mình nghĩ thêm\" thay vì trả lời ngay",
+    "Câu đó hoàn toàn lịch sự.",
+    "Cho mình thêm thời gian"
+   ],
+   "en": [
+    "Say \"Let me think about it\" instead of answering now",
+    "It is perfectly polite.",
+    "Gave myself time to think"
+   ]
+  },
+  {
+   "id": "S100",
+   "feel": "busy",
+   "vi": [
+    "Đặt tay lên bụng, theo dõi 5 hơi thở",
+    "Không cần thở khác đi.",
+    "Theo dõi 5 hơi thở"
+   ],
+   "en": [
+    "Rest a hand on your belly and follow 5 breaths",
+    "No need to change them.",
+    "Followed my breath"
+   ]
+  },
+  {
+   "id": "S101",
+   "feel": "busy",
+   "vi": [
+    "Nghĩ tới bữa tối và chọn một món",
+    "Quyết xong một chuyện rồi đó.",
+    "Chọn món tối nay"
+   ],
+   "en": [
+    "Choose one thing for dinner",
+    "That is one decision done.",
+    "Picked dinner"
+   ]
+  },
+  {
+   "id": "S102",
+   "feel": "busy",
+   "vi": [
+    "Xóa 10 tấm ảnh thừa trong điện thoại",
+    "Ảnh mờ, ảnh trùng xóa trước.",
+    "Dọn 10 tấm ảnh thừa"
+   ],
+   "en": [
+    "Delete 10 photos you do not need",
+    "Start with the blurry ones.",
+    "Cleared some photos"
+   ]
+  },
+  {
+   "id": "S103",
+   "feel": "busy",
+   "vi": [
+    "Viết một việc đã xong hôm nay",
+    "Danh sách việc đã xong cũng đáng ghi.",
+    "Ghi một việc đã xong"
+   ],
+   "en": [
+    "Write down one thing you finished today",
+    "Done lists deserve ink too.",
+    "Noted what I finished"
+   ]
+  },
+  {
+   "id": "S104",
+   "feel": "busy",
+   "vi": [
+    "Nghe tiếng mưa hoặc tiếng quạt vài phút",
+    "Âm thanh đều đều là đủ.",
+    "Nghe tiếng mưa"
+   ],
+   "en": [
+    "Listen to rain or a fan for a few minutes",
+    "Any steady sound will do.",
+    "Listened to the rain"
+   ]
+  },
+  {
+   "id": "S105",
+   "feel": "busy",
+   "vi": [
+    "Để điện thoại ở phòng khác khi ăn",
+    "Món ăn sẽ rõ vị hơn.",
+    "Ăn không điện thoại"
+   ],
+   "en": [
+    "Leave your phone in another room while you eat",
+    "You will taste more.",
+    "Ate without my phone"
+   ]
+  },
+  {
+   "id": "S106",
+   "feel": "busy",
+   "vi": [
+    "Hỏi: \"Việc này có cần xong hôm nay không?\"",
+    "Trả lời thật lòng.",
+    "Hỏi lại việc gấp"
+   ],
+   "en": [
+    "Ask, \"Does this need to be done today?\"",
+    "Answer honestly.",
+    "Checked what was urgent"
+   ]
+  },
+  {
+   "id": "S107",
+   "feel": "busy",
+   "vi": [
+    "Đi quanh nhà cất 5 món đồ về chỗ cũ",
+    "Đủ 5 thì dừng.",
+    "Cất 5 món đồ"
+   ],
+   "en": [
+    "Put 5 things back where they belong",
+    "Stop at five.",
+    "Put 5 things away"
+   ]
+  },
+  {
+   "id": "S108",
+   "feel": "busy",
+   "vi": [
+    "Gọi tên cảm giác bằng một từ",
+    "Mệt, lo, bực, hay từ của riêng bạn.",
+    "Gọi tên cảm giác"
+   ],
+   "en": [
+    "Name your feeling in one word",
+    "Tired, worried, cross, or your own word.",
+    "Named my feeling"
+   ]
+  },
+  {
+   "id": "S109",
+   "feel": "busy",
+   "vi": [
+    "Xoa nhẹ vành tai trong nửa phút",
+    "Nhắm mắt nếu bạn thích.",
+    "Xoa tai nghỉ một chút"
+   ],
+   "en": [
+    "Rub the edges of your ears for half a minute",
+    "Close your eyes if you like.",
+    "Took a tiny pause"
+   ]
+  },
+  {
+   "id": "S110",
+   "feel": "busy",
+   "vi": [
+    "Làm một việc bằng tay không thuận",
+    "Chậm lại vì phải để ý.",
+    "Thử tay không thuận"
+   ],
+   "en": [
+    "Do something with your other hand",
+    "It slows you down in a good way.",
+    "Used my other hand"
+   ]
+  },
+  {
+   "id": "S111",
+   "feel": "busy",
+   "vi": [
+    "Kể hết cho một người và dặn họ chỉ cần nghe",
+    "Bạn không cần lời khuyên thì cứ nói vậy.",
+    "Kể cho một người nghe"
+   ],
+   "en": [
+    "Tell someone all of it and ask them just to listen",
+    "It is fine to say you want no advice.",
+    "Talked it out"
+   ]
+  },
+  {
+   "id": "S112",
+   "feel": "busy",
+   "vi": [
+    "Chọn một mùi dễ chịu và ngửi chậm",
+    "Vỏ cam, trà hay xà phòng.",
+    "Ngửi một mùi dễ chịu"
+   ],
+   "en": [
+    "Find a nice smell and breathe it in",
+    "Orange peel, tea or soap.",
+    "Smelled something nice"
+   ]
+  },
+  {
+   "id": "S113",
+   "feel": "busy",
+   "vi": [
+    "Viết việc ngày mai ra trước khi ngủ",
+    "Đầu khỏi phải giữ hộ cả đêm.",
+    "Viết sẵn việc ngày mai"
+   ],
+   "en": [
+    "Write tomorrow's list before bed",
+    "So your head need not hold it all night.",
+    "Wrote tomorrow's list"
+   ]
+  },
+  {
+   "id": "S114",
+   "feel": "busy",
+   "vi": [
+    "Nghỉ đọc tin tức đến hết hôm nay",
+    "Mai đọc lại vẫn kịp.",
+    "Nghỉ đọc tin một ngày"
+   ],
+   "en": [
+    "Skip the news for the rest of today",
+    "It will be there tomorrow.",
+    "Took a break from news"
+   ]
+  },
+  {
+   "id": "S115",
+   "feel": "busy",
+   "vi": [
+    "Đếm số cửa sổ của tòa nhà gần nhất",
+    "Không cần đếm đúng.",
+    "Đếm ô cửa sổ"
+   ],
+   "en": [
+    "Count the windows on the nearest building",
+    "You do not have to be right.",
+    "Counted windows"
+   ]
+  },
+  {
+   "id": "S116",
+   "feel": "busy",
+   "vi": [
+    "Làm một việc quen tay như nhặt rau, lau bàn",
+    "Để tay làm, đầu nghỉ.",
+    "Làm việc quen tay"
+   ],
+   "en": [
+    "Do something your hands know, like wiping the table",
+    "Hands work, head rests.",
+    "Did something simple"
+   ]
+  },
+  {
+   "id": "S117",
+   "feel": "busy",
+   "vi": [
+    "Trả lời đúng một tin nhắn đang treo",
+    "Chỉ tin dễ nhất.",
+    "Trả lời một tin nhắn"
+   ],
+   "en": [
+    "Answer just one waiting message",
+    "The easiest one.",
+    "Answered one message"
+   ]
+  },
+  {
+   "id": "S118",
+   "feel": "busy",
+   "vi": [
+    "Ngồi yên một phút, để ý nghĩ tới rồi đi",
+    "Không phải đuổi theo ý nào.",
+    "Ngồi yên một phút"
+   ],
+   "en": [
+    "Sit still for a minute and let thoughts pass",
+    "You need not follow any of them.",
+    "Sat still for a minute"
+   ]
+  },
+  {
+   "id": "S119",
+   "feel": "alone",
+   "vi": [
+    "Gọi cho một người thân, chỉ 5 phút",
+    "\"Gọi hỏi thăm chút thôi\" là đủ lý do.",
+    "Gọi cho người thân"
+   ],
+   "en": [
+    "Call someone in your family for 5 minutes",
+    "\"Just calling to say hi\" is reason enough.",
+    "Called my family"
+   ]
+  },
+  {
+   "id": "S120",
+   "feel": "alone",
+   "vi": [
+    "Gửi cho bạn một bài hát bạn đang nghe",
+    "Không cần viết gì thêm.",
+    "Gửi bạn một bài hát"
+   ],
+   "en": [
+    "Send a friend the song you are playing",
+    "No message needed.",
+    "Shared a song"
+   ]
+  },
+  {
+   "id": "S121",
+   "feel": "alone",
+   "vi": [
+    "Chào người hàng xóm hoặc bác bảo vệ",
+    "Một cái gật đầu cũng tính.",
+    "Chào một người quen mặt"
+   ],
+   "en": [
+    "Say hello to a neighbor",
+    "A nod counts.",
+    "Said hello to a neighbor"
+   ]
+  },
+  {
+   "id": "S122",
+   "feel": "alone",
+   "vi": [
+    "Nhắn cho người bạn lâu rồi chưa nói chuyện",
+    "\"Tự nhiên nhớ bạn\" là một câu mở đầu hay.",
+    "Nhắn cho bạn cũ"
+   ],
+   "en": [
+    "Message a friend you have not talked to in a while",
+    "\"You just came to mind\" is a good start.",
+    "Wrote to an old friend"
+   ]
+  },
+  {
+   "id": "S123",
+   "feel": "alone",
+   "vi": [
+    "Rủ một người đi uống nước tuần này",
+    "Họ bận thì hẹn hôm khác.",
+    "Rủ bạn đi uống nước"
+   ],
+   "en": [
+    "Invite someone for a drink this week",
+    "If they are busy, pick another day.",
+    "Invited a friend out"
+   ]
+  },
+  {
+   "id": "S124",
+   "feel": "alone",
+   "vi": [
+    "Vuốt ve một con mèo hoặc con chó quen",
+    "Để nó lại gần trước.",
+    "Chơi với thú cưng"
+   ],
+   "en": [
+    "Pet a cat or dog you know",
+    "Let it come to you.",
+    "Spent time with a pet"
+   ]
+  },
+  {
+   "id": "S125",
+   "feel": "alone",
+   "vi": [
+    "Nấu dư một phần và mang cho ai đó",
+    "Món đơn giản thôi.",
+    "Chia một phần ăn"
+   ],
+   "en": [
+    "Cook a little extra and share it",
+    "Something simple.",
+    "Shared some food"
+   ]
+  },
+  {
+   "id": "S126",
+   "feel": "alone",
+   "vi": [
+    "Ngồi làm việc ở quán hoặc thư viện một buổi",
+    "Có người quanh mình là đủ.",
+    "Ngồi ở chỗ đông vui"
+   ],
+   "en": [
+    "Work from a cafe or library for a while",
+    "Having people around is enough.",
+    "Sat among people"
+   ]
+  },
+  {
+   "id": "S127",
+   "feel": "alone",
+   "vi": [
+    "Hỏi một đồng nghiệp hay bạn học về cuối tuần của họ",
+    "Rồi nghe hết câu trả lời.",
+    "Hỏi chuyện một người"
+   ],
+   "en": [
+    "Ask a classmate or coworker about their weekend",
+    "Then listen to all of it.",
+    "Asked about someone's weekend"
+   ]
+  },
+  {
+   "id": "S128",
+   "feel": "alone",
+   "vi": [
+    "Viết cho mình một lá thư ngắn như viết cho bạn",
+    "Bắt đầu bằng tên bạn.",
+    "Viết thư cho mình"
+   ],
+   "en": [
+    "Write yourself a short letter, as to a friend",
+    "Start with your name.",
+    "Wrote myself a letter"
+   ]
+  },
+  {
+   "id": "S129",
+   "feel": "alone",
+   "vi": [
+    "Nghe một chương trình trò chuyện bạn thích",
+    "Có tiếng người trong phòng cho ấm.",
+    "Nghe một buổi trò chuyện"
+   ],
+   "en": [
+    "Listen to a talk show or podcast you like",
+    "A voice in the room can feel warm.",
+    "Listened to a podcast"
+   ]
+  },
+  {
+   "id": "S130",
+   "feel": "alone",
+   "vi": [
+    "Khen một người bạn gặp hôm nay",
+    "Khen một điều cụ thể.",
+    "Khen một người"
+   ],
+   "en": [
+    "Compliment someone you meet today",
+    "Make it specific.",
+    "Gave a compliment"
+   ]
+  },
+  {
+   "id": "S131",
+   "feel": "alone",
+   "vi": [
+    "Ăn cùng ai đó một bữa",
+    "Ăn qua cuộc gọi video cũng vui.",
+    "Ăn cùng ai đó"
+   ],
+   "en": [
+    "Share a meal with someone",
+    "A video call counts too.",
+    "Ate with someone"
+   ]
+  },
+  {
+   "id": "S132",
+   "feel": "alone",
+   "vi": [
+    "Nói với một người tin cậy: \"Dạo này mình hơi cô đơn\"",
+    "Nói ra không làm phiền họ như bạn nghĩ.",
+    "Nói thật với một người"
+   ],
+   "en": [
+    "Tell someone you trust, \"I have been a bit lonely\"",
+    "It is less of a bother than you think.",
+    "Opened up to someone"
+   ]
+  },
+  {
+   "id": "S133",
+   "feel": "alone",
+   "vi": [
+    "Gửi một tấm ảnh cũ có cả hai người",
+    "Kèm câu \"Nhớ hôm này không?\"",
+    "Gửi ảnh cũ cho bạn"
+   ],
+   "en": [
+    "Send a friend an old photo of you both",
+    "Add, \"Remember this day?\"",
+    "Sent an old photo"
+   ]
+  },
+  {
+   "id": "S134",
+   "feel": "alone",
+   "vi": [
+    "Đi chợ và nói vài câu với người bán",
+    "Hỏi hôm nay rau nào ngon.",
+    "Trò chuyện ở chợ"
+   ],
+   "en": [
+    "Chat a little with a seller at the market",
+    "Ask what is good today.",
+    "Chatted at the market"
+   ]
+  },
+  {
+   "id": "S135",
+   "feel": "alone",
+   "vi": [
+    "Xem lại một bộ phim bạn từng xem với người thân",
+    "Nhắn cho họ khi xem xong.",
+    "Xem lại phim cũ"
+   ],
+   "en": [
+    "Rewatch a film you once saw with someone dear",
+    "Text them when it ends.",
+    "Rewatched an old film"
+   ]
+  },
+  {
+   "id": "S136",
+   "feel": "alone",
+   "vi": [
+    "Ghi tên 3 người từng tốt với bạn",
+    "Chuyện nhỏ cũng được.",
+    "Nhớ 3 người tốt với mình"
+   ],
+   "en": [
+    "Write down 3 people who have been kind to you",
+    "Small things count.",
+    "Remembered kind people"
+   ]
+  },
+  {
+   "id": "S137",
+   "feel": "alone",
+   "vi": [
+    "Đăng ký thử một lớp hoặc câu lạc bộ",
+    "Đi một buổi rồi tính tiếp.",
+    "Tìm một lớp để thử"
+   ],
+   "en": [
+    "Look up a class or club to try",
+    "One session, then see.",
+    "Found a class to try"
+   ]
+  },
+  {
+   "id": "S138",
+   "feel": "alone",
+   "vi": [
+    "Giúp ai đó một việc nhỏ",
+    "Giữ cửa cho người sau cũng là giúp.",
+    "Giúp ai đó một việc"
+   ],
+   "en": [
+    "Help someone with something small",
+    "Holding a door counts.",
+    "Helped someone"
+   ]
+  },
+  {
+   "id": "S139",
+   "feel": "alone",
+   "vi": [
+    "Ngồi trong công viên 10 phút",
+    "Nhìn người ta đi qua.",
+    "Ngồi công viên"
+   ],
+   "en": [
+    "Sit in a park for 10 minutes",
+    "Watch people go by.",
+    "Sat in the park"
+   ]
+  },
+  {
+   "id": "S140",
+   "feel": "alone",
+   "vi": [
+    "Ôm một người thân, hoặc ôm chiếc gối to",
+    "Lâu hơn bình thường một chút.",
+    "Ôm một cái thật lâu"
+   ],
+   "en": [
+    "Hug someone close, or a big pillow",
+    "A little longer than usual.",
+    "Had a long hug"
+   ]
+  },
+  {
+   "id": "S141",
+   "feel": "alone",
+   "vi": [
+    "Hỏi ông bà hoặc bố mẹ một chuyện ngày xưa",
+    "Họ thường nhớ nhiều hơn bạn nghĩ.",
+    "Nghe chuyện ngày xưa"
+   ],
+   "en": [
+    "Ask an older relative about the old days",
+    "They remember more than you think.",
+    "Heard an old story"
+   ]
+  },
+  {
+   "id": "S142",
+   "feel": "alone",
+   "vi": [
+    "Trả lời tin nhắn mà bạn để quên",
+    "\"Giờ mới trả lời được\" là ổn.",
+    "Trả lời tin bỏ quên"
+   ],
+   "en": [
+    "Reply to a message you forgot",
+    "\"Sorry for the late reply\" is fine.",
+    "Replied at last"
+   ]
+  },
+  {
+   "id": "S143",
+   "feel": "alone",
+   "vi": [
+    "Đọc lại một tin nhắn làm bạn ấm lòng",
+    "Lưu nó lại để lần sau đọc.",
+    "Đọc lại tin nhắn ấm lòng"
+   ],
+   "en": [
+    "Reread a message that warmed you",
+    "Save it for next time.",
+    "Reread a kind message"
+   ]
+  },
+  {
+   "id": "S144",
+   "feel": "alone",
+   "vi": [
+    "Đi bộ cùng một người, không cần nói nhiều",
+    "Im lặng cùng nhau cũng dễ chịu.",
+    "Đi dạo cùng một người"
+   ],
+   "en": [
+    "Take a walk with someone, few words needed",
+    "Quiet together is nice too.",
+    "Walked with someone"
+   ]
+  },
+  {
+   "id": "S145",
+   "feel": "alone",
+   "vi": [
+    "Hẹn trước một cuộc gọi cho tuần tới",
+    "Có một điều để mong.",
+    "Hẹn một cuộc gọi"
+   ],
+   "en": [
+    "Plan a call for next week",
+    "Something to look forward to.",
+    "Planned a call"
+   ]
+  },
+  {
+   "id": "S146",
+   "feel": "alone",
+   "vi": [
+    "Nói chuyện với cái cây của bạn",
+    "Nghe hơi buồn cười, và vậy là vui rồi.",
+    "Trò chuyện với cây"
+   ],
+   "en": [
+    "Talk to your plant",
+    "A bit silly, and that is the fun.",
+    "Talked to my plant"
+   ]
+  },
+  {
+   "id": "S147",
+   "feel": "alone",
+   "vi": [
+    "Mua một món nhỏ cho ai đó",
+    "Gói bánh thôi cũng được.",
+    "Mua quà nhỏ cho ai đó"
+   ],
+   "en": [
+    "Buy a small treat for someone",
+    "A pack of biscuits will do.",
+    "Bought someone a treat"
+   ]
+  },
+  {
+   "id": "S148",
+   "feel": "alone",
+   "vi": [
+    "Xin một công thức nấu ăn từ người thân",
+    "Rồi kể cho họ khi nấu xong.",
+    "Xin một công thức"
+   ],
+   "en": [
+    "Ask a relative for a recipe",
+    "Tell them how it turns out.",
+    "Asked for a recipe"
+   ]
+  },
+  {
+   "id": "S149",
+   "feel": "alone",
+   "vi": [
+    "Cười với đứa trẻ hoặc cụ già bạn gặp trên đường",
+    "Cười xong đi tiếp thôi.",
+    "Mỉm cười với người lạ"
+   ],
+   "en": [
+    "Smile at a child or an elder you pass",
+    "Then carry on walking.",
+    "Smiled at someone"
+   ]
+  },
+  {
+   "id": "S150",
+   "feel": "alone",
+   "vi": [
+    "Tự nấu một món và bày ra đĩa đẹp",
+    "Đãi mình như đãi khách.",
+    "Đãi mình một bữa"
+   ],
+   "en": [
+    "Cook something and serve it on a nice plate",
+    "Treat yourself like a guest.",
+    "Treated myself to a meal"
+   ]
+  },
+  {
+   "id": "S151",
+   "feel": "alone",
+   "vi": [
+    "Hỏi xin ý kiến một người về chuyện nhỏ",
+    "Ai cũng thích được hỏi.",
+    "Hỏi ý kiến một người"
+   ],
+   "en": [
+    "Ask someone's opinion on something small",
+    "People like being asked.",
+    "Asked for an opinion"
+   ]
+  },
+  {
+   "id": "S152",
+   "feel": "alone",
+   "vi": [
+    "Viết một tấm thiệp tay",
+    "Gửi hay giữ lại đều được.",
+    "Viết một tấm thiệp"
+   ],
+   "en": [
+    "Write a card by hand",
+    "Send it or keep it.",
+    "Wrote a card"
+   ]
+  },
+  {
+   "id": "S153",
+   "feel": "alone",
+   "vi": [
+    "Mặc đồ đẹp và ra ngoài mua một ly nước",
+    "Đi một mình vẫn là đi chơi.",
+    "Đi chơi một mình"
+   ],
+   "en": [
+    "Dress up and go get a drink",
+    "Alone still counts as going out.",
+    "Took myself out"
+   ]
+  },
+  {
+   "id": "S154",
+   "feel": "alone",
+   "vi": [
+    "Tham gia một buổi dọn rác hay việc chung gần nhà",
+    "Làm cùng nhau dễ quen nhau.",
+    "Góp tay việc chung"
+   ],
+   "en": [
+    "Join a local clean-up or shared chore",
+    "It is easier to talk side by side.",
+    "Joined a group effort"
+   ]
+  },
+  {
+   "id": "S155",
+   "feel": "alone",
+   "vi": [
+    "Nhắn chúc một người ngủ ngon",
+    "Chỉ vậy thôi.",
+    "Chúc ai đó ngủ ngon"
+   ],
+   "en": [
+    "Wish someone good night",
+    "That is all.",
+    "Said good night"
+   ]
+  },
+  {
+   "id": "S156",
+   "feel": "alone",
+   "vi": [
+    "Kể cho ai đó một chuyện buồn cười hôm nay",
+    "Chuyện nhỏ kể lại vẫn vui.",
+    "Kể một chuyện vui"
+   ],
+   "en": [
+    "Tell someone a funny thing from today",
+    "Small stories are good stories.",
+    "Told a funny story"
+   ]
+  },
+  {
+   "id": "S157",
+   "feel": "alone",
+   "vi": [
+    "Chơi một ván cờ hoặc trò chơi cùng người nhà",
+    "Thua thì chơi ván nữa.",
+    "Chơi cùng người nhà"
+   ],
+   "en": [
+    "Play a game with someone at home",
+    "If you lose, play again.",
+    "Played a game together"
+   ]
+  },
+  {
+   "id": "S158",
+   "feel": "alone",
+   "vi": [
+    "Gọi điện thay vì nhắn tin một lần",
+    "Nghe được giọng nhau.",
+    "Gọi thay vì nhắn"
+   ],
+   "en": [
+    "Call instead of texting, just once",
+    "You get to hear their voice.",
+    "Called instead of texting"
+   ]
+  },
+  {
+   "id": "S159",
+   "feel": "alone",
+   "vi": [
+    "Nghĩ về một nơi bạn từng thấy thuộc về",
+    "Nhớ xem ở đó có mùi gì.",
+    "Nhớ một nơi thân thuộc"
+   ],
+   "en": [
+    "Think of a place where you felt you belonged",
+    "Remember how it smelled.",
+    "Remembered a dear place"
+   ]
+  },
+  {
+   "id": "S160",
+   "feel": "alone",
+   "vi": [
+    "Trả một quyển sách hoặc món đồ đã mượn",
+    "Cớ hay để gặp lại nhau.",
+    "Trả món đồ đã mượn"
+   ],
+   "en": [
+    "Return something you borrowed",
+    "A good excuse to meet.",
+    "Returned something borrowed"
+   ]
+  },
+  {
+   "id": "S161",
+   "feel": "alone",
+   "vi": [
+    "Nhận lời một lời rủ mà bạn định từ chối",
+    "Về sớm cũng được.",
+    "Nhận một lời rủ"
+   ],
+   "en": [
+    "Say yes to an invitation you were about to skip",
+    "You can leave early.",
+    "Said yes to a plan"
+   ]
+  },
+  {
+   "id": "S162",
+   "feel": "alone",
+   "vi": [
+    "Hỏi một người: \"Có cần mình giúp gì không?\"",
+    "Hỏi thôi đã là quý.",
+    "Ngỏ lời giúp đỡ"
+   ],
+   "en": [
+    "Ask someone, \"Need a hand with anything?\"",
+    "Asking is already kind.",
+    "Offered to help"
+   ]
+  },
+  {
+   "id": "S163",
+   "feel": "alone",
+   "vi": [
+    "Xem trực tiếp một trận đấu hay buổi diễn",
+    "Biết có nhiều người đang xem cùng.",
+    "Xem một buổi trực tiếp"
+   ],
+   "en": [
+    "Watch a live match or show",
+    "Many others are watching with you.",
+    "Watched something live"
+   ]
+  },
+  {
+   "id": "S164",
+   "feel": "alone",
+   "vi": [
+    "Treo một tấm ảnh người thân ở chỗ hay nhìn",
+    "Góc bàn hay cửa tủ.",
+    "Treo ảnh người thân"
+   ],
+   "en": [
+    "Put up a photo of someone dear",
+    "By the desk or on the fridge.",
+    "Put up a family photo"
+   ]
+  },
+  {
+   "id": "S165",
+   "feel": "alone",
+   "vi": [
+    "Để lại lời khen cho một quán bạn thích",
+    "Người ta đọc sẽ vui cả ngày.",
+    "Khen một quán quen"
+   ],
+   "en": [
+    "Leave a kind review for a place you like",
+    "It may make their day.",
+    "Left a kind review"
+   ]
+  },
+  {
+   "id": "S166",
+   "feel": "alone",
+   "vi": [
+    "Cảm ơn người giao hàng hoặc người phục vụ",
+    "Nhìn vào mắt họ khi nói.",
+    "Cảm ơn người phục vụ"
+   ],
+   "en": [
+    "Thank a courier or a waiter",
+    "Look at them when you say it.",
+    "Thanked someone who served me"
+   ]
+  },
+  {
+   "id": "S167",
+   "feel": "alone",
+   "vi": [
+    "Hỏi thăm sức khỏe một người đang ốm",
+    "Không cần họ trả lời ngay.",
+    "Hỏi thăm người ốm"
+   ],
+   "en": [
+    "Check on someone who is unwell",
+    "They need not reply right away.",
+    "Checked on someone unwell"
+   ]
+  },
+  {
+   "id": "S168",
+   "feel": "alone",
+   "vi": [
+    "Nói \"Mình ở đây với mình\" thật khẽ",
+    "Bạn cũng là một người bạn.",
+    "Ở cạnh chính mình"
+   ],
+   "en": [
+    "Whisper, \"I am here with me\"",
+    "You are a friend too.",
+    "Kept myself company"
+   ]
+  },
+  {
+   "id": "S169",
+   "feel": "hard",
+   "vi": [
+    "Hỏi: \"Nếu bạn thân làm vậy, mình có mắng không?\"",
+    "Nói với mình bằng đúng giọng đó.",
+    "Nói với mình như với bạn"
+   ],
+   "en": [
+    "Ask, \"Would I scold a friend for this?\"",
+    "Use that same voice with yourself.",
+    "Spoke to myself like a friend"
+   ]
+  },
+  {
+   "id": "S170",
+   "feel": "hard",
+   "vi": [
+    "Viết ra 3 điều bạn làm được tuần này",
+    "Dậy đúng giờ cũng là một điều.",
+    "Ghi 3 điều làm được"
+   ],
+   "en": [
+    "Write down 3 things you managed this week",
+    "Getting up on time is one.",
+    "Listed what I managed"
+   ]
+  },
+  {
+   "id": "S171",
+   "feel": "hard",
+   "vi": [
+    "Đổi câu \"Mình tệ quá\" thành \"Mình đang học\"",
+    "Nói lại một lần cho nghe.",
+    "Đổi một câu tự chê"
+   ],
+   "en": [
+    "Change \"I am terrible\" to \"I am learning\"",
+    "Say it once more so you hear it.",
+    "Reworded a harsh thought"
+   ]
+  },
+  {
+   "id": "S172",
+   "feel": "hard",
+   "vi": [
+    "Đọc lại một lời khen bạn từng nhận",
+    "Người ta nói thật đấy.",
+    "Đọc lại một lời khen"
+   ],
+   "en": [
+    "Reread a compliment you once got",
+    "They meant it.",
+    "Reread a compliment"
+   ]
+  },
+  {
+   "id": "S173",
+   "feel": "hard",
+   "vi": [
+    "Viết điều đang trách mình ra giấy rồi gấp lại",
+    "Hôm nay để nó nằm đó.",
+    "Gấp lại lời tự trách"
+   ],
+   "en": [
+    "Write down what you blame yourself for, then fold it up",
+    "Let it stay there today.",
+    "Folded up the blame"
+   ]
+  },
+  {
+   "id": "S174",
+   "feel": "hard",
+   "vi": [
+    "Nói lời xin lỗi nếu cần, đúng một lần",
+    "Một lời xin lỗi thật là đủ.",
+    "Xin lỗi một lần cho nhẹ"
+   ],
+   "en": [
+    "Say sorry if you need to, just once",
+    "One real apology is enough.",
+    "Said sorry and let go"
+   ]
+  },
+  {
+   "id": "S175",
+   "feel": "hard",
+   "vi": [
+    "Xem ảnh mình hồi nhỏ",
+    "Bạn sẽ nói gì với em bé đó?",
+    "Xem ảnh hồi nhỏ"
+   ],
+   "en": [
+    "Look at a photo of yourself as a child",
+    "What would you say to that kid?",
+    "Looked at my childhood photo"
+   ]
+  },
+  {
+   "id": "S176",
+   "feel": "hard",
+   "vi": [
+    "Bỏ một chữ \"phải\" khỏi hôm nay",
+    "\"Mình phải\" thành \"mình có thể\".",
+    "Bỏ bớt một chữ \"phải\""
+   ],
+   "en": [
+    "Drop one \"must\" from today",
+    "\"I must\" becomes \"I could\".",
+    "Dropped one \"must\""
+   ]
+  },
+  {
+   "id": "S177",
+   "feel": "hard",
+   "vi": [
+    "Kể ra một điều khó mà bạn từng vượt qua",
+    "Người đó vẫn là bạn.",
+    "Nhớ lần mình đã vượt qua"
+   ],
+   "en": [
+    "Recall one hard thing you got through",
+    "That was you.",
+    "Remembered my strength"
+   ]
+  },
+  {
+   "id": "S178",
+   "feel": "hard",
+   "vi": [
+    "Làm lại một phần nhỏ của việc bị hỏng",
+    "Một phần thôi, không phải tất cả.",
+    "Sửa một phần nhỏ"
+   ],
+   "en": [
+    "Redo one small piece of what went wrong",
+    "One piece, not all of it.",
+    "Fixed one small part"
+   ]
+  },
+  {
+   "id": "S179",
+   "feel": "hard",
+   "vi": [
+    "Tự rót cho mình một ly nước như rót cho khách",
+    "Đặt xuống bàn thật nhẹ.",
+    "Tiếp đãi chính mình"
+   ],
+   "en": [
+    "Pour yourself a drink as if for a guest",
+    "Set it down gently.",
+    "Served myself kindly"
+   ]
+  },
+  {
+   "id": "S180",
+   "feel": "hard",
+   "vi": [
+    "Đặt mục tiêu hôm nay ở mức \"đủ tốt\"",
+    "Đủ tốt là xong được rồi.",
+    "Chọn \"đủ tốt\""
+   ],
+   "en": [
+    "Aim for \"good enough\" today",
+    "Good enough gets finished.",
+    "Chose good enough"
+   ]
+  },
+  {
+   "id": "S181",
+   "feel": "hard",
+   "vi": [
+    "Nghỉ xem mạng xã hội một buổi",
+    "Bớt một chỗ để so sánh.",
+    "Nghỉ mạng xã hội"
+   ],
+   "en": [
+    "Stay off social media for half a day",
+    "One less place to compare.",
+    "Took a social media break"
+   ]
+  },
+  {
+   "id": "S182",
+   "feel": "hard",
+   "vi": [
+    "Viết ra điều việc này dạy bạn, một câu",
+    "Rồi gấp sổ lại.",
+    "Ghi một điều học được"
+   ],
+   "en": [
+    "Write what this taught you, in one line",
+    "Then close the notebook.",
+    "Noted one lesson"
+   ]
+  },
+  {
+   "id": "S183",
+   "feel": "hard",
+   "vi": [
+    "Tự ôm mình: hai tay vòng qua vai",
+    "Giữ chừng 10 giây.",
+    "Tự ôm mình một cái"
+   ],
+   "en": [
+    "Hug yourself, arms around your shoulders",
+    "Hold for about 10 seconds.",
+    "Gave myself a hug"
+   ]
+  },
+  {
+   "id": "S184",
+   "feel": "hard",
+   "vi": [
+    "Kể lỗi của bạn cho một người tin cậy",
+    "Nói ra thường thấy nó nhỏ lại.",
+    "Kể lỗi với người tin cậy"
+   ],
+   "en": [
+    "Tell someone you trust about your mistake",
+    "It often shrinks when spoken.",
+    "Shared a mistake"
+   ]
+  },
+  {
+   "id": "S185",
+   "feel": "hard",
+   "vi": [
+    "Gọi tên cảm giác bên dưới lời tự trách",
+    "Có khi là buồn, có khi là sợ.",
+    "Hiểu cảm giác của mình"
+   ],
+   "en": [
+    "Name the feeling under the blame",
+    "Maybe sadness, maybe fear.",
+    "Understood my feeling"
+   ]
+  },
+  {
+   "id": "S186",
+   "feel": "hard",
+   "vi": [
+    "Ghi những thứ bạn không kiểm soát được trong chuyện này",
+    "Phần đó không phải lỗi của bạn.",
+    "Bỏ phần không do mình"
+   ],
+   "en": [
+    "List what was out of your hands",
+    "That part is not your fault.",
+    "Let go of what was not mine"
+   ]
+  },
+  {
+   "id": "S187",
+   "feel": "hard",
+   "vi": [
+    "Mặc bộ đồ làm bạn thấy tự tin",
+    "Mặc ở nhà cũng được.",
+    "Mặc bộ đồ mình thích"
+   ],
+   "en": [
+    "Wear something that makes you feel sure of yourself",
+    "Even just at home.",
+    "Wore something I love"
+   ]
+  },
+  {
+   "id": "S188",
+   "feel": "hard",
+   "vi": [
+    "Cười với mình trong gương",
+    "Gượng cũng được, thử 3 giây.",
+    "Cười với mình trong gương"
+   ],
+   "en": [
+    "Smile at yourself in the mirror",
+    "Awkward is fine. Try 3 seconds.",
+    "Smiled at myself"
+   ]
+  },
+  {
+   "id": "S189",
+   "feel": "hard",
+   "vi": [
+    "Nghĩ xem năm sau mình có còn nhớ lỗi này không",
+    "Phần lớn lỗi nhỏ rồi sẽ quên.",
+    "Nhìn lỗi này từ xa"
+   ],
+   "en": [
+    "Ask if you will remember this mistake in a year",
+    "Most small ones fade.",
+    "Looked at it from afar"
+   ]
+  },
+  {
+   "id": "S190",
+   "feel": "hard",
+   "vi": [
+    "Làm một việc bạn vốn làm tốt",
+    "Nhắc tay mình là nó khéo.",
+    "Làm việc mình giỏi"
+   ],
+   "en": [
+    "Do something you are good at",
+    "Remind your hands they are skilled.",
+    "Did what I do well"
+   ]
+  },
+  {
+   "id": "S191",
+   "feel": "hard",
+   "vi": [
+    "Viết \"Mình tha cho mình chuyện này\" và ký tên",
+    "Chưa thấy đúng hẳn cũng không sao.",
+    "Tha cho mình một chuyện"
+   ],
+   "en": [
+    "Write \"I forgive myself for this\" and sign it",
+    "It need not feel fully true yet.",
+    "Forgave myself for one thing"
+   ]
+  },
+  {
+   "id": "S192",
+   "feel": "hard",
+   "vi": [
+    "Bỏ qua một lỗi rất nhỏ của mình hôm nay",
+    "Lỗi chính tả chẳng hạn.",
+    "Bỏ qua một lỗi nhỏ"
+   ],
+   "en": [
+    "Let one tiny mistake of yours pass today",
+    "A typo, for example.",
+    "Let a tiny mistake go"
+   ]
+  },
+  {
+   "id": "S193",
+   "feel": "hard",
+   "vi": [
+    "Hỏi một người: \"Theo bạn, mình có điểm gì tốt?\"",
+    "Nghe xong chỉ cần cảm ơn.",
+    "Hỏi về điểm tốt của mình"
+   ],
+   "en": [
+    "Ask someone, \"What do you like about me?\"",
+    "Then just say thank you.",
+    "Heard something good about me"
+   ]
+  },
+  {
+   "id": "S194",
+   "feel": "hard",
+   "vi": [
+    "Nhận lời khen mà không chối",
+    "\"Cảm ơn bạn\" là đủ.",
+    "Nhận một lời khen"
+   ],
+   "en": [
+    "Take a compliment without arguing",
+    "\"Thank you\" is enough.",
+    "Accepted a compliment"
+   ]
+  },
+  {
+   "id": "S195",
+   "feel": "hard",
+   "vi": [
+    "Vẽ một bức thật xấu cho vui",
+    "Càng xấu càng tốt.",
+    "Vẽ xấu cho vui"
+   ],
+   "en": [
+    "Draw something badly, for fun",
+    "The worse the better.",
+    "Drew something badly"
+   ]
+  },
+  {
+   "id": "S196",
+   "feel": "hard",
+   "vi": [
+    "Nhớ rằng người khác cũng đang mắc lỗi hôm nay",
+    "Bạn không lạc lõng ở đây.",
+    "Nhớ là ai cũng có lỗi"
+   ],
+   "en": [
+    "Remember that others are making mistakes today too",
+    "You are in good company.",
+    "Remembered we all slip up"
+   ]
+  },
+  {
+   "id": "S197",
+   "feel": "hard",
+   "vi": [
+    "Nói \"không\" với một việc quá sức",
+    "Một câu ngắn, không cần giải thích dài.",
+    "Nói không một lần"
+   ],
+   "en": [
+    "Say no to something that is too much",
+    "One short line, no long excuse.",
+    "Said no kindly"
+   ]
+  },
+  {
+   "id": "S198",
+   "feel": "hard",
+   "vi": [
+    "Ăn món mình thích mà không tính toán",
+    "Thưởng thức từng miếng.",
+    "Ăn món mình thích"
+   ],
+   "en": [
+    "Eat something you love without doing the math",
+    "Enjoy each bite.",
+    "Enjoyed a favorite food"
+   ]
+  },
+  {
+   "id": "S199",
+   "feel": "hard",
+   "vi": [
+    "Viết 3 điều về mình mà bạn không muốn đổi",
+    "Tính cách, thói quen, gì cũng được.",
+    "Ghi 3 điều mình quý ở mình"
+   ],
+   "en": [
+    "Write 3 things about you that you would not change",
+    "A habit, a trait, anything.",
+    "Listed what I like in me"
+   ]
+  },
+  {
+   "id": "S200",
+   "feel": "hard",
+   "vi": [
+    "Để việc dở ở đó và đi nghỉ",
+    "Giá trị của bạn không nằm ở việc đó.",
+    "Nghỉ dù việc chưa xong"
+   ],
+   "en": [
+    "Leave the work unfinished and rest",
+    "Your worth is not in it.",
+    "Rested before it was done"
+   ]
+  },
+  {
+   "id": "S201",
+   "feel": "hard",
+   "vi": [
+    "Nhìn lại một việc năm ngoái bạn chưa làm được",
+    "Nay bạn làm được rồi, đúng không?",
+    "Thấy mình đã tiến bộ"
+   ],
+   "en": [
+    "Think of something you could not do last year",
+    "Can you do it now?",
+    "Saw how far I have come"
+   ]
+  },
+  {
+   "id": "S202",
+   "feel": "hard",
+   "vi": [
+    "Tập nói \"Mình chưa biết\"",
+    "Không biết thì hỏi, vậy thôi.",
+    "Nói \"Mình chưa biết\""
+   ],
+   "en": [
+    "Practice saying \"I do not know yet\"",
+    "Then ask. That is all.",
+    "Said \"I don't know yet\""
+   ]
+  },
+  {
+   "id": "S203",
+   "feel": "hard",
+   "vi": [
+    "Đọc một câu chuyện về người từng thất bại",
+    "Ai cũng có đoạn giữa lộn xộn.",
+    "Đọc chuyện vấp ngã"
+   ],
+   "en": [
+    "Read a story of someone who failed first",
+    "Everyone has a messy middle.",
+    "Read about starting again"
+   ]
+  },
+  {
+   "id": "S204",
+   "feel": "hard",
+   "vi": [
+    "Dừng lại khi nghe mình nói \"lúc nào cũng\", \"chẳng bao giờ\"",
+    "Đổi thành \"lần này\".",
+    "Đổi \"luôn\" thành \"lần này\""
+   ],
+   "en": [
+    "Catch yourself saying \"always\" or \"never\"",
+    "Change it to \"this time\".",
+    "Swapped \"always\" for \"this time\""
+   ]
+  },
+  {
+   "id": "S205",
+   "feel": "hard",
+   "vi": [
+    "Xóa một ứng dụng hay làm bạn thấy kém cỏi",
+    "Cài lại lúc nào cũng được.",
+    "Xóa một thứ làm mình buồn"
+   ],
+   "en": [
+    "Delete an app that makes you feel small",
+    "You can always put it back.",
+    "Removed what made me feel small"
+   ]
+  },
+  {
+   "id": "S206",
+   "feel": "hard",
+   "vi": [
+    "Cảm ơn cơ thể vì một việc nó làm hôm nay",
+    "Đôi chân đã đưa bạn đi bao xa?",
+    "Cảm ơn cơ thể mình"
+   ],
+   "en": [
+    "Thank your body for one thing it did today",
+    "How far did your legs take you?",
+    "Thanked my body"
+   ]
+  },
+  {
+   "id": "S207",
+   "feel": "hard",
+   "vi": [
+    "Viết lời khuyên cho người gặp đúng chuyện này",
+    "Rồi đọc lại cho chính mình.",
+    "Viết lời khuyên cho mình"
+   ],
+   "en": [
+    "Write advice for someone in your exact spot",
+    "Then read it to yourself.",
+    "Wrote myself some advice"
+   ]
+  },
+  {
+   "id": "S208",
+   "feel": "hard",
+   "vi": [
+    "Chỉ chọn một điều muốn sửa, để các điều khác lại",
+    "Sửa từng thứ một thôi.",
+    "Chọn một điều để sửa"
+   ],
+   "en": [
+    "Pick one thing to improve and leave the rest",
+    "One at a time.",
+    "Picked one thing to improve"
+   ]
+  },
+  {
+   "id": "S209",
+   "feel": "hard",
+   "vi": [
+    "Hẹn giờ 5 phút để buồn, rồi rửa mặt",
+    "Buồn cũng cần có chỗ.",
+    "Cho mình được buồn"
+   ],
+   "en": [
+    "Give yourself 5 minutes to feel bad, then wash your face",
+    "Sadness needs room too.",
+    "Let myself be sad"
+   ]
+  },
+  {
+   "id": "S210",
+   "feel": "hard",
+   "vi": [
+    "Kể ra một người vẫn thương bạn dù bạn có lỗi",
+    "Họ thấy nhiều hơn cái lỗi đó.",
+    "Nhớ người vẫn thương mình"
+   ],
+   "en": [
+    "Name someone who loves you, flaws and all",
+    "They see more than the mistake.",
+    "Remembered who loves me"
+   ]
+  },
+  {
+   "id": "S211",
+   "feel": "hard",
+   "vi": [
+    "Làm chậm lại một việc bạn đang cố làm nhanh",
+    "Không ai bấm giờ cả.",
+    "Làm chậm lại"
+   ],
+   "en": [
+    "Slow down something you are rushing",
+    "No one is timing you.",
+    "Slowed down"
+   ]
+  },
+  {
+   "id": "S212",
+   "feel": "hard",
+   "vi": [
+    "Gọi tên mình một cách trìu mến",
+    "Như người thương gọi bạn.",
+    "Gọi tên mình trìu mến"
+   ],
+   "en": [
+    "Say your own name with affection",
+    "The way someone who loves you would.",
+    "Said my name warmly"
+   ]
+  },
+  {
+   "id": "S213",
+   "feel": "hard",
+   "vi": [
+    "Ghi lại một lần bạn đã tử tế với người khác",
+    "Đó cũng là bạn.",
+    "Nhớ một lần mình tử tế"
+   ],
+   "en": [
+    "Write down a time you were kind to someone",
+    "That is you too.",
+    "Remembered being kind"
+   ]
+  },
+  {
+   "id": "S214",
+   "feel": "hard",
+   "vi": [
+    "Hỏi \"Mình cần gì lúc này?\" thay cho \"Sao mình lại thế?\"",
+    "Câu trả lời có thể chỉ là ngủ.",
+    "Hỏi mình cần gì"
+   ],
+   "en": [
+    "Ask \"What do I need?\" instead of \"What is wrong with me?\"",
+    "The answer may just be sleep.",
+    "Asked what I need"
+   ]
+  },
+  {
+   "id": "S215",
+   "feel": "hard",
+   "vi": [
+    "Giữ lại một bản nháp chưa đẹp",
+    "Nó cho thấy bạn đã bắt đầu.",
+    "Giữ một bản nháp"
+   ],
+   "en": [
+    "Keep an ugly first draft",
+    "It shows you started.",
+    "Kept a rough draft"
+   ]
+  },
+  {
+   "id": "S216",
+   "feel": "hard",
+   "vi": [
+    "Tự mua cho mình một bông hoa",
+    "Hoặc hái một bông dại ven đường.",
+    "Tặng mình một bông hoa"
+   ],
+   "en": [
+    "Buy yourself a flower",
+    "Or pick a wild one.",
+    "Got myself a flower"
+   ]
+  },
+  {
+   "id": "S217",
+   "feel": "hard",
+   "vi": [
+    "Đặt tên cho giọng nói hay chê trong đầu",
+    "\"Lại là bác Khó Tính rồi.\"",
+    "Đặt tên cho giọng hay chê"
+   ],
+   "en": [
+    "Give your inner critic a funny name",
+    "\"Oh, it is Mr. Grumpy again.\"",
+    "Named my inner critic"
+   ]
+  },
+  {
+   "id": "S218",
+   "feel": "hard",
+   "vi": [
+    "Trước khi ngủ, nói \"Hôm nay vậy là đủ rồi\"",
+    "Rồi tắt đèn.",
+    "Nói \"Vậy là đủ rồi\""
+   ],
+   "en": [
+    "Before sleep, say \"Today was enough\"",
+    "Then turn off the light.",
+    "Called it enough"
+   ]
+  },
+  {
+   "id": "S219",
+   "feel": "low",
+   "vi": [
+    "Nằm nghe một bài hát êm từ đầu đến cuối",
+    "Nằm yên thôi.",
+    "Nằm nghe một bài hát"
+   ],
+   "en": [
+    "Lie down and hear one gentle song to the end",
+    "Just lie still.",
+    "Lay down with a song"
+   ]
+  },
+  {
+   "id": "S220",
+   "feel": "low",
+   "vi": [
+    "Uống một ly nước mát ngay bây giờ",
+    "Đứng dậy lấy nước cũng tính là vận động.",
+    "Uống một ly nước mát"
+   ],
+   "en": [
+    "Drink a glass of cool water now",
+    "Getting up for it counts as moving.",
+    "Had some cool water"
+   ]
+  },
+  {
+   "id": "S221",
+   "feel": "low",
+   "vi": [
+    "Mở rèm cho ánh sáng vào",
+    "Kéo một bên cũng được.",
+    "Mở rèm đón sáng"
+   ],
+   "en": [
+    "Open the curtains and let light in",
+    "One side is enough.",
+    "Let the light in"
+   ]
+  },
+  {
+   "id": "S222",
+   "feel": "low",
+   "vi": [
+    "Ngủ trưa 20 phút",
+    "Đặt chuông rồi yên tâm nhắm mắt.",
+    "Ngủ trưa 20 phút"
+   ],
+   "en": [
+    "Take a 20-minute nap",
+    "Set an alarm and relax.",
+    "Took a short nap"
+   ]
+  },
+  {
+   "id": "S223",
+   "feel": "low",
+   "vi": [
+    "Đặt đồ ăn thay vì nấu tối nay",
+    "Hôm nay cho bếp nghỉ.",
+    "Cho bếp nghỉ một hôm"
+   ],
+   "en": [
+    "Order food instead of cooking tonight",
+    "The kitchen gets a day off.",
+    "Took a night off cooking"
+   ]
+  },
+  {
+   "id": "S224",
+   "feel": "low",
+   "vi": [
+    "Hủy một cuộc hẹn không quan trọng",
+    "\"Hôm nay mình hơi mệt\" là đủ.",
+    "Hủy một cuộc hẹn"
+   ],
+   "en": [
+    "Cancel a plan that does not matter much",
+    "\"I am a bit tired today\" is enough.",
+    "Cancelled a plan"
+   ]
+  },
+  {
+   "id": "S225",
+   "feel": "low",
+   "vi": [
+    "Ra ban công hoặc cửa sổ hít thở vài hơi",
+    "Không cần đi xa.",
+    "Hít thở ngoài ban công"
+   ],
+   "en": [
+    "Take a few breaths by the window or balcony",
+    "No need to go far.",
+    "Got some fresh air"
+   ]
+  },
+  {
+   "id": "S226",
+   "feel": "low",
+   "vi": [
+    "Làm phiên bản nhỏ nhất của việc cần làm",
+    "Rửa một cái ly thôi cũng tính.",
+    "Làm bản nhỏ nhất"
+   ],
+   "en": [
+    "Do the tiniest version of your task",
+    "Washing one cup counts.",
+    "Did the tiniest version"
+   ]
+  },
+  {
+   "id": "S227",
+   "feel": "low",
+   "vi": [
+    "Ăn một quả chuối hoặc trái cây có sẵn",
+    "Khỏi gọt càng tốt.",
+    "Ăn một chút trái cây"
+   ],
+   "en": [
+    "Eat a banana or any fruit at hand",
+    "No peeling needed is a plus.",
+    "Ate some fruit"
+   ]
+  },
+  {
+   "id": "S228",
+   "feel": "low",
+   "vi": [
+    "Nằm trên giường mà không cầm điện thoại 10 phút",
+    "Để điện thoại ngoài tầm tay.",
+    "Nằm nghỉ không điện thoại"
+   ],
+   "en": [
+    "Lie in bed without your phone for 10 minutes",
+    "Keep it out of reach.",
+    "Rested without my phone"
+   ]
+  },
+  {
+   "id": "S229",
+   "feel": "low",
+   "vi": [
+    "Đánh răng, chỉ vậy thôi",
+    "Xong là đã chăm mình rồi.",
+    "Đánh răng cho thoải mái"
+   ],
+   "en": [
+    "Brush your teeth, nothing more",
+    "That is self-care done.",
+    "Brushed my teeth"
+   ]
+  },
+  {
+   "id": "S230",
+   "feel": "low",
+   "vi": [
+    "Thay bộ đồ ngủ sạch và mềm",
+    "Dù chưa tới giờ ngủ.",
+    "Thay đồ ngủ sạch"
+   ],
+   "en": [
+    "Put on clean, soft pajamas",
+    "Even if it is early.",
+    "Put on clean pajamas"
+   ]
+  },
+  {
+   "id": "S231",
+   "feel": "low",
+   "vi": [
+    "Xem lại một tập phim bạn thích",
+    "Biết trước kết cục cho khỏe đầu.",
+    "Xem lại phim yêu thích"
+   ],
+   "en": [
+    "Rewatch an episode you love",
+    "Knowing the ending is restful.",
+    "Rewatched a favorite"
+   ]
+  },
+  {
+   "id": "S232",
+   "feel": "low",
+   "vi": [
+    "Nhờ người nhà làm giúp một việc hôm nay",
+    "Lần khác bạn làm lại cho họ.",
+    "Nhờ một việc nhà"
+   ],
+   "en": [
+    "Ask someone at home to take one chore today",
+    "You can return the favor.",
+    "Asked for help at home"
+   ]
+  },
+  {
+   "id": "S233",
+   "feel": "low",
+   "vi": [
+    "Đứng dưới nắng nhẹ 3 phút",
+    "Nhắm mắt lại cho dễ chịu.",
+    "Đứng dưới nắng nhẹ"
+   ],
+   "en": [
+    "Stand in gentle sun for 3 minutes",
+    "Eyes closed if you like.",
+    "Stood in the sun"
+   ]
+  },
+  {
+   "id": "S234",
+   "feel": "low",
+   "vi": [
+    "Làm việc còn lại khi đang ngồi",
+    "Gấp đồ, trả lời thư, gọt rau.",
+    "Ngồi mà làm"
+   ],
+   "en": [
+    "Do what is left sitting down",
+    "Folding, emails, peeling.",
+    "Did things sitting down"
+   ]
+  },
+  {
+   "id": "S235",
+   "feel": "low",
+   "vi": [
+    "Bật nhạc vui rồi chỉ gõ nhịp bằng ngón tay",
+    "Hôm nay ngón tay nhảy thay bạn.",
+    "Gõ nhịp theo nhạc"
+   ],
+   "en": [
+    "Play something upbeat and tap one finger",
+    "Let your finger do the dancing.",
+    "Tapped along to music"
+   ]
+  },
+  {
+   "id": "S236",
+   "feel": "low",
+   "vi": [
+    "Quyết định trước giờ tắt đèn tối nay",
+    "Sớm hơn hôm qua một chút.",
+    "Hẹn giờ tắt đèn"
+   ],
+   "en": [
+    "Choose tonight's lights-out time now",
+    "A little earlier than last night.",
+    "Set my bedtime"
+   ]
+  },
+  {
+   "id": "S237",
+   "feel": "low",
+   "vi": [
+    "Để bát đĩa tới sáng mai",
+    "Chúng không đi đâu cả.",
+    "Để bát tới mai"
+   ],
+   "en": [
+    "Leave the dishes until morning",
+    "They are not going anywhere.",
+    "Left the dishes for later"
+   ]
+  },
+  {
+   "id": "S238",
+   "feel": "low",
+   "vi": [
+    "Đặt một chai nước ngay cạnh mình",
+    "Uống khi nào nhớ ra.",
+    "Để nước cạnh mình"
+   ],
+   "en": [
+    "Put a bottle of water right beside you",
+    "Sip whenever you notice it.",
+    "Kept water close"
+   ]
+  },
+  {
+   "id": "S239",
+   "feel": "low",
+   "vi": [
+    "Mặc thêm áo hoặc đắp chăn mỏng",
+    "Ấm lên một chút xem sao.",
+    "Giữ ấm cho mình"
+   ],
+   "en": [
+    "Add a layer or a light blanket",
+    "See how a little warmth feels.",
+    "Kept myself warm"
+   ]
+  },
+  {
+   "id": "S240",
+   "feel": "low",
+   "vi": [
+    "Ngồi xuống một chỗ và không làm gì 5 phút",
+    "Không làm gì cũng là một việc.",
+    "Ngồi không 5 phút"
+   ],
+   "en": [
+    "Sit down and do nothing for 5 minutes",
+    "Nothing is something too.",
+    "Did nothing for 5 minutes"
+   ]
+  },
+  {
+   "id": "S241",
+   "feel": "low",
+   "vi": [
+    "Vươn vai ngay trên giường",
+    "Dài hết cỡ rồi buông.",
+    "Vươn vai trên giường"
+   ],
+   "en": [
+    "Stretch while still in bed",
+    "As long as you can, then let go.",
+    "Stretched in bed"
+   ]
+  },
+  {
+   "id": "S242",
+   "feel": "low",
+   "vi": [
+    "Bớt một ly cà phê muộn, đổi sang nước ấm",
+    "Tối nay dễ ngủ hơn một chút.",
+    "Đổi cà phê sang nước ấm"
+   ],
+   "en": [
+    "Swap a late coffee for warm water",
+    "It may make tonight easier.",
+    "Skipped the late coffee"
+   ]
+  },
+  {
+   "id": "S243",
+   "feel": "low",
+   "vi": [
+    "Trả lời \"Để mai nhé\" cho một việc",
+    "Một câu là xong.",
+    "Hẹn một việc sang mai"
+   ],
+   "en": [
+    "Answer \"Can it be tomorrow?\" to one request",
+    "One line, done.",
+    "Moved one thing to tomorrow"
+   ]
+  },
+  {
+   "id": "S244",
+   "feel": "low",
+   "vi": [
+    "Dùng đồ ăn sẵn trong tủ lạnh",
+    "Đủ no là được.",
+    "Ăn đồ có sẵn"
+   ],
+   "en": [
+    "Eat what is already in the fridge",
+    "Full is good enough.",
+    "Ate what I had"
+   ]
+  },
+  {
+   "id": "S245",
+   "feel": "low",
+   "vi": [
+    "Tắt chuông báo thức không cần thiết ngày mai",
+    "Ngủ thêm nếu được.",
+    "Bớt một chuông báo thức"
+   ],
+   "en": [
+    "Turn off an alarm you do not need tomorrow",
+    "Sleep in if you can.",
+    "Turned off an extra alarm"
+   ]
+  },
+  {
+   "id": "S246",
+   "feel": "low",
+   "vi": [
+    "Dạo một đoạn ngắn tới đầu ngõ rồi về",
+    "Không cần xa hơn.",
+    "Đi tới đầu ngõ"
+   ],
+   "en": [
+    "Walk to the end of the street and back",
+    "No farther than that.",
+    "Took a tiny walk"
+   ]
+  },
+  {
+   "id": "S247",
+   "feel": "low",
+   "vi": [
+    "Ghi ra điều gì đang làm bạn hao sức nhất",
+    "Biết tên nó đã là một bước.",
+    "Tìm chỗ hao sức"
+   ],
+   "en": [
+    "Write down what drains you most right now",
+    "Naming it is a step.",
+    "Noticed what drains me"
+   ]
+  },
+  {
+   "id": "S248",
+   "feel": "low",
+   "vi": [
+    "Chọn đồ mặc cho ngày mai từ tối nay",
+    "Sáng mai đỡ một việc phải nghĩ.",
+    "Soạn sẵn đồ ngày mai"
+   ],
+   "en": [
+    "Lay out tomorrow's clothes tonight",
+    "One less thing in the morning.",
+    "Laid out tomorrow's clothes"
+   ]
+  },
+  {
+   "id": "S249",
+   "feel": "low",
+   "vi": [
+    "Nghe sách nói hoặc truyện đêm khuya",
+    "Tai nghe, mắt nghỉ.",
+    "Nghe kể chuyện"
+   ],
+   "en": [
+    "Listen to an audiobook or a bedtime story",
+    "Ears work, eyes rest.",
+    "Listened to a story"
+   ]
+  },
+  {
+   "id": "S250",
+   "feel": "low",
+   "vi": [
+    "Ngồi cạnh một người mà không cần nói chuyện",
+    "Bảo họ trước là bạn đang mệt.",
+    "Ngồi yên bên ai đó"
+   ],
+   "en": [
+    "Sit beside someone without talking",
+    "Tell them first that you are tired.",
+    "Sat quietly with someone"
+   ]
+  },
+  {
+   "id": "S251",
+   "feel": "low",
+   "vi": [
+    "Nhắm mắt nghe tiếng thở của mình một phút",
+    "Không cần chỉnh gì cả.",
+    "Nghe tiếng thở của mình"
+   ],
+   "en": [
+    "Close your eyes and hear your own breath for a minute",
+    "Nothing to fix.",
+    "Listened to my breath"
+   ]
+  },
+  {
+   "id": "S252",
+   "feel": "low",
+   "vi": [
+    "Để dành phần khó cho lúc khỏe hơn",
+    "Hôm nay làm phần dễ.",
+    "Làm phần dễ trước"
+   ],
+   "en": [
+    "Save the hard part for a better hour",
+    "Do the easy part today.",
+    "Did the easy part"
+   ]
+  },
+  {
+   "id": "S253",
+   "feel": "low",
+   "vi": [
+    "Bật đèn vàng dịu trong phòng",
+    "Tắt đèn trần đi.",
+    "Bật đèn dịu"
+   ],
+   "en": [
+    "Turn on a soft warm lamp",
+    "And switch off the ceiling light.",
+    "Lit a soft lamp"
+   ]
+  },
+  {
+   "id": "S254",
+   "feel": "low",
+   "vi": [
+    "Tắt máy tính đúng giờ hôm nay",
+    "Đúng giờ là một món quà cho tối nay.",
+    "Nghỉ làm đúng giờ"
+   ],
+   "en": [
+    "Shut down your computer on time today",
+    "A gift to your evening.",
+    "Stopped work on time"
+   ]
+  },
+  {
+   "id": "S255",
+   "feel": "low",
+   "vi": [
+    "Để nước ấm chảy lên vai vài phút khi tắm",
+    "Đứng yên hoặc ngồi đều được.",
+    "Để nước ấm chảy lên vai"
+   ],
+   "en": [
+    "Let warm water run over your shoulders",
+    "A few minutes is enough.",
+    "Let warm water relax me"
+   ]
+  },
+  {
+   "id": "S256",
+   "feel": "low",
+   "vi": [
+    "Ngậm một viên kẹo và chỉ ngậm thôi",
+    "Đoán xem nó là vị gì.",
+    "Thưởng thức một viên kẹo"
+   ],
+   "en": [
+    "Enjoy one piece of candy and nothing else",
+    "Guess the flavor.",
+    "Enjoyed a candy"
+   ]
+  },
+  {
+   "id": "S257",
+   "feel": "low",
+   "vi": [
+    "Nhắn \"Hôm nay mình cần nghỉ\" cho người đang chờ bạn",
+    "Báo trước là lịch sự rồi.",
+    "Báo là mình cần nghỉ"
+   ],
+   "en": [
+    "Text \"I need to rest today\" to whoever is waiting",
+    "Letting them know is polite.",
+    "Said I needed rest"
+   ]
+  },
+  {
+   "id": "S258",
+   "feel": "low",
+   "vi": [
+    "Xếp mấy chiếc gối thành một cái tổ",
+    "Chui vào và ở đó một lát.",
+    "Làm một cái tổ gối"
+   ],
+   "en": [
+    "Build a nest of pillows",
+    "Climb in and stay a while.",
+    "Made a pillow nest"
+   ]
+  },
+  {
+   "id": "S259",
+   "feel": "low",
+   "vi": [
+    "Ngắm một chậu cây hoặc bó hoa",
+    "Chọn một chiếc lá và nhìn thật kỹ.",
+    "Ngắm một chậu cây"
+   ],
+   "en": [
+    "Look at a plant or some flowers",
+    "Pick one leaf and study it.",
+    "Gazed at a plant"
+   ]
+  },
+  {
+   "id": "S260",
+   "feel": "low",
+   "vi": [
+    "Uống một ly sữa hoặc bột ngũ cốc ấm",
+    "Uống chậm bên cửa sổ.",
+    "Uống một ly sữa ấm"
+   ],
+   "en": [
+    "Have a cup of warm milk or cereal drink",
+    "Slowly, by the window.",
+    "Had something warm"
+   ]
+  },
+  {
+   "id": "S261",
+   "feel": "low",
+   "vi": [
+    "Ngưng xem điện thoại nửa tiếng trước khi ngủ",
+    "Để nó sạc ở chỗ khác.",
+    "Cất điện thoại trước khi ngủ"
+   ],
+   "en": [
+    "Put your phone away half an hour before bed",
+    "Charge it somewhere else.",
+    "Put my phone away early"
+   ]
+  },
+  {
+   "id": "S262",
+   "feel": "low",
+   "vi": [
+    "Làm mọi thứ chậm hơn một nửa trong 10 phút",
+    "Đi, nói, dọn đều chậm.",
+    "Sống chậm 10 phút"
+   ],
+   "en": [
+    "Do everything at half speed for 10 minutes",
+    "Walking, talking, tidying.",
+    "Went at half speed"
+   ]
+  },
+  {
+   "id": "S263",
+   "feel": "low",
+   "vi": [
+    "Bỏ một thứ khỏi giỏ việc cuối tuần",
+    "Cuối tuần cũng cần trống.",
+    "Để trống cuối tuần"
+   ],
+   "en": [
+    "Drop one thing from your weekend plan",
+    "Weekends need empty space.",
+    "Freed up my weekend"
+   ]
+  },
+  {
+   "id": "S264",
+   "feel": "low",
+   "vi": [
+    "Gội đầu hoặc nhờ người gội giúp",
+    "Cho da đầu được xoa một chút.",
+    "Gội đầu thư giãn"
+   ],
+   "en": [
+    "Wash your hair, or have someone do it",
+    "Give your scalp some care.",
+    "Had a relaxing hair wash"
+   ]
+  },
+  {
+   "id": "S265",
+   "feel": "low",
+   "vi": [
+    "Nghỉ giữa giờ thật sự: rời ghế, rời màn hình",
+    "5 phút thôi.",
+    "Nghỉ giữa giờ thật sự"
+   ],
+   "en": [
+    "Take a real break, away from chair and screen",
+    "Just 5 minutes.",
+    "Took a real break"
+   ]
+  },
+  {
+   "id": "S266",
+   "feel": "low",
+   "vi": [
+    "Đọc truyện tranh hoặc thứ gì thật nhẹ",
+    "Không cần học được gì từ nó.",
+    "Đọc truyện nhẹ nhàng"
+   ],
+   "en": [
+    "Read a comic or something very light",
+    "You need not learn from it.",
+    "Read something light"
+   ]
+  },
+  {
+   "id": "S267",
+   "feel": "low",
+   "vi": [
+    "Đếm xem tuần này bạn ngủ mấy tiếng",
+    "Chỉ để biết, không để trách.",
+    "Để ý giấc ngủ"
+   ],
+   "en": [
+    "Notice how much you slept this week",
+    "To know, not to judge.",
+    "Checked on my sleep"
+   ]
+  },
+  {
+   "id": "S268",
+   "feel": "low",
+   "vi": [
+    "Hỏi: \"Việc gì hôm nay bỏ được?\" và bỏ thật",
+    "Chọn việc nhẹ hậu quả nhất.",
+    "Bỏ thật một việc"
+   ],
+   "en": [
+    "Ask, \"What can I skip today?\" and skip it",
+    "Pick the one that matters least.",
+    "Really skipped something"
+   ]
+  },
+  {
+   "id": "S269",
+   "feel": "fine",
+   "vi": [
+    "Ghi lại một điều hôm nay làm bạn vui",
+    "Bỏ vào hũ Gom niềm vui cũng hay.",
+    "Ghi một điều vui"
+   ],
+   "en": [
+    "Write down one thing that made you happy today",
+    "It could go in your joy jar.",
+    "Noted a happy thing"
+   ]
+  },
+  {
+   "id": "S270",
+   "feel": "fine",
+   "vi": [
+    "Thử một món bạn chưa ăn bao giờ",
+    "Chọn món có cái tên lạ nhất.",
+    "Thử một món mới"
+   ],
+   "en": [
+    "Try a food you have never had",
+    "Pick the one with the oddest name.",
+    "Tried a new food"
+   ]
+  },
+  {
+   "id": "S271",
+   "feel": "fine",
+   "vi": [
+    "Đi một con đường khác về nhà",
+    "Để ý một thứ chưa từng thấy.",
+    "Đi đường mới về nhà"
+   ],
+   "en": [
+    "Take a different way home",
+    "Notice one thing you never saw.",
+    "Took a new way home"
+   ]
+  },
+  {
+   "id": "S272",
+   "feel": "fine",
+   "vi": [
+    "Trồng một hạt giống hoặc cắm một cành cây",
+    "Cốc nhựa cũ làm chậu được.",
+    "Trồng một mầm cây"
+   ],
+   "en": [
+    "Plant a seed or a cutting",
+    "An old cup makes a fine pot.",
+    "Planted something"
+   ]
+  },
+  {
+   "id": "S273",
+   "feel": "fine",
+   "vi": [
+    "Học 3 từ của một ngôn ngữ mới",
+    "Bắt đầu bằng \"xin chào\".",
+    "Học 3 từ mới"
+   ],
+   "en": [
+    "Learn 3 words in a new language",
+    "Start with \"hello\".",
+    "Learned 3 new words"
+   ]
+  },
+  {
+   "id": "S274",
+   "feel": "fine",
+   "vi": [
+    "Chụp một tấm ảnh thứ đẹp nhất hôm nay",
+    "Có khi là cái bóng trên tường.",
+    "Chụp một điều đẹp"
+   ],
+   "en": [
+    "Take a photo of the prettiest thing today",
+    "It may be a shadow on a wall.",
+    "Took a photo of beauty"
+   ]
+  },
+  {
+   "id": "S275",
+   "feel": "fine",
+   "vi": [
+    "Hát to một bài trong phòng tắm",
+    "Ở đó giọng ai cũng hay.",
+    "Hát thật to"
+   ],
+   "en": [
+    "Sing loudly in the shower",
+    "Everyone sounds good in there.",
+    "Sang out loud"
+   ]
+  },
+  {
+   "id": "S276",
+   "feel": "fine",
+   "vi": [
+    "Gửi lời khen tới một người đồng đội",
+    "Nói rõ họ đã làm gì hay.",
+    "Khen một đồng đội"
+   ],
+   "en": [
+    "Praise a teammate",
+    "Say exactly what they did well.",
+    "Praised a teammate"
+   ]
+  },
+  {
+   "id": "S277",
+   "feel": "fine",
+   "vi": [
+    "Đạp xe hoặc đi bộ 20 phút",
+    "Chọn đường có cây.",
+    "Đi bộ 20 phút"
+   ],
+   "en": [
+    "Ride a bike or walk for 20 minutes",
+    "Choose the street with trees.",
+    "Went for a walk"
+   ]
+  },
+  {
+   "id": "S278",
+   "feel": "fine",
+   "vi": [
+    "Viết 3 điều bạn biết ơn",
+    "Một điều nhỏ, một điều to, một điều buồn cười.",
+    "Viết 3 điều biết ơn"
+   ],
+   "en": [
+    "Write 3 things you are grateful for",
+    "One small, one big, one funny.",
+    "Counted 3 good things"
+   ]
+  },
+  {
+   "id": "S279",
+   "feel": "fine",
+   "vi": [
+    "Nấu một món từ đầu đến cuối",
+    "Bật nhạc trong lúc nấu.",
+    "Tự nấu một món"
+   ],
+   "en": [
+    "Cook something from scratch",
+    "Put some music on.",
+    "Cooked from scratch"
+   ]
+  },
+  {
+   "id": "S280",
+   "feel": "fine",
+   "vi": [
+    "Lên kế hoạch cho một chuyến đi ngắn",
+    "Đi trong ngày cũng là đi.",
+    "Lên kế hoạch đi chơi"
+   ],
+   "en": [
+    "Plan a small trip",
+    "A day trip is a trip.",
+    "Planned a little trip"
+   ]
+  },
+  {
+   "id": "S281",
+   "feel": "fine",
+   "vi": [
+    "Tặng đi một món đồ còn tốt mà bạn không dùng",
+    "Nó sẽ vui hơn ở nhà mới.",
+    "Tặng một món đồ"
+   ],
+   "en": [
+    "Give away something good you no longer use",
+    "It will be happier elsewhere.",
+    "Gave something away"
+   ]
+  },
+  {
+   "id": "S282",
+   "feel": "fine",
+   "vi": [
+    "Gấp một chiếc máy bay giấy và phi thử",
+    "Đo xem nó bay được bao xa.",
+    "Gấp máy bay giấy"
+   ],
+   "en": [
+    "Fold a paper plane and fly it",
+    "See how far it goes.",
+    "Flew a paper plane"
+   ]
+  },
+  {
+   "id": "S283",
+   "feel": "fine",
+   "vi": [
+    "Làm quen với một cái cây trên đường bạn hay đi",
+    "Nhìn vỏ, nhìn lá, nhớ chỗ nó đứng.",
+    "Làm quen một cái cây"
+   ],
+   "en": [
+    "Get to know a tree on your usual path",
+    "Its bark, its leaves, its spot.",
+    "Got to know a tree"
+   ]
+  },
+  {
+   "id": "S284",
+   "feel": "fine",
+   "vi": [
+    "Ngắm hoàng hôn hoặc bình minh",
+    "Không cần chụp ảnh.",
+    "Ngắm mặt trời"
+   ],
+   "en": [
+    "Watch a sunset or sunrise",
+    "No photo needed.",
+    "Watched the sun"
+   ]
+  },
+  {
+   "id": "S285",
+   "feel": "fine",
+   "vi": [
+    "Đọc một chương sách trước khi ngủ",
+    "Đánh dấu một câu bạn thích.",
+    "Đọc một chương sách"
+   ],
+   "en": [
+    "Read a chapter before bed",
+    "Mark one line you like.",
+    "Read a chapter"
+   ]
+  },
+  {
+   "id": "S286",
+   "feel": "fine",
+   "vi": [
+    "Nhảy theo một bài hát ở nhà",
+    "Không ai nhìn đâu.",
+    "Nhảy một bài"
+   ],
+   "en": [
+    "Dance to one song at home",
+    "No one is watching.",
+    "Danced to a song"
+   ]
+  },
+  {
+   "id": "S287",
+   "feel": "fine",
+   "vi": [
+    "Viết thư cho mình của một năm sau",
+    "Ghi ngày rồi cất đi.",
+    "Viết thư cho năm sau"
+   ],
+   "en": [
+    "Write to yourself one year from now",
+    "Date it and put it away.",
+    "Wrote to future me"
+   ]
+  },
+  {
+   "id": "S288",
+   "feel": "fine",
+   "vi": [
+    "Học tên một loài chim gần nhà",
+    "Nghe tiếng nó trước, rồi tìm.",
+    "Nhận ra một loài chim"
+   ],
+   "en": [
+    "Learn the name of a bird near you",
+    "Hear it first, then look.",
+    "Learned a bird's name"
+   ]
+  },
+  {
+   "id": "S289",
+   "feel": "fine",
+   "vi": [
+    "Dọn tủ quần áo, bỏ riêng 3 món không mặc",
+    "Để dành tặng người cần.",
+    "Lọc 3 món quần áo"
+   ],
+   "en": [
+    "Set aside 3 clothes you never wear",
+    "Save them for someone who needs them.",
+    "Sorted my closet"
+   ]
+  },
+  {
+   "id": "S290",
+   "feel": "fine",
+   "vi": [
+    "Bày bữa ăn thật đẹp như ở quán",
+    "Thêm một nhánh rau cho có màu.",
+    "Bày một bữa ăn đẹp"
+   ],
+   "en": [
+    "Plate your meal like a restaurant",
+    "Add something green for color.",
+    "Made a pretty plate"
+   ]
+  },
+  {
+   "id": "S291",
+   "feel": "fine",
+   "vi": [
+    "Gọi cho một người chỉ để kể tin vui",
+    "Niềm vui kể ra thì nhiều hơn.",
+    "Kể tin vui cho ai đó"
+   ],
+   "en": [
+    "Call someone just to share good news",
+    "Joy grows when told.",
+    "Shared good news"
+   ]
+  },
+  {
+   "id": "S292",
+   "feel": "fine",
+   "vi": [
+    "Chơi một trò hồi nhỏ bạn thích",
+    "Ô ăn quan, nhảy dây, trốn tìm.",
+    "Chơi trò hồi nhỏ"
+   ],
+   "en": [
+    "Play a game you loved as a child",
+    "Jump rope, marbles, hide and seek.",
+    "Played like a kid"
+   ]
+  },
+  {
+   "id": "S293",
+   "feel": "fine",
+   "vi": [
+    "Đi dép lê ra cỏ hoặc đi chân trần một lúc",
+    "Nhìn kỹ chỗ đặt chân nhé.",
+    "Đi chân trần trên cỏ"
+   ],
+   "en": [
+    "Walk barefoot on grass for a bit",
+    "Watch where you step.",
+    "Walked on the grass"
+   ]
+  },
+  {
+   "id": "S294",
+   "feel": "fine",
+   "vi": [
+    "Thử một bài tập mới 10 phút",
+    "Chọn bài trông vui nhất.",
+    "Thử bài tập mới"
+   ],
+   "en": [
+    "Try a new 10-minute workout",
+    "Pick the one that looks fun.",
+    "Tried a new workout"
+   ]
+  },
+  {
+   "id": "S295",
+   "feel": "fine",
+   "vi": [
+    "Lập danh sách 10 bài hát hợp tâm trạng hôm nay",
+    "Đặt cho nó một cái tên.",
+    "Lập danh sách nhạc"
+   ],
+   "en": [
+    "Make a 10-song playlist for today's mood",
+    "Give it a name.",
+    "Made a playlist"
+   ]
+  },
+  {
+   "id": "S296",
+   "feel": "fine",
+   "vi": [
+    "Vẽ thứ đang ở trước mặt bạn",
+    "5 phút, không tẩy.",
+    "Vẽ một thứ trước mặt"
+   ],
+   "en": [
+    "Sketch whatever is in front of you",
+    "Five minutes, no eraser.",
+    "Sketched something"
+   ]
+  },
+  {
+   "id": "S297",
+   "feel": "fine",
+   "vi": [
+    "Cắm một bông hoa vào ly nước",
+    "Đặt ở chỗ bạn hay ngồi.",
+    "Cắm một bông hoa"
+   ],
+   "en": [
+    "Put a flower in a glass of water",
+    "Set it where you often sit.",
+    "Put a flower on my table"
+   ]
+  },
+  {
+   "id": "S298",
+   "feel": "fine",
+   "vi": [
+    "Để dành một khoản nhỏ cho điều bạn mong",
+    "Ít cũng được, miễn là bắt đầu.",
+    "Để dành một chút"
+   ],
+   "en": [
+    "Set aside a little money for something you want",
+    "Small is a start.",
+    "Saved a little"
+   ]
+  },
+  {
+   "id": "S299",
+   "feel": "fine",
+   "vi": [
+    "Thử nói lời chào với giọng thật vui",
+    "Xem ai cười lại đầu tiên.",
+    "Chào bằng giọng vui"
+   ],
+   "en": [
+    "Greet people in your brightest voice",
+    "See who smiles back first.",
+    "Greeted people brightly"
+   ]
+  },
+  {
+   "id": "S300",
+   "feel": "fine",
+   "vi": [
+    "Hỏi một người nhỏ tuổi điều họ đang thích",
+    "Nghe như đang học.",
+    "Học từ người nhỏ tuổi"
+   ],
+   "en": [
+    "Ask someone younger what they are into",
+    "Listen as if learning.",
+    "Learned from someone younger"
+   ]
+  },
+  {
+   "id": "S301",
+   "feel": "fine",
+   "vi": [
+    "Đi bảo tàng, triển lãm hoặc hiệu sách",
+    "Chọn một thứ và đứng lại lâu.",
+    "Đi xem triển lãm"
+   ],
+   "en": [
+    "Visit a museum, an exhibit or a bookshop",
+    "Pick one thing and linger.",
+    "Visited an exhibit"
+   ]
+  },
+  {
+   "id": "S302",
+   "feel": "fine",
+   "vi": [
+    "Sửa một món đồ đang hỏng nhẹ",
+    "Khâu một chiếc cúc cũng tính.",
+    "Sửa một món đồ"
+   ],
+   "en": [
+    "Fix something slightly broken",
+    "Sewing a button counts.",
+    "Fixed something"
+   ]
+  },
+  {
+   "id": "S303",
+   "feel": "fine",
+   "vi": [
+    "Nhìn lên trời đêm vài phút",
+    "Tìm ngôi sao sáng nhất.",
+    "Ngắm sao"
+   ],
+   "en": [
+    "Look up at the night sky for a few minutes",
+    "Find the brightest star.",
+    "Looked at the stars"
+   ]
+  },
+  {
+   "id": "S304",
+   "feel": "fine",
+   "vi": [
+    "Ghi lại một câu nói buồn cười bạn nghe hôm nay",
+    "Sau này đọc lại sẽ cười.",
+    "Ghi một câu buồn cười"
+   ],
+   "en": [
+    "Write down something funny you heard",
+    "You will laugh again later.",
+    "Saved a funny line"
+   ]
+  },
+  {
+   "id": "S305",
+   "feel": "fine",
+   "vi": [
+    "Làm bánh, pha nước hoặc trộn một ly gì đó mới",
+    "Tự đặt tên cho nó.",
+    "Pha một món tự chế"
+   ],
+   "en": [
+    "Bake or mix something of your own",
+    "Name it yourself.",
+    "Invented a treat"
+   ]
+  },
+  {
+   "id": "S306",
+   "feel": "fine",
+   "vi": [
+    "Sắp lại một góc phòng cho khác đi",
+    "Đổi chỗ hai món là thấy mới.",
+    "Đổi góc phòng"
+   ],
+   "en": [
+    "Rearrange one corner of your room",
+    "Swapping two things does it.",
+    "Refreshed my room"
+   ]
+  },
+  {
+   "id": "S307",
+   "feel": "fine",
+   "vi": [
+    "Viết ra điều bạn đang mong chờ",
+    "Tháng này có gì vui?",
+    "Ghi điều đang mong"
+   ],
+   "en": [
+    "Write what you are looking forward to",
+    "What is good this month?",
+    "Noted what I look forward to"
+   ]
+  },
+  {
+   "id": "S308",
+   "feel": "fine",
+   "vi": [
+    "Tập một mẹo nhỏ như tung hứng hay huýt sáo",
+    "Rơi vài lần mới vui.",
+    "Tập một trò khéo tay"
+   ],
+   "en": [
+    "Practice a small trick like juggling or whistling",
+    "Dropping things is part of it.",
+    "Practiced a trick"
+   ]
+  },
+  {
+   "id": "S309",
+   "feel": "fine",
+   "vi": [
+    "Mời ai đó thử món bạn thích",
+    "Kể vì sao bạn thích nó.",
+    "Mời ai món mình thích"
+   ],
+   "en": [
+    "Share your favorite snack with someone",
+    "Tell them why you like it.",
+    "Shared a favorite snack"
+   ]
+  },
+  {
+   "id": "S310",
+   "feel": "fine",
+   "vi": [
+    "Đặt điện thoại xuống và ngắm người qua lại 5 phút",
+    "Đoán xem họ đang đi đâu.",
+    "Ngắm phố 5 phút"
+   ],
+   "en": [
+    "Put your phone down and watch the street for 5 minutes",
+    "Guess where they are going.",
+    "Watched the street"
+   ]
+  },
+  {
+   "id": "S311",
+   "feel": "fine",
+   "vi": [
+    "Nhặt vài mẩu rác trên đường bạn đi",
+    "Con đường sẽ nhớ ơn bạn.",
+    "Nhặt rác trên đường"
+   ],
+   "en": [
+    "Pick up some litter on your way",
+    "The street thanks you.",
+    "Picked up litter"
+   ]
+  },
+  {
+   "id": "S312",
+   "feel": "fine",
+   "vi": [
+    "Xem một video dạy điều bạn tò mò",
+    "Một video thôi, chọn kỹ.",
+    "Học một điều tò mò"
+   ],
+   "en": [
+    "Watch one video on something you wonder about",
+    "Just one, well chosen.",
+    "Learned something curious"
+   ]
+  },
+  {
+   "id": "S313",
+   "feel": "fine",
+   "vi": [
+    "Viết tên 5 nơi bạn muốn đến",
+    "Một nơi gần, bốn nơi xa.",
+    "Ghi 5 nơi muốn đến"
+   ],
+   "en": [
+    "List 5 places you want to visit",
+    "One near, four far.",
+    "Listed dream places"
+   ]
+  },
+  {
+   "id": "S314",
+   "feel": "fine",
+   "vi": [
+    "Tự thưởng một buổi tối không có lịch",
+    "Thích gì làm nấy.",
+    "Một tối không có lịch"
+   ],
+   "en": [
+    "Give yourself an evening with no plan",
+    "Do whatever you feel like.",
+    "Had an evening off"
+   ]
+  },
+  {
+   "id": "S315",
+   "feel": "fine",
+   "vi": [
+    "Kể với ai đó điều bạn thích ở họ",
+    "Nói lúc họ không ngờ tới.",
+    "Nói điều mình thích ở ai đó"
+   ],
+   "en": [
+    "Tell someone what you like about them",
+    "When they least expect it.",
+    "Told someone I value them"
+   ]
+  },
+  {
+   "id": "S316",
+   "feel": "fine",
+   "vi": [
+    "Làm một tấm thiệp cho ngày thường",
+    "Không cần đợi dịp gì.",
+    "Làm thiệp không cần dịp"
+   ],
+   "en": [
+    "Make a card for an ordinary day",
+    "No occasion needed.",
+    "Made a just-because card"
+   ]
+  },
+  {
+   "id": "S317",
+   "feel": "fine",
+   "vi": [
+    "Uống trà ngoài hiên hoặc bên cửa sổ",
+    "Để ý mùi trước khi uống.",
+    "Uống trà bên hiên"
+   ],
+   "en": [
+    "Have tea on the porch or by a window",
+    "Smell it before you sip.",
+    "Had tea by the window"
+   ]
+  },
+  {
+   "id": "S318",
+   "feel": "fine",
+   "vi": [
+    "Dành một phút nhận ra: lúc này mình đang ổn",
+    "Nhớ cảm giác này cho hôm khác.",
+    "Nhận ra mình đang ổn"
+   ],
+   "en": [
+    "Take a minute to notice you are okay",
+    "Keep this feeling for another day.",
+    "Noticed I was okay"
    ]
   }
  ],
