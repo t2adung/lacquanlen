@@ -6,7 +6,7 @@ const cards = [['garden', gar, 'garden', 'gardenSub', 'sage photo'], ['jar', jar
 </script>
 <template>
   <div class="page"><TopBar :title="$t('short')" seeds />
-    <p class="motto">{{ $t('slogan') }}</p>
+    <p class="motto">{{ $t('tagline') }}</p>
     <button class="my-garden" @click="go('gaze')"><b>{{ store.name ? $t('gardenOf', { x: store.name }) : $t('yourGarden') }}</b><span>{{ $t('flowersN', { n: $n(store.bed.length) }, store.bed.length) }}</span><Icon name="next" /></button>
     <div class="cards">
       <button v-for="[id, img, a, b, c] in cards" :key="a" class="card" :class="c" @click="id ? go(id) : openNote()"><img :src="img" alt=""><b>{{ $t(a) }}</b><span>{{ $t(b) }}</span></button>
