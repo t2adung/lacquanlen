@@ -2,10 +2,10 @@
 import { computed, nextTick, ref, shallowRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { lists } from '../i18n/index.js';
-import { human } from '../services/human.js';
+import { human } from '../services/human.js'; import { used } from '../services/usage.js';
 import TopBar from '../components/TopBar.vue'; import Mic from '../components/Mic.vue'; import Feel from '../components/Feel.vue';
 import b0 from '../assets/bubble0.webp'; import b1 from '../assets/bubble1.webp'; import b2 from '../assets/bubble2.webp'; import b3 from '../assets/bubble3.webp';
-// Nothing on this screen is saved or sent, on purpose.
+// Nothing written on this screen is saved or sent, on purpose. Only the fact that it was used is counted.
 const { t } = useI18n(), src = [b0, b1, b2, b3], slots = [[28, 24, 164], [74, 32, 150], [42, 70, 156], [80, 79, 128]];
 // Empty bubbles that drift up once when the screen opens: [left %, size px, delay s, picture].
 const drift = [[10, 54, 0, 0], [26, 30, 0.35, 2], [40, 72, 0.15, 1], [55, 38, 0.6, 3], [68, 60, 0.3, 2], [82, 34, 0.05, 1], [90, 48, 0.7, 0]];
@@ -19,7 +19,7 @@ async function blow() {
   if (room() === undefined) { line.value = () => t('letFull'); return; }
   if (!await human()) return;
   const x = text.value.trim(), s = room(); if (!x || s === undefined) return;
-  list.value.push({ id: id++, s, x }); text.value = ''; const turn = care.value += 1;
+  list.value.push({ id: id++, s, x }); text.value = ''; used('let-go'); const turn = care.value += 1;
   line.value = () => `${lists.value.comforts[turn % lists.value.comforts.length]} ${t('popHint')}`;
 }
 async function pop(b, e) {

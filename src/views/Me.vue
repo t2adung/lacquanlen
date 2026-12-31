@@ -1,14 +1,14 @@
 <script setup>
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { go, hasAccount, linked, social, socialOn, toast, ui, wipe as wipeHere } from '../store.js';
+import { go, linked, onServer, social, toast, ui, wipe as wipeHere } from '../store.js';
 import TopBar from '../components/TopBar.vue'; import NickCard from '../components/NickCard.vue'; import Icon from '../components/Icon.vue'; import LangSwitch from '../components/LangSwitch.vue'; import Sheet from '../components/Sheet.vue';
 const { t } = useI18n(), ask = ref(false), busy = ref(false);
 // Once the server has been asked there is no way back, so the sheet stays and its buttons wait.
 const close = () => { if (!busy.value) ask.value = false; };
 async function wipe() {
   if (busy.value) return;
-  if (!socialOn || !hasAccount()) { wipeHere(); return; } // nothing of theirs is on the server
+  if (!onServer()) { wipeHere(); return; } // nothing of theirs is on the server
   ui.toast = ''; // an earlier "nothing was deleted" must not outlive this try
   busy.value = true; const end = await social().then((m) => m.erase()).catch(() => 'net'); busy.value = false; ask.value = false;
   if (end === 'net') toast(t('wipeFail'));

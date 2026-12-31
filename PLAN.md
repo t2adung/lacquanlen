@@ -6,7 +6,7 @@ App giải trí nhẹ nhàng, tích cực, toàn cầu, từ 14 tuổi. Làm web
 
 Đã có bản thử chạy được: Vue 3 + Vite + vue-i18n + three.js, 13 màn hình, tiếng Việt và tiếng Anh, vườn hoa 3D, hạt giống, logo động.
 Đã kiểm tra: 6 bài test logic đạt; chơi thử tự động đủ luồng ở 390×844, 360×640 và 820×1180. Ở máy tính 1440×900 mới xem 2 màn đầu.
-Chưa có: máy chủ, kết bạn thật, quảng cáo thật, app điện thoại, tên miền.
+Chưa có: kết bạn thật (chờ đưa SQL lên), quảng cáo thật, app điện thoại, tên miền.
 
 ## Quyết định đã chốt
 
@@ -16,10 +16,10 @@ Chưa có: máy chủ, kết bạn thật, quảng cáo thật, app điện tho�
 | Tài khoản | Ẩn danh. Không email, mật khẩu, số điện thoại, năm sinh |
 | Tên | Tên hiển thị: được trùng. Nickname: duy nhất, 4–20 ký tự a–z, số, dấu chấm, gạch dưới. Kết bạn bằng nickname |
 | Dữ liệu | Nằm trên máy người dùng. Nỗi lo không lưu ở đâu cả. Hũ niềm vui chỉ nằm trên máy |
-| Nhật ký (log) | Chỉ ghi lỗi kỹ thuật và số đếm. Cấm ghi chữ người dùng gõ. Xóa sau 30 ngày |
+| Nhật ký (log) | Chỉ ghi lỗi kỹ thuật và số đếm: máy nào (mã ngẫu nhiên) đã dùng mục gì, ngày nào. Cấm ghi chữ người dùng gõ. Xóa sau 30 ngày |
 | Chia sẻ | Chỉ ảnh khu vườn, qua bảng chia sẻ của máy. Mặc định ẩn nickname |
-| Bạn bè | Hai bên cùng đồng ý, tặng hạt giống và thăm vườn, không chat, có chặn và báo cáo |
-| Tặng hạt giống | Trừ vào hạt của người tặng. Mỗi bạn 1 hạt/ngày, tối đa tặng 3 và nhận 3 hạt/ngày; nick mới chờ 3 ngày mới được tặng |
+| Bạn bè | Hai bên cùng đồng ý, thăm vườn của nhau, không chat, có chặn (chốt lại 31/12/2026: bỏ tặng hạt và báo cáo để chỉ còn 1 bảng) |
+| Database | Dùng chung với bibeli.net, đúng 1 bảng `lacquan.data` (chốt 31/12/2026). Mỗi máy giữ mã bí mật riêng, không dùng phần đăng nhập của bibeli |
 | Hoa | Mỗi việc tốt nở 1 bông. 10 bông loài 1 mở loài 2, 20 bông loài 2 mở loài 3, rồi 30, 40… Loài đã mở thì trồng thêm thoải mái, nhưng chỉ bông của cấp hiện tại giúp lên cấp. Hoa không héo, cấp không tụt. Quá 1000 bông thì cất vườn cũ thành ảnh kỷ niệm và mở vườn mới. Thay cho kiểu đổi hoa hiếm bằng hạt |
 | Vườn | Hiển thị được tới 1000 bông (`src/services/gardenField.js`, luôn dùng `clear: true`): trời xanh, cây có thân cành lá, cỏ xanh phủ tới chân đồi |
 | Web | Nội dung nằm trong khung cố định 1080 px giữa trang; riêng cảnh vườn phủ hết chiều ngang |
@@ -78,16 +78,13 @@ Xong khi: người lạ mở link, tự chơi được mà không cần hướng
 
 ## Giai đoạn 3: Kết bạn (cần máy chủ)
 
-Mã và kiểm thử 3.1–3.8 đã xong, chạy trên PostgreSQL tạm. **Chưa nối Supabase thật**, nên màn Bạn bè vẫn ghi "chưa mở". Việc cần làm để mở: mục 10 của `docs/specs/3.md`.
+Làm lại ngày 31/12/2026 theo `docs/specs/3.md`: 1 bảng trong database của bibeli.net. Mã và kiểm thử đã xong, **chưa đưa lên database thật**, nên màn Bạn bè vẫn ghi "chưa mở".
 
-- [x] 3.1 Supabase: đăng nhập ẩn danh kèm CAPTCHA.
-- [x] 3.2 Bảng `profiles`, `friendships`, `seed_gifts`, `gardens`, `reports`. Bật phân quyền theo dòng (RLS) cho mọi bảng.
-- [x] 3.3 Giới hạn số lời mời và số hạt tặng mỗi ngày ở máy chủ. Không gợi ý người lạ; phải gõ đúng nickname.
-- [x] 3.4 Lọc nickname lại ở máy chủ, danh sách từ theo từng ngôn ngữ.
-- [x] 3.5 Xóa tài khoản là xóa sạch trên máy chủ. Cập nhật trang Riêng tư.
-- [x] 3.6 Thăm vườn: máy chủ chỉ lưu số khóm hoa và loại hoa hiếm, không lưu chữ người dùng gõ. Khi có tặng hạt, số hạt phải do máy chủ giữ.
-- [x] 3.7 Nickname duy nhất: cột `nickname` viết thường, có ràng buộc UNIQUE; máy chủ lưu là bước quyết định, kiểm tra khi đang gõ chỉ để gợi ý. Hai người bấm cùng lúc thì một người nhận lỗi và được gợi ý tên khác. Giữ lại tên cấm (admin, support). Đổi tối đa 1 lần mỗi 30 ngày; nickname cũ khóa 90 ngày để tránh giả danh. Giới hạn số lần kiểm tra mỗi phút.
-- [x] 3.8 Log: danh sách trường được phép ghi, có test chặn nội dung người dùng lọt vào log.
+- [x] 3.1 SQL: 1 bảng, bật RLS, chỉ vào được qua hàm `lq_*`; mã bí mật thay cho đăng nhập.
+- [x] 3.2 Mời, đồng ý, chặn, thăm vườn; nickname duy nhất, lọc từ cấm ở máy chủ, đổi mỗi 30 ngày.
+- [x] 3.3 Đếm số người dùng từng mục, không lưu nội dung, không nối với tên.
+- [x] 3.4 Xóa tài khoản là xóa sạch trên máy chủ. Trang Riêng tư đã cập nhật.
+- [ ] 3.5 Gộp migration 0090 ở repo `bibeli`, đặt hai biến `VITE_SUPABASE_*` trên Vercel, thử bằng hai trình duyệt.
 
 Xong khi: có test chứng minh một tài khoản không đọc hay sửa được dữ liệu của người khác.
 

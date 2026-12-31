@@ -1,5 +1,5 @@
 <script setup>
-import { nextTick, ref } from 'vue';
+import { nextTick, ref } from 'vue'; import { used } from '../services/usage.js';
 import { go } from '../store.js'; import { moveTo } from '../services/focus.js';
 import TopBar from '../components/TopBar.vue'; import Feel from '../components/Feel.vue'; import Drift from '../components/Drift.vue'; import FlowerPic from '../components/FlowerPic.vue';
 import PairGame from '../components/PairGame.vue'; import PathGame from '../components/PathGame.vue'; import OddGame from '../components/OddGame.vue';
@@ -7,7 +7,7 @@ import tile from '../assets/mind-tile.svg';
 // No score, no clock, nothing saved: a game lives only while it is on the screen.
 const games = [['pairs', 'F03', PairGame], ['path', 'F05', PathGame], ['odd', 'F01', OddGame]];
 const on = ref(-1), over = ref(false), list = ref(null), box = ref(null), ended = ref(null);
-async function play(i) { on.value = i; over.value = false; await nextTick(); moveTo(() => box.value?.querySelector('.grid button')); }
+async function play(i) { used('mind'); on.value = i; over.value = false; await nextTick(); moveTo(() => box.value?.querySelector('.grid button')); }
 function won() { over.value = true; moveTo(() => ended.value); }
 function back() { if (on.value < 0) { go('explore'); return; } const was = on.value; on.value = -1; over.value = false; moveTo(() => list.value.children[was]); }
 </script>

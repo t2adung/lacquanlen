@@ -1,7 +1,7 @@
 // A picture ready to send: drawn again whenever job() changes, and let go when the screen closes. Used by Share.vue and NoteCard.vue.
 import { onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { toast } from '../store.js'; import { shareImage, canSend, send } from './shareImage.js';
+import { toast } from '../store.js'; import { used } from './usage.js'; import { shareImage, canSend, send } from './shareImage.js';
 
 // job: gives what shareImage takes, or null when there is nothing to draw.
 export function usePicture(job) {
@@ -18,11 +18,12 @@ export function usePicture(job) {
   onUnmounted(drop);
   async function share() {
     if (busy.value || !file.value) return;
-    busy.value = true; const said = await send(file.value); busy.value = false;
+    used('share'); busy.value = true; const said = await send(file.value); busy.value = false;
     if (said) toast(t(said));
   }
   function savePic() {
     if (busy.value || !file.value) return;
+    used('share');
     Object.assign(document.createElement('a'), { href: url.value, download: file.value.name }).click(); toast(t('saving'));
   }
   return { file, url, bad, busy, make, share, savePic, can: () => canSend(file.value || undefined) };

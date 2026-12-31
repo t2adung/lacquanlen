@@ -4,7 +4,7 @@ const tag = String(1000 + Math.floor(Math.random() * 9000)); // the same digits 
 <script setup>
 import { computed, ref, shallowRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { store, ui, start, go, linked, social, socialOn, toast } from '../store.js'; import { checkName, checkNickname, makeNick } from '../services/nickname.js'; import { lists } from '../i18n/index.js';
+import { store, ui, start, go, linked, social, socialOn } from '../store.js'; import { checkName, checkNickname, makeNick } from '../services/nickname.js'; import { lists } from '../i18n/index.js';
 import LogoMark from '../components/LogoMark.vue'; import LangSwitch from '../components/LangSwitch.vue'; import TopBar from '../components/TopBar.vue'; import phone from '../assets/garden-phone.webp'; import web from '../assets/garden-web.webp';
 const { t } = useI18n(), first = !store.ready, name = ref(first ? ui.draft.name : store.name), nick = ref(first ? ui.draft.nick : store.nick), n = ref(Math.floor(Math.random() * 8));
 const badName = computed(() => checkName(name.value)), badNick = computed(() => checkNickname(nick.value));
@@ -25,12 +25,11 @@ function suggest() { const l = lists.value.names; name.value = l[n.value++ % l.l
 async function save() {
   if (!ok.value || busy.value) return;
   if (!linked()) { start(name.value, nick.value); go(first ? 'home' : 'me'); return; }
-  const was = store.nick; busy.value = true; const r = await social().then((m) => m.rename(name.value, nick.value)).catch(() => ({ code: 'net' })); busy.value = false;
+  busy.value = true; const r = await social().then((m) => m.rename(name.value, nick.value)).catch(() => ({ code: 'net' })); busy.value = false;
   if (r.code === 'ok') { go('me'); return; }
   if (r.code === 'off' || !linked()) return;
   const say = { taken: () => t(r.suggest?.length ? 'taken' : 'takenAll'), wait: () => t('nickWait', { n: r.days }, r.days), slow: () => t('tooMany'), bad_nick: () => t('nickWord'), bad_name: () => t('nickWord') }[r.code] || (() => t('noNet'));
-  if (store.nick !== was) toast(say()); // the nickname went through and the form has started again; only the name did not
-  else { offers.value = r.suggest || []; line.value = say; }
+  offers.value = r.suggest || []; line.value = say;
 }
 </script>
 <template>
