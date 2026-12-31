@@ -100,6 +100,9 @@
 /* daily note */
 .note .sheet{padding:30px 26px 22px;gap:14px;max-height:calc(100dvh - 48px)}.note .sheet>:not(.quote){flex:none}.note small{font-size:14px}
 .quote{width:100%;min-height:124px;overflow:auto;display:flex;flex-direction:column;gap:12px}.quote>:first-child{margin-top:auto}.quote>:last-child{margin-bottom:auto}.sheet .quote p{font-size:23px;line-height:1.4;font-weight:500;color:var(--ink)}.sheet .quote.long p{font-size:18px}cite{font-style:normal;font-size:14px;line-height:1.4;color:var(--mut)}
+.note .sheet{position:relative}.corner{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--mut)}.corner.left{right:auto;left:10px}.corner:hover{background:var(--sage)}
+.note.giving .sheet{padding-top:20px;overflow:auto}.giving strong{font-size:17px;font-weight:500;line-height:28px;padding:0 40px}.whole{width:100%}
+.shot{width:min(100%,max(180px,(100dvh - 240px)*.75));aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:#fbf6ea;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.shot.less{width:min(100%,max(180px,(100dvh - 330px)*.75))}.shot img{width:100%;height:100%;display:block;animation:rise .45s ease-out}.sheet .shot p{padding:0 12px}
 .note .pair{margin:0}.note .pair button{padding:0 8px}
 
 /* a phone on its side: pictures keep a useful size and the page scrolls */

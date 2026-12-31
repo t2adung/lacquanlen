@@ -4,6 +4,13 @@ const models = ['F01', 'F02', 'F03', 'F04', 'F05', 'F06', 'F07', 'F08', 'F09', '
 // Flower id to its shape in gardenField.js. An unknown id is drawn as the first flower.
 export const modelOf = (id) => Math.max(0, models.indexOf(id));
 
+// A made-up garden for the postcard of a note, new each time: 3 to 6 kinds, 40 to 300 flowers, seen a little from the left or the right (further round, the grass would run out).
+export function randomGarden(rand = Math.random) {
+  const pick = (n) => Math.min(n - 1, Math.floor(rand() * n)), all = models.map((_, i) => i), some = Array.from({ length: 3 + pick(4) }, () => all.splice(pick(all.length), 1)[0]);
+  const kinds = [...some, ...Array.from({ length: 40 + pick(261) - some.length }, () => some[pick(some.length)])];
+  return { kinds, yaw: Math.round((rand() * 0.24 - 0.12) * 100) / 100 };
+}
+
 // Climbs from the level already reached, so a level is never lost, even when `need` grows later.
 export function levelOf(flowers, list, was = 1) {
   let n = was;
