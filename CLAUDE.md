@@ -8,11 +8,11 @@ Kế hoạch: `PLAN.md`. Quy trình: `docs/WORKFLOW.md`. Làm một mục mỗi 
 ## Cấu trúc
 - `src/store.js`: trạng thái, điều hướng bằng hash, lưu localStorage (`lacquan.v2`, tự chuyển từ `lacquan.v1`)
 - `src/services/economy.js`: luật hạt giống, hàm thuần. `flowers.js`: luật hoa lên cấp. `ads.js`: nơi duy nhất gọi quảng cáo; chưa nối mạng quảng cáo thật thì không hiện gì. `gardenField.js`: vườn tới 1000 bông
-- `src/services/config.js`: nội dung và luật tải từ API `server/api/config.js`, có bản dự phòng `server/config.json` trong app. Không sửa tay file này; sửa Excel rồi chạy `npm run content`
+- `src/services/config.js`: nội dung và luật tải từ API `api/config.js`, có bản dự phòng `server/config.json` trong app. Không sửa tay file này; sửa Excel rồi chạy `npm run content`
 - `src/i18n/vi.js`, `en.js`: mọi câu chữ, mỗi ngôn ngữ một file, luôn đủ cả hai. `src/i18n/index.js`: tải và đổi ngôn ngữ. Màn hình dùng `lang` (đang hiện), không dùng `store.lang` (đã lưu). Số hạt, số bông viết qua `$n()`
 - `src/views/`: màn hình. `src/components/`: phần dùng chung
 
-- `functions/api/config.js`: API trên Cloudflare Pages
+- `api/config.js`: API trên Vercel, nơi đặt web chính thức. `vercel.json`: cấu hình và header
 - `docs/design/`: thiết kế đã duyệt. Mở file `.dc.html` để đọc kích thước, màu, chữ, hành vi; `docs/design/anh/` là ảnh chụp. `docs/DEM.md`: cách chạy khi chủ dự án vắng mặt
 
 ## Quy tắc

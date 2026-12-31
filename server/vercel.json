@@ -1,1 +1,0 @@
-{ "$schema": "https://openapi.vercel.sh/vercel.json", "functions": { "api/config.js": { "includeFiles": "config.json", "maxDuration": 10 } } }

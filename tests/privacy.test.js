@@ -51,7 +51,7 @@ describe('what the privacy page promises', () => {
     expect(using(/localStorage(?!\.(get|set|remove)Item\()/), why).toEqual([]);
   });
   it('nothing outside src/ stores, logs or calls out', () => {
-    const rest = ['index.html', ...['functions', 'public'].flatMap((d) => readdirSync(d, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => `${f.parentPath}/${f.name}`)), ...readdirSync('src', { recursive: true }).filter((f) => f.endsWith('.css')).map((f) => `src/${f}`)];
+    const rest = ['index.html', ...['api', 'public'].flatMap((d) => readdirSync(d, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => `${f.parentPath}/${f.name}`)), ...readdirSync('src', { recursive: true }).filter((f) => f.endsWith('.css')).map((f) => `src/${f}`)];
     for (const f of rest) { const text = readFileSync(f, 'utf8').replaceAll('http://www.w3.org/2000/svg', ''); expect(text, `${f}: ${why}`).not.toMatch(/https?:\/\/|["'(]\/\/\w|set-cookie|document\.cookie|console\.|localStorage/i); }
     expect(using(/console\.|["'`(]\/\/[\w$]/), why).toEqual(['services/log.js']); // fixed words and numbers only, see tests/social.test.js
   });
