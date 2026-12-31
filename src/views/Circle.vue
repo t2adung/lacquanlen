@@ -56,7 +56,7 @@ onMounted(() => { if (linked() && ui.view === 'friends') refresh(); });
   <div v-else ref="page" class="page slim"><TopBar :title="$t('friends')" seeds />
     <div v-if="!linked()" class="duo tall"><NickCard><button class="pri small" @click="go('nickname')">{{ $t('change') }}</button></NickCard>
       <form class="col enable" :class="{ answered: line }" @submit.prevent="start">
-        <p>{{ $t('turnOnText') }}</p><button class="link" type="button" @click="go('privacy')">{{ $t('privacy') }}</button>
+        <button class="link" type="button" @click="go('privacy')">{{ $t('privacy') }}</button>
         <label for="nick">{{ $t('nickname') }}</label><div class="at"><i aria-hidden="true">@</i><input id="nick" v-model="nick" maxlength="21" autocomplete="off" autocapitalize="none" spellcheck="false" :placeholder="$t('nickPh')" aria-describedby="nick-loi" @input="fresh" @keydown.enter.prevent></div>
         <small id="nick-loi" aria-live="polite" :class="{ red: line }">{{ line ? said : badNick ? $t('nickHint') : $t('bothAgree') }}</small>
         <div v-if="offers.length" class="chips" role="group" :aria-label="$t('suggest')"><button v-for="s in offers" :key="s" type="button" @click="pick(s)">@{{ s }}</button></div>
