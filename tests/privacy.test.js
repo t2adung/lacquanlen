@@ -69,6 +69,12 @@ describe('the contact page', () => {
   it('links a real address and offers to copy it', async () => { vi.doMock('../src/services/contact.js', async (real) => ({ ...await real(), EMAIL: 'thu@vi.du' })); const html = await draw('Contact'); expect(html).toContain('href="mailto:thu@vi.du"'); expect(html).toContain(`>${viFile.messages.copy}<`); });
 });
 
+describe('the social pages', () => {
+  const pages = (PAGES) => vi.doMock('../src/services/contact.js', async (real) => ({ ...await real(), PAGES }));
+  for (const view of ['Me', 'Contact']) it(`are "coming soon", not links, while no address is filled in: ${view}`, async () => { pages({ youtube: '', tiktok: '', facebook: '' }); const html = await draw(view); for (const n of ['YouTube', 'TikTok', 'Facebook']) expect(html).toContain(`aria-label="${n}"`); expect(html).toContain(viFile.messages.follow); expect(html).toContain(viFile.messages.soon); expect(html).not.toContain('target="_blank"'); });
+  it('show only the ones that lead somewhere, once there is one', async () => { pages({ youtube: 'https://vi.du/kenh', tiktok: '', facebook: '' }); const html = await draw('Contact'); expect(html).toMatch(/<a[^>]*href="https:\/\/vi\.du\/kenh"[^>]*rel="noopener noreferrer"/); expect(html).not.toContain('TikTok'); expect(html).not.toContain(viFile.messages.soon); });
+});
+
 describe('half-typed names', () => {
   const typed = { name: 'Dở Dang', nick: 'dodang', own: true }, none = { jar: '', garden: '', name: '', nick: '', own: false };
   const other = async (s, change) => { disk.set('lacquan.v2', JSON.stringify({ ...s.store, ...change })); hear.storage({ key: 'lacquan.v2' }); await nextTick(); };
