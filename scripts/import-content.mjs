@@ -31,13 +31,19 @@ function source(o) {
   const line = (...x) => x.filter(Boolean).join(', ');
   return { by: line(en, work, part.replace('Chương ', 'chapter ').replace(', mục ', ', section ')), byVi: line(vi, work, part.replace('Chương ', 'chương ')) };
 }
+// One step per line in the cell. Both languages or neither.
+function guide(o) {
+  const [vi, en] = ['Hướng dẫn (tiếng Việt)', 'Hướng dẫn (tiếng Anh)'].map((k) => String(o[k] ?? '').split('\n').map((x) => x.trim()).filter(Boolean));
+  if (!vi.length !== !en.length) throw new Error(`${o['Mã']}: hướng dẫn cần đủ cả tiếng Việt và tiếng Anh`);
+  return vi.length ? { how: { vi, en } } : {};
+}
 const old = JSON.parse(readFileSync(out, 'utf8'));
 const keep = (rows, prev, what) => { if (rows.length) return rows; console.log(`- ${what}: chưa có dòng nào "Duyệt", giữ nội dung cũ`); return prev; };
 
 const next = {
   quotes: keep(read('Trich dan').map((o) => ({ id: o['Mã'], topic: o['Chủ đề'], vi: o['Tiếng Việt'], en: o['Tiếng Anh (nguyên văn)'], ...source(o) })), old.quotes, 'Trích dẫn'),
   flowers: keep(read('Hoa').map((o) => ({ id: o['Mã'], level: num(o, 'Cấp'), vi: o['Tên tiếng Việt'], en: o['Tên tiếng Anh'], need: o['Số bông cần để lên cấp'] === '' ? null : num(o, 'Số bông cần để lên cấp'), price: num(o, 'Hạt giống mỗi bông') })), old.flowers, 'Hoa'),
-  challenges: keep(read('Thu thach').map((o) => ({ id: o['Mã'], group: o['Nhóm'], vi: [o['Thử thách (tiếng Việt)'], o['Gợi ý (tiếng Việt)']], en: [o['Thử thách (tiếng Anh)'], o['Gợi ý (tiếng Anh)']], who: { 'Một mình': 'alone', 'Cùng người khác': 'together' }[o['Làm với ai']] || 'any', quiet: o['Độ ồn'] === 'Yên lặng', minutes: num(o, 'Số phút') })), old.challenges, 'Thử thách'),
+  challenges: keep(read('Thu thach').map((o) => ({ id: o['Mã'], group: o['Nhóm'], vi: [o['Thử thách (tiếng Việt)'], o['Gợi ý (tiếng Việt)']], en: [o['Thử thách (tiếng Anh)'], o['Gợi ý (tiếng Anh)']], who: { 'Một mình': 'alone', 'Cùng người khác': 'together' }[o['Làm với ai']] || 'any', quiet: o['Độ ồn'] === 'Yên lặng', minutes: num(o, 'Số phút'), ...guide(o) })), old.challenges, 'Thử thách'),
   economy: { ...old.economy, ...Object.fromEntries(read('Luat hat giong').map((o) => [o['Mã'], num(o, 'Giá trị')])) },
 };
 // The sheet is sorted by topic; the app reads in order, so mix the topics once, the same way every time.

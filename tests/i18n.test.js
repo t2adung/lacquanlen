@@ -35,7 +35,7 @@ it('fills a partial language with English', async () => {
   expect(await I.change('xx')).toBe(true); const { t } = I.i18n.global;
   expect([t('home'), t('explore'), document.title]).toEqual(['Xome', en.messages.explore, en.messages.brand]);
   expect(I.lists.value).toEqual({ ...en.lists, ideas: ['Xa'] });
-  expect(notes().map((n) => n[0])).toEqual(bundled.quotes.map((q) => q.en)); expect(tasks()).toEqual(bundled.challenges.map((c) => ({ id: c.id, words: c.en }))); expect(bundled.flowers.map(inLang)).toEqual(bundled.flowers.map((f) => f.en));
+  expect(notes().map((n) => n[0])).toEqual(bundled.quotes.map((q) => q.en)); expect(tasks()).toEqual(bundled.challenges.map((c) => ({ id: c.id, words: c.en, how: c.how.en }))); expect(bundled.flowers.map(inLang)).toEqual(bundled.flowers.map((f) => f.en));
   expect(tellDate('2026-03-14T16:20')).toBe(new Intl.DateTimeFormat('xx', { dateStyle: 'full' }).format(new Date('2026-03-14T16:20')));
 });
 it('takes the plural rule of a language with more than two forms', async () => {

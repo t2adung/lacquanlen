@@ -4,8 +4,9 @@ import { useI18n } from 'vue-i18n';
 import { store, ui, go, linked, newDay, social, toast, today, watchAd } from './store.js';
 import { RULES } from './services/economy.js';
 import { adsenseClient, showRewarded } from './services/ads.js';
+import { cancel, check } from './services/human.js';
 import { notes } from './services/config.js';
-import AdSlot from './components/AdSlot.vue'; import Sheet from './components/Sheet.vue'; import Seed from './components/Seed.vue'; import Icon from './components/Icon.vue'; import NoteCard from './components/NoteCard.vue';
+import AdSlot from './components/AdSlot.vue'; import Sheet from './components/Sheet.vue'; import Seed from './components/Seed.vue'; import Icon from './components/Icon.vue'; import NoteCard from './components/NoteCard.vue'; import HumanCheck from './components/HumanCheck.vue';
 import Home from './views/Home.vue'; import Explore from './views/Explore.vue'; import Garden from './views/Garden.vue'; import Gaze from './views/Gaze.vue'; import Flowers from './views/Flowers.vue'; import Jar from './views/Jar.vue'; import LetGo from './views/LetGo.vue'; import Wheel from './views/Wheel.vue'; import Seeds from './views/Seeds.vue'; import Friends from './views/Friends.vue'; import Me from './views/Me.vue'; import Alerts from './views/Alerts.vue'; import Share from './views/Share.vue'; import Nickname from './views/Nickname.vue'; import Rules from './views/Rules.vue'; import Backup from './views/Backup.vue'; import Privacy from './views/Privacy.vue'; import Contact from './views/Contact.vue';
 const { t } = useI18n();
 const views = { home: Home, explore: Explore, garden: Garden, gaze: Gaze, flowers: Flowers, jar: Jar, 'let-go': LetGo, wheel: Wheel, seeds: Seeds, friends: Friends, me: Me, alerts: Alerts, share: Share, nickname: Nickname, rules: Rules, backup: Backup, privacy: Privacy, contact: Contact, visit: Friends };
@@ -15,6 +16,7 @@ const view = computed(() => (store.ready || open.includes(ui.view) ? ui.view : '
 const form = computed(() => (view.value === 'nickname' ? [store.ready, store.name, store.nick].join('|') : view.value));
 // A new screen starts at its top. If the pressed button is gone, the keyboard and screen readers move to the new title.
 const stage = ref(null);
+watch(view, cancel, { flush: 'sync' }); // the question belongs to the screen that asked it
 watch(view, async () => {
   await nextTick(); stage.value.scrollTop = 0;
   const h = stage.value.querySelector('h1'); if (h && document.activeElement === document.body) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
@@ -60,6 +62,7 @@ onUnmounted(() => { clearInterval(timer); document.removeEventListener('visibili
       </div>
     </Sheet>
     <NoteCard v-if="ui.note" />
+    <HumanCheck v-if="check.open" />
     <div class="toast" role="status"><span v-if="ui.toast">{{ ui.toast }}</span></div>
   </div>
 </template>

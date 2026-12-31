@@ -265,7 +265,7 @@ describe.skipIf(why)('switched on, with the real library and the real SQL', { ti
     const mark = 'XƯƠNGRỒNG'; await app({ url: server.url }); expect((await (await import('../src/services/social.js')).turnOn(`ban.toi ${mark}`)).code).toBe('bad_nick'); expect(server.calls).toEqual([]);
     const a = await on(); // let a worry go, the way the screen does it
     const { default: LetGo } = await import('../src/views/LetGo.vue'), { i18n } = await import('../src/i18n/index.js'); let sky;
-    await renderToString(createSSRApp({ ...LetGo, setup(p, c) { sky = LetGo.setup(p, c); sky.text.value = `lo ${mark}`; sky.blow(); return sky; } }).use(i18n)); expect(sky.list.value[0].x).toBe(`lo ${mark}`); await nextTick(); expect([...disk.values()].join()).not.toContain(mark);
+    await renderToString(createSSRApp({ ...LetGo, setup(p, c) { sky = LetGo.setup(p, c); sky.text.value = `lo ${mark}`; sky.blow(); return sky; } }).use(i18n)); const { answer, check } = await import('../src/services/human.js'); answer(check.want); await nextTick(); expect(sky.list.value[0].x).toBe(`lo ${mark}`); await nextTick(); expect([...disk.values()].join()).not.toContain(mark);
     await a.draw('Garden'); const { plantFlower } = await import('../src/services/flowers.js'), { config } = await import('../src/services/config.js');
     a.ui.draft.garden = `việc ${mark}`; a.plant(); plantFlower(a.store, 'F01', config.value.flowers, '2026-12-30'); a.store.jar.push({ t: `vui ${mark}`, d: '2026-12-30T00:00:00.000Z' }); a.reward('jar'); a.store.past.push({ d: mark, bed: [] });
     await a.soc.flush(); await a.soc.saveGarden(); await a.soc.refresh(); for (const f of [a.soc.invite, a.soc.turnOn, (x) => a.soc.rename('Mây', x)]) await f(`ban.toi ${mark}`); await nextTick();

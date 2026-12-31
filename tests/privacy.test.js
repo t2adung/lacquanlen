@@ -20,9 +20,9 @@ async function draw(view, code = 'vi') {
 
 describe('the privacy page', () => {
   it('shows what is true for this build', () => {
-    expect(sections()).toEqual(['device', 'unsaved', 'server', 'ads', 'alerts', 'sharing', 'erase', 'age', 'changes']);
+    expect(sections()).toEqual(['device', 'unsaved', 'voice', 'server', 'ads', 'alerts', 'sharing', 'erase', 'age', 'changes']);
     expect(sections({ social: false, ads: true })).toEqual(sections().map((k) => (k === 'ads' ? 'adsOn' : k)));
-    expect(sections({ social: true })).toEqual(['deviceOn', 'unsaved', 'friends', 'server', 'ads', 'alerts', 'sharing', 'eraseOn', 'age', 'changes']); expect(sections({ social: true, captcha: true })[3]).toBe('captcha'); expect(sections({ captcha: true })).toEqual(sections());
+    expect(sections({ social: true })).toEqual(['deviceOn', 'unsaved', 'voice', 'friends', 'server', 'ads', 'alerts', 'sharing', 'eraseOn', 'age', 'changes']); expect(sections({ social: true, captcha: true })[4]).toBe('captcha'); expect(sections({ captcha: true })).toEqual(sections());
   });
   it('has every part in both languages, in the same order', () => {
     const ids = files.vi.lists.privacy.map((s) => s[0]); expect(files.en.lists.privacy.map((s) => s[0])).toEqual(ids);
@@ -30,7 +30,7 @@ describe('the privacy page', () => {
     for (const f of Object.values(files)) for (const s of f.lists.privacy) { expect(s).toHaveLength(3); for (const x of s) expect(x.trim(), s[0]).toBeTruthy(); }
   });
   it('names the buttons as they are written', () => { for (const { lists, messages } of Object.values(files)) { const say = (id) => lists.privacy.find((s) => s[0] === id)[2]; for (const id of ['erase', 'eraseOn']) { expect(say(id)).toContain(messages.wipe); expect(say(id)).toContain(messages.me); } expect(say('friends')).toContain(messages.turnOn); expect(say('captcha')).toContain(messages.turnOn); expect(say('alerts')).toContain(messages.alerts); } });
-  for (const [code, day] of [['vi', '30 tháng 12, 2026'], ['en', 'December 30, 2026']]) it(`is drawn in ${code}`, async () => { vi.doMock('../src/services/contact.js', async (real) => ({ ...await real(), UPDATED: '2026-12-30' })); const html = await draw('Privacy', code); for (const id of sections()) expect(html).toContain(files[code].lists.privacy.find((s) => s[0] === id)[1]); expect(html).toContain(day); expect(html.match(/<section/g)).toHaveLength(9); });
+  for (const [code, day] of [['vi', '30 tháng 12, 2026'], ['en', 'December 30, 2026']]) it(`is drawn in ${code}`, async () => { vi.doMock('../src/services/contact.js', async (real) => ({ ...await real(), UPDATED: '2026-12-30' })); const html = await draw('Privacy', code); for (const id of sections()) expect(html).toContain(files[code].lists.privacy.find((s) => s[0] === id)[1]); expect(html).toContain(day); expect(html.match(/<section/g)).toHaveLength(10); });
 });
 
 // Fails on anything new that stores or sends data. Then change `lists.privacy` in both languages, UPDATED in contact.js, and this list.
@@ -45,7 +45,7 @@ describe('what the privacy page promises', () => {
   });
   it('exactly these fields', async () => {
     const { store } = await import('../src/store.js'), keys = (o) => Object.keys(o).sort();
-    expect(keys(store), why).toEqual(['alerts', 'bed', 'deck', 'flowers', 'jar', 'lang', 'level', 'name', 'nick', 'note', 'noteDay', 'past', 'ready', 'social', 'turn', 'v', 'wallet']); expect(store.social, why).toBe(null);
+    expect(keys(store), why).toEqual(['alerts', 'bed', 'deck', 'flowers', 'jar', 'lang', 'level', 'name', 'nick', 'note', 'noteDay', 'past', 'ready', 'social', 'turn', 'v', 'voice', 'wallet']); expect(store.social, why).toBe(null);
     expect([keys(store.wallet), keys(store.alerts), keys(store.turn)], why).toEqual([['ads', 'challenge', 'day', 'jar', 'seeds'], ['daily', 'rest', 'sent', 'time'], ['done', 'id', 'out']]);
     expect(src.flatMap(([f, text]) => (text.match(/localStorage\.setItem/g) || []).map(() => f)).sort(), why).toEqual(['services/config.js', 'services/social.js', 'store.js', 'store.js']); // the sign-in code; `save`, and putting v1 back
     expect(using(/localStorage(?!\.(get|set|remove)Item\()/), why).toEqual([]);
