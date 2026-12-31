@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue'; import { used } from '../services/usage.js';
 import { ui, go } from '../store.js';
 import { KINDS, at, watch as stopwatch } from '../services/breath.js'; import { stayAwake } from '../services/awake.js'; import { moveTo } from '../services/focus.js';
 import { lists } from '../i18n/index.js';
@@ -18,7 +18,7 @@ function beat() {
   frame = requestAnimationFrame(beat);
 }
 function play() { held.value = false; clock.start(performance.now()); sleep = stayAwake(); beat(); }
-function start() { rest(); clock = stopwatch(); ms.value = 0; step.value = 'run'; ui.calm = true; play(); moveTo(() => halt.value); }
+function start() { used('breathe'); rest(); clock = stopwatch(); ms.value = 0; step.value = 'run'; ui.calm = true; play(); moveTo(() => halt.value); }
 function stop() { rest(); step.value = 'pick'; ui.calm = false; moveTo(() => main.value); }
 function resume() { play(); moveTo(() => halt.value); }
 // Hidden page: wait here. It goes on only when the person says so.

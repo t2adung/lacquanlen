@@ -2,6 +2,8 @@ TRANG THAI: XONG
 
 # Báo cáo chạy khi chủ dự án vắng mặt
 
+> Phần 3 (kết bạn) đã làm lại ngày 31/12/2026, xem `docs/specs/3.md`. Các mục về kết bạn, CAPTCHA, ví trên máy chủ ở dưới không còn đúng.
+
 Nhánh `claude/dem`, chờ xem trong pull request vào `main`. Chưa gộp, chưa đưa lên bản chính thức, chưa tạo tài khoản dịch vụ nào.
 
 ## Đã xong
@@ -27,7 +29,7 @@ Nhánh `claude/dem`, chờ xem trong pull request vào `main`. Chưa gộp, chư
 
 **Trước khi mở kết bạn**
 
-4. Làm đủ mục 10 của `docs/specs/3.md`. Đặt lịch dọn dữ liệu hằng ngày và bật CAPTCHA **trước khi** đặt hai biến `VITE_SUPABASE_*`.
+4. Kết bạn: làm theo mục 5 của `docs/specs/3.md`.
 5. Khi đã có người bật kết bạn thì đừng gỡ hai biến đó: nút xóa lúc ấy chỉ xóa trên máy, không xóa trên máy chủ.
 6. Duyệt 16 từ cấm không dấu cho nickname (`bad_nick`, mục 4.3 của `docs/specs/3.md`). Tên "Quân Trí" cũng bị chặn, vì bỏ dấu trùng với "quản trị".
 7. Duyệt câu chữ mới của màn Bạn bè, thăm vườn và phần riêng tư khi bật kết bạn (`src/i18n/vi.js`, `en.js`).

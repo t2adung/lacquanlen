@@ -1,7 +1,7 @@
 // The only place that writes to the console. Whatever is not on these lists is dropped, so no word a visitor typed can get through.
 // Never pass Error.message, an address, a nickname or an id. Nothing is sent anywhere.
-const EVENTS = ['library', 'signin', 'captcha', 'create_profile', 'change_name', 'change_nickname', 'my_state', 'sync_seeds', 'save_garden', 'set_garden_open', 'ask_friend', 'answer_friend', 'block_user', 'give_seed', 'visit_garden', 'delete_account'];
-const CODES = ['net', 'refused', 'odd'];
+const EVENTS = ['lq_join', 'lq_rename', 'lq_state', 'lq_garden', 'lq_ask', 'lq_answer', 'lq_block', 'lq_visit', 'lq_log', 'lq_delete'];
+const CODES = ['net'];
 export function clean(e) {
   const out = {}, own = (k) => (e && typeof e === 'object' && Object.hasOwn(e, k) ? e[k] : undefined);
   if (EVENTS.includes(own('event'))) out.event = own('event');

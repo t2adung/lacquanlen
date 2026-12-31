@@ -1,20 +1,20 @@
 import { computed, nextTick, reactive, watch } from 'vue';
 import { localDay, newWallet, refill, spend, earn, hold, RULES } from './services/economy.js';
-import { showRewarded } from './services/ads.js';
+import { showRewarded } from './services/ads.js'; import { used } from './services/usage.js';
 import { levelOf, migrate } from './services/flowers.js'; import { splitNames, cleanName, cleanNick } from './services/nickname.js'; import { config } from './services/config.js'; import { isTurn, noTurn } from './services/wheel.js'; import { change, choose, i18n } from './i18n/index.js';
 
 const KEY = 'lacquan.v2', OLD = 'lacquan.v1';
-// Friends exist only in a build that knows a server. `social` stays null until the visitor turns friends on (docs/specs/3.md):
-// old: seeds from before, only for this device and already counted in wallet.seeds; ops: seed actions the server has not seen yet; kept: which garden it has.
+// Friends and counting exist only in a build that knows a server (docs/specs/3.md). `social` stays null until the visitor turns friends on:
+// key: the secret code that stands for this person; on: the server has said yes; kept: which garden it has.
+// usage: a random number for this device, and which parts of the app were counted today (services/usage.js).
 export const socialOn = !!(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_KEY);
-const fresh = () => ({ v: 2, lang: choose('', ''), ready: false, name: '', nick: '', wallet: newWallet(localDay()), flowers: {}, level: 1, bed: [], past: [], jar: [], noteDay: '', note: Math.floor(Math.random() * 1000), deck: [], turn: noTurn(), social: null, voice: false, alerts: { daily: false, rest: false, time: '08:00', sent: {} } });
+const fresh = () => ({ v: 2, lang: choose('', ''), ready: false, name: '', nick: '', wallet: newWallet(localDay()), flowers: {}, level: 1, bed: [], past: [], jar: [], noteDay: '', note: Math.floor(Math.random() * 1000), deck: [], turn: noTurn(), social: null, usage: { id: '', day: '', items: [] }, voice: false, alerts: { daily: false, rest: false, time: '08:00', sent: {} } });
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; /* broken, or storage is off */ } };
 const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch { return false; /* private mode: play on without saving */ } };
 const dropOld = () => { try { localStorage.removeItem(OLD); } catch { /* storage is off */ } };
 const whole = (s) => s?.v === 2 && Number.isInteger(s.level) && s.level > 0 && s.flowers && typeof s.flowers === 'object' && Array.isArray(s.bed) && Array.isArray(s.past);
 // Fills in anything missing or damaged, field by field, so one bad value never breaks a screen.
 const list = (v, ok) => (Array.isArray(v) ? v.filter(ok) : []);
-const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/, isOp = (o) => UUID.test(o?.id) && (o.kind === 'plant' ? /^F\d\d$/.test(o.flower) : ['spin', 'jar', 'challenge', 'ad'].includes(o.kind));
 function mend(s) {
   const f = fresh(), out = { ...f };
   for (const k in s) if (!(k in f) || (typeof s[k] === typeof f[k] && s[k] !== null && Array.isArray(s[k]) === Array.isArray(f[k]))) out[k] = s[k];
@@ -24,7 +24,8 @@ function mend(s) {
   out.alerts = { ...f.alerts, ...out.alerts }; out.alerts.sent = { ...out.alerts.sent };
   out.jar = list(out.jar, (n) => typeof n?.t === 'string' && !Number.isNaN(Date.parse(n.d)));
   if (!isTurn(out.turn)) out.turn = f.turn;
-  if (out.social) { const { old, ops, kept } = out.social; out.social = { old: Number.isInteger(old) && old > 0 ? Math.min(old, out.wallet.seeds) : 0, ops: list(ops, isOp).map(({ id, kind, flower }) => (kind === 'plant' ? { id, kind, flower } : { id, kind })), kept: typeof kept === 'string' ? kept : '' }; }
+  if (out.social) { const { key, on, kept } = out.social; out.social = /^[0-9a-f]{64}$/.test(key) ? { key, on: on === true, kept: typeof kept === 'string' ? kept : '' } : null; }
+  { const { id, day, items } = out.usage; out.usage = { id: /^[0-9a-f-]{36}$/.test(id) ? id : '', day: typeof day === 'string' ? day : '', items: list(items, (x) => typeof x === 'string') }; }
   out.past = list(out.past, (p) => Array.isArray(p?.bed));
   return splitNames(out);
 }
@@ -38,8 +39,9 @@ function load() {
   return next;
 }
 export const store = reactive(load());
+export const canSave = () => save(store);
 // Short-lived things: never written to disk.
-export const ui = reactive({ day: localDay(), acts: 0, visit: null, joining: false, view: 'home', out: false, gift: false, note: false, toast: '', calm: false, pick: '', draft: { jar: '', garden: '', name: '', nick: '', own: false } });
+export const ui = reactive({ visit: null, view: 'home', out: false, gift: false, note: false, toast: '', calm: false, pick: '', draft: { jar: '', garden: '', name: '', nick: '', own: false } });
 const dropNames = () => Object.assign(ui.draft, { name: '', nick: '', own: false });
 const dropDrafts = () => { ui.pick = ''; ui.visit = null; Object.assign(ui.draft, { jar: '', garden: '' }); dropNames(); };
 
@@ -62,7 +64,7 @@ export function nextNote(rand = Math.random) {
   const left = Array.from({ length: n }, (_, i) => i).filter((i) => !shown.includes(i));
   store.note = left[Math.floor(rand() * left.length)] ?? 0;
 }
-export function openNote() { nextNote(); ui.note = true; }
+export function openNote(pressed = true) { nextNote(); ui.note = true; if (pressed) used('note'); } // not pressed: it opened by itself on a new day
 
 let toastTimer = 0;
 export function toast(text) { ui.toast = text; clearTimeout(toastTimer); toastTimer = setTimeout(() => { ui.toast = ''; }, 3200); }
@@ -83,47 +85,28 @@ export function route() {
   ui.view = v === 'visit' && !ui.visit ? (socialOn ? 'friends' : 'home') : views.includes(v) ? v : 'home'; // whose garden it is lives in memory only
   Object.assign(ui, { out: false, calm: false });
 }
-// With friends on, the server owns the seeds and brings the daily ones; this device only shows them and queues what happened.
 export const social = () => import('./services/social.js'); // fetched only once friends matter
-export const linked = () => (socialOn ? store.social : null);
-export const today = computed(() => (linked() ? ui.day : store.wallet.day));
+export const linked = () => (socialOn && store.social?.on ? store.social : null);
+export const onServer = () => socialOn && !!(store.social || store.usage.id); // something of this visitor may be there
+export const today = computed(() => store.wallet.day);
 export const uuid = () => globalThis.crypto.randomUUID?.() ?? '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16)); // the second way is for pages without https
-const full = (s) => { if (s.ops.length < 100) return false; toast(i18n.global.t('needNet')); return true; };
-const queue = (s, kind, flower) => { s.ops.push(flower ? { id: uuid(), kind, flower } : { id: uuid(), kind }); };
-// While friends are being turned on, what happens to seeds is noted here, so the server hears of it afterwards. null: not turning on.
-export const heard = { ops: null };
-const note = () => linked() || (heard.ops && heard);
-// The library keeps the sign-in code under this name. An account can exist before friends are on: the nickname was taken, or the answer got lost.
-export const FRIENDS = 'lacquan.friends';
-export const hasAccount = () => { if (linked() || heard.ops || ui.joining) return true; try { return !!localStorage.getItem(FRIENDS); } catch { return false; /* storage is off */ } };
 
-export function newDay() { ui.day = localDay(); if (linked()) return 0; const n = store.ready ? refill(store.wallet, localDay()) : 0; if (n) ui.out = false; return n; }
+export function newDay() { const n = store.ready ? refill(store.wallet, localDay()) : 0; if (n) ui.out = false; return n; }
 
 // Returns true when a seed was spent; otherwise opens the "out of seeds" sheet.
-// kind: 'plant' with the flower, or 'spin'.
-export function useSeed(n, kind, flower) {
-  newDay(); const s = linked(), old = s && s.old >= n;
-  if (s && !old && full(s)) return false;
-  if ((s && !old && store.wallet.seeds - s.old < n) || !spend(store.wallet, n)) { ui.out = true; return false; }
-  if (old) s.old -= n; else if (note()) queue(note(), kind, flower);
-  ui.acts += 1; return true;
-}
-export function reward(kind) {
-  newDay(); const s = linked(); if (s && full(s)) return 0;
-  const n = earn(store.wallet, kind); if (n && note()) { queue(note(), kind); ui.acts += 1; }
-  return n;
-}
+export function useSeed(n) { newDay(); if (spend(store.wallet, n)) return true; ui.out = true; return false; }
+export function reward(kind) { newDay(); return earn(store.wallet, kind); }
 // Minutes until the next plant or jar note is allowed; 0 means go; -1 means a double press to ignore.
 export function pace(kind) { const ms = hold(store.wallet, kind); return ms === 0 ? 0 : ms <= 800 ? -1 : Math.ceil(ms / 60000); }
 export async function watchAd() {
-  if (!showRewarded || store.wallet.ads >= RULES.adMax || (linked() && full(linked()))) return 0;
+  if (!showRewarded || store.wallet.ads >= RULES.adMax) return 0;
   return (await showRewarded()) ? reward('ad') : 0;
 }
 export function start(name, nick) {
   store.name = cleanName(name); store.nick = cleanNick(nick);
   if (!store.ready) { store.wallet = newWallet(localDay()); store.ready = true; ui.gift = true; }
 }
-export function wipe() { const lang = store.lang; Object.assign(store, fresh(), { lang }); heard.ops = null; dropDrafts(); erased = true; dropOld(); go('home'); }
+export function wipe() { const lang = store.lang; Object.assign(store, fresh(), { lang }); dropDrafts(); erased = true; dropOld(); go('home'); }
 export function removeNote(d) { store.jar.splice(store.jar.findIndex((n) => n.d === d), 1); erased = true; dropOld(); }
 export function exportJar() { return JSON.stringify({ app: 'lacquan', v: 1, jar: store.jar }); }
 export function importJar(text) {

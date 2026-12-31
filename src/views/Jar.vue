@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, shallowRef } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { store, ui, reward, toast, pace, removeNote } from '../store.js';
+import { store, ui, reward, toast, pace, removeNote } from '../store.js'; import { used } from '../services/usage.js';
 import { RULES } from '../services/economy.js'; import { tellDate } from '../services/when.js'; import { copyText } from '../services/copy.js';
 import { human } from '../services/human.js'; import { lists } from '../i18n/index.js';
 import TopBar from '../components/TopBar.vue';
@@ -22,7 +22,7 @@ async function drop() {
   const wait = pace('jar');
   if (wait) { if (wait > 0) { now.value = null; line.value = () => t('jarRest', { n: wait, max: RULES.hourMax }); } return; }
   const n = { t: x, d: new Date().toISOString() };
-  store.jar.push(n); fresh.value = n.d; now.value = n; ui.draft.jar = '';
+  used('jar'); store.jar.push(n); fresh.value = n.d; now.value = n; ui.draft.jar = '';
   const key = reward('jar') ? 'droppedSeed' : 'dropped', turn = joy.value += 1; line.value = () => `${lists.value.yays[turn % lists.value.yays.length]} ${t(key)}`;
 }
 function shake() {

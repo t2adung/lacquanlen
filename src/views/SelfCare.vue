@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, ref } from 'vue'; import { used } from '../services/usage.js';
 import { ui, go } from '../store.js';
 import { cares } from '../services/config.js'; import { FEELS, seedDraft } from '../services/care.js'; import { mix } from '../services/mind.js'; import { moveTo } from '../services/focus.js';
 import { lists } from '../i18n/index.js';
@@ -10,7 +10,7 @@ const look = [['sand', 'M10 30h24M14 30V18a8 8 0 0 1 16 0v12'], ['sky', 'M10 26c
 const step = ref('pick'), feel = ref(0), turn = ref(0), order = ref([]); // step: pick, do, done; order: every idea once, in a new order each time, then around again
 const words = ref(null), ways = ref(null);
 const all = computed(() => cares(FEELS[feel.value])), task = computed(() => (all.value.find((c) => c.id === order.value[turn.value % order.value.length]) || all.value[0]).words);
-function choose(i) { feel.value = i; turn.value = 0; order.value = mix(all.value.map((c) => c.id), Math.random); step.value = 'do'; moveTo(() => words.value); }
+function choose(i) { used('self-care'); feel.value = i; turn.value = 0; order.value = mix(all.value.map((c) => c.id), Math.random); step.value = 'do'; moveTo(() => words.value); }
 function finish() { step.value = 'done'; moveTo(() => words.value); }
 function back() {
   if (step.value === 'pick') go('explore');

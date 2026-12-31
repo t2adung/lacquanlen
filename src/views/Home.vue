@@ -10,7 +10,7 @@ const games = [['jar', jar, 'jar', 'sand'], ['let-go', bub, 'letgo', 'sky'], ['w
 // It follows the day, because the new day may begin just after this screen opens, or while it stays open past midnight.
 let late = 0;
 watch(today, (d) => {
-  if (store.noteDay && store.noteDay !== d) { clearTimeout(late); late = setTimeout(() => { if (!ui.gift && !ui.note) openNote(); }, 3400); }
+  if (store.noteDay && store.noteDay !== d) { clearTimeout(late); late = setTimeout(() => { if (!ui.gift && !ui.note) openNote(false); }, 3400); }
   store.noteDay = d;
 }, { immediate: true });
 onUnmounted(() => clearTimeout(late));

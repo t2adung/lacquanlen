@@ -1,7 +1,7 @@
 <script setup>
 import { computed, nextTick, onUnmounted, ref, shallowRef } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { store, ui, go, newDay, useSeed, pace, toast } from '../store.js';
+import { store, ui, go, newDay, useSeed, pace, toast } from '../store.js'; import { used } from '../services/usage.js';
 import { RULES } from '../services/economy.js'; import { config, inLang } from '../services/config.js'; import { isOpen, plantFlower, progress } from '../services/flowers.js';
 import { lists } from '../i18n/index.js';
 import { human } from '../services/human.js';
@@ -25,7 +25,8 @@ async function plant() {
   if (store.wallet.seeds < f.price) { ui.out = true; return; }
   const wait = pace('plant');
   if (wait) { if (wait > 0) line.value = () => t('gardenWait', { n: wait, max: RULES.hourMax }); return; }
-  if (!useSeed(f.price, 'plant', f.id)) return;
+  if (!useSeed(f.price)) return;
+  used('garden');
   const done = plantFlower(store, f.id, list, store.wallet.day); ui.draft.garden = '';
   line.value = () => t('bloomed', { x }); if (done.archived) toast(t('newBed'));
   if (done.opened) { ui.pick = ''; opened.value = list.find((k) => k.id === done.opened); }

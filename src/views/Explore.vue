@@ -13,6 +13,6 @@ const cards = [['garden', gar, 'garden', 'gardenSub', 'sage photo'], ['jar', jar
     <div class="cards">
       <component :is="id ? 'button' : 'div'" v-for="[id, img, a, b, c] in cards" :key="a" class="card" :class="[c, { later: !id }]" @click="id && go(id)"><img :src="img" alt=""><b>{{ $t(a) }}</b><span>{{ $t(b) }}</span><span v-if="!id" class="badge">{{ $t('soon') }}</span></component>
     </div>
-    <button class="wide butter" @click="openNote"><img :src="star" alt=""><span><b>{{ $t('noteCard') }}</b><span>{{ $t('noteSub') }}</span></span></button>
+    <button class="wide butter" @click="openNote()"><img :src="star" alt=""><span><b>{{ $t('noteCard') }}</b><span>{{ $t('noteSub') }}</span></span></button>
   </div>
 </template>
