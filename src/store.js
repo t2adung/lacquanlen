@@ -5,10 +5,10 @@ import { levelOf, migrate } from './services/flowers.js'; import { splitNames, c
 
 const KEY = 'lacquan.v2', OLD = 'lacquan.v1';
 // Friends and counting exist only in a build that knows a server (docs/specs/3.md). `social` stays null until the visitor turns friends on:
-// key: the secret code that stands for this person; on: the server has said yes; kept: which garden it has.
+// key: the secret code that stands for this person; on: the server has said yes; kept: which garden it has; sent: nicknames invited from here, still waiting.
 // usage: a random number for this device, and which parts of the app were counted today (services/usage.js).
 export const socialOn = !!(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_KEY);
-const fresh = () => ({ v: 2, lang: choose('', ''), ready: false, name: '', nick: '', wallet: newWallet(localDay()), flowers: {}, level: 1, bed: [], past: [], jar: [], noteDay: '', note: Math.floor(Math.random() * 1000), deck: [], turn: noTurn(), social: null, usage: { id: '', day: '', items: [] }, voice: false, alerts: { daily: false, rest: false, time: '08:00', sent: {} } });
+const fresh = () => ({ v: 2, lang: choose('', ''), ready: false, name: '', nick: '', wallet: newWallet(localDay()), flowers: {}, level: 1, bed: [], past: [], jar: [], noteDay: '', note: Math.floor(Math.random() * 1000), deck: [], turn: noTurn(), social: null, usage: { id: '', day: '', items: [] }, voice: false, music: true, alerts: { daily: false, rest: false, time: '08:00', sent: {} } });
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; /* broken, or storage is off */ } };
 const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch { return false; /* private mode: play on without saving */ } };
 const dropOld = () => { try { localStorage.removeItem(OLD); } catch { /* storage is off */ } };
@@ -24,7 +24,7 @@ function mend(s) {
   out.alerts = { ...f.alerts, ...out.alerts }; out.alerts.sent = { ...out.alerts.sent };
   out.jar = list(out.jar, (n) => typeof n?.t === 'string' && !Number.isNaN(Date.parse(n.d)));
   if (!isTurn(out.turn)) out.turn = f.turn;
-  if (out.social) { const { key, on, kept } = out.social; out.social = /^[0-9a-f]{64}$/.test(key) ? { key, on: on === true, kept: typeof kept === 'string' ? kept : '' } : null; }
+  if (out.social) { const { key, on, kept, sent } = out.social; out.social = /^[0-9a-f]{64}$/.test(key) ? { key, on: on === true, kept: typeof kept === 'string' ? kept : '', sent: (Array.isArray(sent) ? sent : []).filter((x) => typeof x?.nick === 'string' && Number.isFinite(x.at)).slice(0, 50).map(({ nick, at }) => ({ nick, at })) } : null; }
   { const { id, day, items } = out.usage; out.usage = { id: /^[0-9a-f-]{36}$/.test(id) ? id : '', day: typeof day === 'string' ? day : '', items: list(items, (x) => typeof x === 'string') }; }
   out.past = list(out.past, (p) => Array.isArray(p?.bed));
   return splitNames(out);

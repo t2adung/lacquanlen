@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createSSRApp } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { KINDS, at, length, watch } from '../src/services/breath.js';
+import { KINDS, at, bar, length, watch } from '../src/services/breath.js'; import { play, score } from '../src/services/music.js';
 import { stayAwake } from '../src/services/awake.js';
 import viFile from '../src/i18n/vi.js'; import enFile from '../src/i18n/en.js';
 
@@ -16,6 +16,11 @@ describe('the rhythm', () => {
 });
 it('goes on where it was after 30 seconds away', () => {
   const w = watch(); w.start(1000); expect(w.ms(6000)).toBe(5000); w.pause(6000); w.pause(9000); expect(w.ms(36000)).toBe(5000); w.start(36000); w.start(37000); expect(w.ms(38000)).toBe(7000);
+});
+describe('the music', () => {
+  it('fills the whole minute, in every kind, and ends on the first chord', () => { for (const k in KINDS) { const full = length(k) / 1000, s = score(bar(k), full), pads = s.filter((n) => n.kind === 'pad'); expect(full % bar(k)).toBe(0); expect(pads).toHaveLength(4 * full / bar(k)); expect(pads.slice(-4).map((n) => n.note)).toEqual(pads.slice(0, 4).map((n) => n.note)); expect(Math.max(...pads.map((n) => n.at + n.long))).toBe(full); } });
+  it('can join halfway', () => { const s = score(10, 60, 25); expect(Math.min(...s.map((n) => n.at))).toBe(25); expect(s.filter((n) => n.at === 25 && n.kind === 'pad').map((n) => n.long)).toEqual([5, 5, 5, 5]); });
+  it('is quiet where there is no sound', () => { for (const A of [undefined, class { constructor() { throw new Error('no'); } }]) { const p = play(10, 60, 0, A); p.hold(); p.go(); p.end(); } });
 });
 describe('keeping the screen on', () => {
   const later = () => { let ok; const p = new Promise((a) => { ok = a; }); return { p, ok }; }, flush = () => new Promise((r) => { setTimeout(r); });

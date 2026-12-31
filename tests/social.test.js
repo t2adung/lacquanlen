@@ -48,7 +48,8 @@ describe('a build without a server', () => {
 describe('saved copies', () => {
   const open = async (more) => { disk.set(V2, JSON.stringify({ v: 2, ready: true, name: 'Mây Nhỏ', nick: 'maynho', level: 1, flowers: {}, bed: [], past: [], jar: [], ...more })); return (await app({ url: 'http://127.0.0.1:1' })).store; };
   const key = 'a'.repeat(64);
-  it('keep a good code', async () => { expect((await open({ social: { key, on: true, kept: '0:1', extra: 1 } })).social).toEqual({ key, on: true, kept: '0:1' }); });
+  it('keep a good code', async () => { expect((await open({ social: { key, on: true, kept: '0:1', extra: 1 } })).social).toEqual({ key, on: true, kept: '0:1', sent: [] }); });
+  it('keep only well-formed invitations', async () => { expect((await open({ social: { key, on: true, sent: [{ nick: 'soc.nau', at: 5, x: 1 }, { nick: 3, at: 5 }, null, 'x'] } })).social.sent).toEqual([{ nick: 'soc.nau', at: 5 }]); });
   it('drop a broken one', async () => { const s = await open({ social: { key: 'x', on: true }, usage: { id: 5, day: null, items: ['jar', 3] } }); expect(s.social).toBe(null); expect(s.usage).toEqual({ id: '', day: '', items: ['jar'] }); });
 });
 
@@ -80,6 +81,13 @@ describe.skipIf(why)('with the server', () => {
     await db.rpc('lq_garden', { p_key: x.key, p_bed: ['F01', 'F02'] }); expect(await a.visit(x.id)).toEqual({ code: 'ok', name: 'Sóc Nâu', bed: ['F01', 'F02'] });
     a.ui.visit = x.id; const html = await a.draw('Visit'); expect(html).toContain('Vườn của Sóc Nâu'); expect(await a.draw('Circle')).toContain('@soc.nau');
     expect(await a.block(x.id)).toEqual({ code: 'ok' }); expect(a.circle.people).toEqual([]); expect(await a.visit(x.id)).toEqual({ code: 'none' });
+  });
+  it('an invitation waits on this device until they are friends, it is hidden or 30 days pass', async () => {
+    const a = await on(), x = await other('soc.nau'), me = await db.value("select id from lacquan.data where nickname = 'may.nho'"); for (const n of ['soc.nau', 'khong.co', '@Khong.Co']) await a.invite(n); await a.invite('may.nho'); back.rule = () => 'lost'; await a.invite('chua.gui'); back.rule = () => undefined;
+    expect(a.waiting.value).toEqual(['khong.co', 'soc.nau']); await nextTick(); expect(saved().social.sent.map((s) => s.nick)).toEqual(['khong.co', 'soc.nau']); const html = await a.draw('Circle'); expect(html).toContain('@khong.co'); expect(html).toContain(say.waits);
+    await db.rpc('lq_answer', { p_key: x.key, p_id: me, p_yes: false }); await a.refresh(); expect(a.waiting.value).toContain('soc.nau'); // a refusal is not told
+    await db.rpc('lq_ask', { p_key: x.key, p_nickname: 'may.nho' }); await a.refresh(); expect(a.waiting.value).toEqual(['khong.co']); await a.answer(x.id, true); expect(a.store.social.sent.map((s) => s.nick)).toEqual(['khong.co']);
+    a.hide('khong.co'); expect(a.waiting.value).toEqual([]); await a.invite('khong.co'); a.store.social.sent[0].at -= 31 * 86400000; await a.refresh(); expect(a.store.social.sent).toEqual([]);
   });
   it('an answer that got lost counts as given', async () => { const a = await on(), x = await other('soc.nau'); await db.rpc('lq_ask', { p_key: x.key, p_nickname: 'may.nho' }); await a.refresh(); back.rule = (n) => (n === 'lq_answer' ? 'mute' : undefined); expect((await a.answer(x.id, true)).code).toBe('net'); back.rule = () => undefined; expect(await a.answer(x.id, true)).toEqual({ code: 'ok' }); });
   it('sends flowers as kinds only, and only when there are new ones', async () => {

@@ -45,7 +45,7 @@ describe('what the privacy page promises', () => {
   });
   it('exactly these fields', async () => {
     const { store } = await import('../src/store.js'), keys = (o) => Object.keys(o).sort();
-    expect(keys(store), why).toEqual(['alerts', 'bed', 'deck', 'flowers', 'jar', 'lang', 'level', 'name', 'nick', 'note', 'noteDay', 'past', 'ready', 'social', 'turn', 'usage', 'v', 'voice', 'wallet']); expect(store.social, why).toBe(null);
+    expect(keys(store), why).toEqual(['alerts', 'bed', 'deck', 'flowers', 'jar', 'lang', 'level', 'music', 'name', 'nick', 'note', 'noteDay', 'past', 'ready', 'social', 'turn', 'usage', 'v', 'voice', 'wallet']); expect(store.social, why).toBe(null);
     expect([keys(store.wallet), keys(store.alerts), keys(store.turn)], why).toEqual([['ads', 'challenge', 'day', 'jar', 'seeds'], ['daily', 'rest', 'sent', 'time'], ['done', 'id', 'out']]);
     expect(src.flatMap(([f, text]) => (text.match(/localStorage\.setItem/g) || []).map(() => f)).sort(), why).toEqual(['services/config.js', 'store.js', 'store.js']); // `save`, and putting v1 back
     expect(using(/localStorage(?!\.(get|set|remove)Item\()/), why).toEqual([]);
