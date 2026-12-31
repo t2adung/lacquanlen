@@ -20,7 +20,7 @@
 .grid :focus-visible{outline-offset:2px}@keyframes turn{from{transform:scaleX(.1)}}
 @media(max-width:899px) and (max-height:700px){.grid{--gap:8px}}
 @media(min-width:900px){.slot.play{max-width:620px}}
-@media(max-height:480px){.slot>.board{flex:none;height:300px}}
+@media(max-height:480px){.slot>.board{flex:none;height:330px}}
 /* arriving: played once, over in about two seconds, and nothing waits for it. .float itself stays still, because the 3D scene measures it. */
 .drift{position:absolute;inset:0;overflow:hidden;pointer-events:none}.drift svg{position:absolute;bottom:-30px;width:var(--s);height:var(--s);opacity:0;animation:lift 2.4s ease-out var(--d)}.drift.fall svg{bottom:auto;top:-30px;animation-name:flutter;animation-timing-function:ease-in-out}
 .opt{animation:arrive .45s ease-out calc(.08s + var(--i) * .09s) backwards}.opt .fpic,.opt i{animation:bud .6s ease-out calc(.25s + var(--i) * .09s) backwards;transform-origin:50% 100%}.feels button{animation:spring .5s ease-out calc(.05s + var(--i) * .07s) backwards}

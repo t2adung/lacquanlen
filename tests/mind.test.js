@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { FIRST, FLOWERS, LAST, PAIRS, PATH, ROUNDS, deal, flip, found, odd, settle, step, way } from '../src/services/mind.js';
+import { FIRST, FLOWERS, LAST, PAIRS, PATH, ROUNDS, TWINS, deal, flip, found, odd, settle, step, way } from '../src/services/mind.js';
 import viFile from '../src/i18n/vi.js'; import enFile from '../src/i18n/en.js';
 
 describe('flower pairs', () => {
@@ -21,9 +21,13 @@ describe('follow the flowers', () => {
     let got = ''; while (got !== 'won') { lens.push(s.len); for (const k of s.seq.slice(0, s.len)) got = step(s, k); } expect(lens).toEqual([3, 4, 5, 6, 7, 8]); expect(s.seq).toEqual(was);
   });
 });
-it('odd flower out: one different flower on every board, in the right size', () => {
-  expect(ROUNDS.map(([c, r]) => [c, r])).toEqual([[3, 3], [4, 4], [4, 4], [5, 4], [5, 5]]);
-  ROUNDS.forEach(([c, r], k) => { for (let n = 0; n < 100; n += 1) { const g = odd(k), by = Object.groupBy(g.ids, (x) => x); expect(g.ids).toHaveLength(c * r); expect(Object.keys(by)).toHaveLength(2); expect(by[g.ids[g.at]]).toHaveLength(1); for (const id of g.ids) expect(FLOWERS).toContain(id); } });
+it('odd flower out: only one flower has no match, its look-alike is there, and every board has more kinds', () => {
+  expect(ROUNDS).toEqual([[4, 4, 3], [4, 4, 5], [5, 4, 6], [5, 5, 7], [5, 6, 8]]);
+  ROUNDS.forEach(([c, r, kinds], k) => { for (let n = 0; n < 200; n += 1) {
+    const g = odd(k), by = {}; expect(g.cells).toHaveLength(c * r); for (const { id } of g.cells) { expect(FLOWERS).toContain(id); by[id] = (by[id] || 0) + 1; }
+    const one = g.cells[g.at].id, twin = TWINS.find((t) => t.includes(one)).find((x) => x !== one);
+    expect(by[one]).toBe(1); expect(by[twin]).toBeGreaterThan(1); expect(Object.values(by).filter((x) => x === 1)).toHaveLength(1); expect(Object.keys(by)).toHaveLength(kinds + 1); expect(by.F07).toBeUndefined();
+  } });
 });
 it('promises nothing about the brain', () => { for (const f of [viFile, enFile]) expect(JSON.stringify(f)).not.toMatch(/tốt cho não|tăng trí nhớ|cải thiện trí nhớ|lão hóa|\bIQ\b|chữa bệnh|good for (your|the) brain|boosts? (your )?memory|improves? (your )?memory|dementia|anti-aging/i); });
 it('names every flower, even one the settings no longer have', async () => {

@@ -13,6 +13,6 @@ onUnmounted(() => clearTimeout(timer));
 </script>
 <template>
   <p class="lead want mid" aria-live="polite">{{ $t({ ask: 'oddAsk', wrong: 'oddWrong', right: 'oddRight' }[mode]) }}</p>
-  <div class="board" :style="{ '--fit': `${100 * game.cols / game.rows}cqh` }"><div :key="round" ref="cells" class="grid" :style="{ '--cols': game.cols }"><button v-for="(id, i) in game.ids" :key="i" :style="{ '--i': (i % game.cols) + Math.floor(i / game.cols) }" class="sq" :class="{ lit: mode === 'right' && i === game.at, no: miss === i }" :aria-label="$t('cell', { n: i + 1, x: flowerName(id) })" @click="tap(i)"><FlowerPic :id="id" /></button></div></div>
+  <div class="board" :style="{ '--fit': `${100 * game.cols / game.rows}cqh` }"><div :key="round" ref="cells" class="grid" :style="{ '--cols': game.cols }"><button v-for="(c, i) in game.cells" :key="i" :style="{ '--i': (i % game.cols) + Math.floor(i / game.cols) }" class="sq" :class="{ lit: mode === 'right' && i === game.at, no: miss === i }" :aria-label="$t('cell', { n: i + 1, x: flowerName(c.id) })" @click="tap(i)"><FlowerPic :id="c.id" :style="{ transform: `rotate(${c.tilt}deg) scaleX(${c.flip ? -1 : 1})` }" /></button></div></div>
   <p class="told" aria-live="polite">{{ $t('oddRound', { n: round + 1, max: ROUNDS.length }) }}</p>
 </template>

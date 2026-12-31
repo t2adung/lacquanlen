@@ -28,9 +28,15 @@ export function step(s, i) {
   s.len += 1; return 'grow';
 }
 
-// Odd flower out: [columns, rows, pairs of flowers]. Later pairs look more alike, but never differ only in a shade that is hard to tell apart.
-export const ROUNDS = [[3, 3, [['F01', 'F04'], ['F06', 'F02']]], [4, 4, [['F02', 'F08'], ['F01', 'F05']]], [4, 4, [['F03', 'F06'], ['F05', 'F10']]], [5, 4, [['F04', 'F08'], ['F06', 'F10']]], [5, 5, [['F05', 'F09']]]];
+// Odd flower out: many kinds are mixed, and only one flower has no match. [columns, rows, kinds that have a match].
+export const ROUNDS = [[4, 4, 3], [4, 4, 5], [5, 4, 6], [5, 5, 7], [5, 6, 8]];
+// Same shape, but light and dark enough to tell apart without seeing the hue. F03 and F07 differ in hue alone, so only F03 is used.
+export const TWINS = [['F04', 'F08'], ['F05', 'F09'], ['F06', 'F10']];
+const REST = ['F01', 'F02', 'F03'];
 export function odd(round, rand = Math.random) {
-  const [cols, rows, twos] = ROUNDS[round], [a, b] = mix(twos[Math.floor(rand() * twos.length)], rand), at = Math.floor(rand() * cols * rows);
-  return { cols, rows, at, ids: Array.from({ length: cols * rows }, (_, i) => (i === at ? b : a)) };
+  const [cols, rows, kinds] = ROUNDS[round], pairs = mix(TWINS, rand), [one, twin] = mix(pairs[0], rand);
+  // The look-alike of the odd flower is always there. Other look-alikes come next, then the kinds with a shape of their own.
+  const many = [twin, ...pairs.slice(1).flat(), ...mix(REST, rand)].slice(0, kinds);
+  const ids = mix([one, ...Array.from({ length: cols * rows - 1 }, (_, i) => many[i % kinds])], rand);
+  return { cols, rows, at: ids.indexOf(one), cells: ids.map((id) => ({ id, tilt: Math.round(rand() * 36 - 18), flip: rand() < 0.5 })) }; // leaning every way, so the board has no pattern to scan
 }
