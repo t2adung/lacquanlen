@@ -30,10 +30,10 @@ function drawCard(c, garden, lang, quote, by) {
   const put = (lines, font, color, tall) => { c.font = font; c.fillStyle = color; lines.forEach((l) => { c.fillText(l, W / 2, y + tall / 2); y += tall; }); };
   put(words, big, '#24332d', step); y += 14; put(who, small, '#3d5148', 40);
 }
-// kinds: the shape of each flower. line: the sentence under the logo. nick: empty when it should not show. quote and by: a note and who said it, which makes the picture a postcard with neither line nor nick.
-export async function shareImage({ kinds, lang, line = '', nick, quote = '', by = '' }) {
+// kinds: the shape of each flower. line: the sentence under the logo. nick: empty when it should not show. yaw: how far the camera is turned. quote and by: a note and who said it, which makes the picture a postcard with neither line nor nick.
+export async function shareImage({ kinds, lang, line = '', nick, yaw = 0, quote = '', by = '' }) {
   const at = nick && !quote ? `@${nick}` : '';
-  const [garden] = await Promise.all([snapshot(kinds, { w: W, h: H, look: 'garden' }).then((b) => createImageBitmap(b)), document.fonts.load(`500 45px Lexend`, line + at + quote).catch(() => {}), document.fonts.load(`400 29px Lexend`, by || ' ').catch(() => {})]);
+  const [garden] = await Promise.all([snapshot(kinds, { w: W, h: H, look: 'garden', yaw, keep: !quote }).then((b) => createImageBitmap(b)), document.fonts.load(`500 45px Lexend`, line + at + quote).catch(() => {}), document.fonts.load(`400 29px Lexend`, by || ' ').catch(() => {})]);
   const out = document.createElement('canvas'), c = out.getContext('2d'); Object.assign(out, { width: W, height: H });
   c.textAlign = 'center'; c.textBaseline = 'middle';
   if (quote) drawCard(c, garden, lang, quote, by);

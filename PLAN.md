@@ -62,7 +62,7 @@ Bốn hoạt động mới ở Khám phá (1.16 tạm gác theo chủ dự án).
 - [ ] 1.16 Đổi góc nhìn (**tạm gác**): ô đã hiện ở Khám phá với nhãn "Sắp có", chưa bấm được. Khi làm: xem một chuyện từ 4 góc; chữ người dùng gõ không lưu, không gửi.
 - [x] 1.17 Khỏe trí: Tìm cặp hoa, Theo lối hoa, Bông khác lạ; không điểm, không tính giờ.
 - [x] 1.17b Hiệu ứng nhỏ khi mở tính năng (cánh hoa, tim, lá bay một lượt; thẻ hiện lần lượt), tắt khi máy bật giảm chuyển động.
-- [x] 1.17c Chia sẻ lời nhắn: nút "Cảm ơn nhé" trên thẻ Gửi mình thành "Chia sẻ", ảnh kiểu bưu thiếp (vườn hoa, câu nói, logo). Mẫu C: `docs/design/chia-se-loi-nhan/`.
+- [x] 1.17c Chia sẻ lời nhắn: nút "Cảm ơn nhé" trên thẻ Gửi mình thành "Chia sẻ", ảnh kiểu bưu thiếp (vườn hoa ngẫu nhiên mỗi lần bấm, câu nói, logo). Mẫu C: `docs/design/chia-se-loi-nhan/`.
 
 Xong khi: `npm test` đạt; nút chính luôn thấy được ở 360×640 mà không cuộn.
 

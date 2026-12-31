@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { canSend, send, wrap } from '../src/services/shareImage.js';
+import { randomGarden } from '../src/services/flowers.js';
 import viFile from '../src/i18n/vi.js'; import enFile from '../src/i18n/en.js';
 const messages = { vi: viFile.messages, en: enFile.messages };
 
@@ -24,4 +25,12 @@ describe('breaking a note into lines', () => {
   it('keeps every word in order and inside the width', () => { for (const q of quotes) for (const text of [q.vi, q.en]) { const lines = wrap(text, 400, size); expect(lines.join(' ')).toBe(text.trim().split(/\s+/).join(' ')); lines.forEach((l) => expect(size(l)).toBeLessThanOrEqual(400)); } });
   it('evens the lines out without adding any', () => { expect(wrap('aaaa bbbb cccc dddd', 150, size)).toEqual(['aaaa bbbb', 'cccc dddd']); expect(wrap('one', 400, size)).toEqual(['one']); });
   it('gives a word too long for the line a line of its own', () => { expect(wrap('a bbbbbbbbbb c', 50, size)).toEqual(['a', 'bbbbbbbbbb', 'c']); });
+});
+describe('the made-up garden behind a note', () => {
+  it('stays inside its limits and differs from one time to the next', () => {
+    const seen = new Set();
+    for (let i = 0; i < 300; i += 1) { const { kinds, yaw } = randomGarden(), n = new Set(kinds).size; expect(kinds.length).toBeGreaterThanOrEqual(40); expect(kinds.length).toBeLessThanOrEqual(300); expect(n).toBeGreaterThanOrEqual(3); expect(n).toBeLessThanOrEqual(6); expect(kinds.every((k) => Number.isInteger(k) && k >= 0 && k < 10)).toBe(true); expect(Math.abs(yaw)).toBeLessThanOrEqual(0.12); seen.add(kinds.join() + yaw); }
+    expect(seen.size).toBeGreaterThan(290);
+  });
+  it('never breaks at the ends of the dice', () => { for (const r of [0, 0.999999]) expect(randomGarden(() => r).kinds.every((k) => k >= 0 && k < 10)).toBe(true); });
 });
