@@ -46,7 +46,7 @@ export default {
     visitGo: 'Thăm vườn', visitX: 'Thăm vườn của {x}', gardenShut: 'Vườn đang đóng', shutX: '{x}, vườn đang đóng', gardenOf: 'Vườn của {x}', visitAsk: 'Tặng 1 hạt của bạn để vườn thêm hoa', visitSafe: 'Bạn chỉ thấy hoa, không thấy điều họ đã viết', visitGive: 'Tặng 1 hạt giống', visitGave: 'Đã tặng 1 hạt giống', visitGiven: 'Đã tặng hôm nay', visitEmpty: 'Vườn này chưa có bông hoa nào', loading: 'Đang tải',
     tooMany: 'Bạn thử hơi nhiều rồi, lát nữa quay lại nhé', noNet: 'Chưa kết nối được, thử lại nhé', needNet: 'Bạn chơi không có mạng khá lâu rồi. Kết nối mạng để dùng và nhận hạt tiếp nhé', lostLink: 'Máy này không còn đăng nhập được tài khoản kết bạn cũ. Hạt, vườn và hũ trên máy vẫn còn. Muốn kết bạn, bạn bật lại nhé', wipeOn: 'Tên, nickname, hạt giống, khu vườn và hũ niềm vui trên máy này, cùng tài khoản kết bạn trên máy chủ, sẽ mất và không lấy lại được.', wipeFail: 'Chưa xóa được trên máy chủ nên chưa xóa gì cả. Thử lại khi có mạng nhé',
     wiping: 'Đang xóa', giveLater: 'Máy chủ chưa nhận hết những hạt bạn vừa dùng. Lát nữa tặng lại nhé', noStore: 'Trình duyệt này không cho lưu dữ liệu nên chưa bật được kết bạn. Bạn thoát chế độ ẩn danh hoặc cho phép trang lưu dữ liệu rồi thử lại nhé', startOn: 'Bấm Bắt đầu nghĩa là bạn đã đủ 14 tuổi. Tên và khu vườn chỉ nằm trên máy này cho tới khi bạn bật kết bạn. Hũ niềm vui luôn ở lại trên máy.',
-    cited: 'Trích dẫn', kind: 'Lời động viên', another: 'Câu khác', thankYou: 'Cảm ơn nhé',
+    cited: 'Trích dẫn', kind: 'Lời động viên', another: 'Câu khác', noteShare: 'Gửi lời nhắn này', notePic: 'Ảnh vườn hoa với lời nhắn: {x}',
   },
   lists: {
     ideas: ['Uống nước', 'Vươn vai', 'Ôm một người', 'Mỉm cười', 'Khen ai đó', 'Ra nắng'],

@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import { canSend, send } from '../src/services/shareImage.js';
+import { canSend, send, wrap } from '../src/services/shareImage.js';
 import viFile from '../src/i18n/vi.js'; import enFile from '../src/i18n/en.js';
 const messages = { vi: viFile.messages, en: enFile.messages };
 
@@ -19,3 +19,9 @@ describe('sending the picture', () => {
 it('has no way to reach the jar or the worries', () => { for (const f of ['shareImage', 'snapshot', 'logo']) expect(readFileSync(`src/services/${f}.js`, 'utf8')).not.toMatch(/store\.js|localStorage/); });
 // The privacy page may say that the app does not ask.
 it('no longer asks for a birth year or keeps a tag', () => { for (const f of readdirSync('src', { recursive: true }).filter((n) => /\.(js|vue)$/.test(n))) expect(readFileSync(`src/${f}`, 'utf8').replace(/^ *\['age', .*$/m, ''), f).not.toMatch(/birth|năm sinh|store\.tag|ui\.blocked/i); });
+describe('breaking a note into lines', () => {
+  const size = (s) => s.length * 10, quotes = JSON.parse(readFileSync('server/config.json', 'utf8')).quotes;
+  it('keeps every word in order and inside the width', () => { for (const q of quotes) for (const text of [q.vi, q.en]) { const lines = wrap(text, 400, size); expect(lines.join(' ')).toBe(text.trim().split(/\s+/).join(' ')); lines.forEach((l) => expect(size(l)).toBeLessThanOrEqual(400)); } });
+  it('evens the lines out without adding any', () => { expect(wrap('aaaa bbbb cccc dddd', 150, size)).toEqual(['aaaa bbbb', 'cccc dddd']); expect(wrap('one', 400, size)).toEqual(['one']); });
+  it('gives a word too long for the line a line of its own', () => { expect(wrap('a bbbbbbbbbb c', 50, size)).toEqual(['a', 'bbbbbbbbbb', 'c']); });
+});
