@@ -55,11 +55,11 @@ Lỗi đã thấy khi chạy thử:
 - [x] 1.12 Ngôn ngữ: tách `messages.js` thành `src/i18n/vi.js` và `en.js`, mỗi máy chỉ tải ngôn ngữ đang dùng; ngày và số dùng `Intl`; `?lang=en` trên link mở đúng ngôn ngữ; tiêu đề trang đổi theo ngôn ngữ. Thêm ngôn ngữ mới chỉ cần thêm một file; thiếu câu nào thì hiện tiếng Anh. Test: hai file cùng bộ khóa, không câu nào trống, chữ tiếng Anh không làm tràn nút ở 360 px.
 - [x] 1.13 Dựng lại giao diện web và điện thoại theo `docs/design/` (xem bảng đối chiếu trong `docs/DEM.md`).
 
-Bốn hoạt động mới ở Khám phá (**chờ duyệt**, chưa viết mã). BA: `docs/ba/kham-pha-moi.md`, bản vẽ: `docs/design/kham-pha-moi/`, đặc tả: `docs/specs/1.14.md` đến `1.17.md`:
+Bốn hoạt động mới ở Khám phá (1.16 tạm gác theo chủ dự án). BA: `docs/ba/kham-pha-moi.md`, bản vẽ: `docs/design/kham-pha-moi/`, đặc tả: `docs/specs/1.14.md` đến `1.17.md`:
 
-- [ ] 1.14 Khám phá thêm ô, một lưới không chia nhóm; Một phút bình yên: thở theo hoa, 3 kiểu, khoảng 1 phút.
+- [x] 1.14 Khám phá thêm ô, một lưới không chia nhóm; Một phút bình yên: thở theo hoa, 3 kiểu, khoảng 1 phút.
 - [ ] 1.15 Thương mình: chọn cảm giác, nhận một việc nhỏ, gieo được vào vườn.
-- [ ] 1.16 Đổi góc nhìn: xem một chuyện từ 4 góc; chữ người dùng gõ không lưu, không gửi.
+- [ ] 1.16 Đổi góc nhìn (**tạm gác**): ô đã hiện ở Khám phá với nhãn "Sắp có", chưa bấm được. Khi làm: xem một chuyện từ 4 góc; chữ người dùng gõ không lưu, không gửi.
 - [ ] 1.17 Khỏe trí: Tìm cặp hoa, Theo lối hoa, Bông khác lạ; không điểm, không tính giờ.
 
 Xong khi: `npm test` đạt; nút chính luôn thấy được ở 360×640 mà không cuộn.

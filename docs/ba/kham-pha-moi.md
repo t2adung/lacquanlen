@@ -1,6 +1,6 @@
 # BA: bốn hoạt động mới ở Khám phá
 
-Trạng thái: **chờ chủ dự án duyệt**. Chưa viết mã.
+Trạng thái: làm 1.14, 1.15, 1.17. **1.16 Đổi góc nhìn tạm gác**, ô ở Khám phá ghi "Sắp có".
 Bản vẽ: `docs/design/kham-pha-moi/index.html` (thêm `?lang=en` để xem tiếng Anh), ảnh chụp nằm cùng thư mục. Đặc tả: `docs/specs/1.14.md` đến `1.17.md`. Câu chữ cần duyệt: `docs/specs/1.15-1.16-noi-dung.md`.
 
 ## 1. Mục tiêu
@@ -75,7 +75,7 @@ App không có công cụ thống kê, nên không đo được số lượt dù
 | 2b | "Gửi mình" thành thanh ngang ở cuối, bỏ ô "Điều mới đang đến" khi đủ 8 ô? | Đồng ý |
 | 3 | Duyệt câu chữ trong `1.15-1.16-noi-dung.md`? Có nhờ chuyên gia tâm lý xem không? | Duyệt để làm; nên có người xem trước khi quảng bá rộng |
 | 4 | Tên tiếng Anh: One calm minute, Another angle, Playful mind, Kind to myself? | Đồng ý |
-| 5 | Thứ tự làm: 1.14 → 1.15 → 1.16 → 1.17? | Đồng ý |
+| 5 | Thứ tự làm: 1.14 → 1.15 → 1.17? | **Đã chốt**: 1.16 tạm gác, ô vẫn hiện |
 | 6 | Đổi góc nhìn có dùng AI cho chuyện tự viết không? | Làm 1.16 không AI trước, thêm AI ở mục 1.18 sau khi thử chất lượng (mục 11) |
 
 ## 11. Đổi góc nhìn dùng AI (chờ quyết định, chưa làm)

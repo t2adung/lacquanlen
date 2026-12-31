@@ -2,7 +2,7 @@ import { createApp, watch } from 'vue';
 import '@fontsource/lexend/latin-400.css'; import '@fontsource/lexend/latin-500.css'; import '@fontsource/lexend/latin-600.css';
 import '@fontsource/lexend/vietnamese-400.css'; import '@fontsource/lexend/vietnamese-500.css'; import '@fontsource/lexend/vietnamese-600.css';
 import '@fontsource/dancing-script/latin-700.css'; import '@fontsource/dancing-script/vietnamese-700.css';
-import './style.css'; import './styles/scene.css'; import './styles/pages.css';
+import './style.css'; import './styles/scene.css'; import './styles/pages.css'; import './styles/care.css';
 import App from './App.vue';
 import { i18n, change, firstLang } from './i18n/index.js';
 import { store, ui, route } from './store.js';
