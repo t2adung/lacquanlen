@@ -55,6 +55,13 @@ Lỗi đã thấy khi chạy thử:
 - [x] 1.12 Ngôn ngữ: tách `messages.js` thành `src/i18n/vi.js` và `en.js`, mỗi máy chỉ tải ngôn ngữ đang dùng; ngày và số dùng `Intl`; `?lang=en` trên link mở đúng ngôn ngữ; tiêu đề trang đổi theo ngôn ngữ. Thêm ngôn ngữ mới chỉ cần thêm một file; thiếu câu nào thì hiện tiếng Anh. Test: hai file cùng bộ khóa, không câu nào trống, chữ tiếng Anh không làm tràn nút ở 360 px.
 - [x] 1.13 Dựng lại giao diện web và điện thoại theo `docs/design/` (xem bảng đối chiếu trong `docs/DEM.md`).
 
+Bốn hoạt động mới ở Khám phá (**chờ duyệt**, chưa viết mã). BA: `docs/ba/kham-pha-moi.md`, bản vẽ: `docs/design/kham-pha-moi/`, đặc tả: `docs/specs/1.14.md` đến `1.17.md`:
+
+- [ ] 1.14 Khám phá chia hai nhóm; Một phút bình yên: thở theo hoa, 3 kiểu, khoảng 1 phút.
+- [ ] 1.15 Thương mình: chọn cảm giác, nhận một việc nhỏ, gieo được vào vườn.
+- [ ] 1.16 Đổi góc nhìn: xem một chuyện từ 4 góc; chữ người dùng gõ không lưu, không gửi.
+- [ ] 1.17 Khỏe trí: Tìm cặp hoa, Theo lối hoa, Bông khác lạ; không điểm, không tính giờ.
+
 Xong khi: `npm test` đạt; nút chính luôn thấy được ở 360×640 mà không cuộn.
 
 ## Giai đoạn 2: Đưa lên mạng
@@ -110,3 +117,4 @@ Xong khi: có test chứng minh một tài khoản không đọc hay sửa đư�
 
 1. Bỏ banner ở màn "Thả nỗi lo"? Đề xuất: bỏ, vì người dùng đang viết điều khó chịu.
 2. Android trước hay cả hai? Đề xuất: Android trước.
+3. Bốn hoạt động mới ở Khám phá: 5 câu hỏi ở mục 10 của `docs/ba/kham-pha-moi.md`.
