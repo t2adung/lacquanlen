@@ -95,6 +95,7 @@ function inspect({ view, width, height, need, fixed }) {
   if (width === 820 && ['jar', 'wheel', 'wheel-open', 'wheel-swapped', 'let-go'].includes(view)) for (const el of $$('input,.pri,.sec,.soft', stage).filter(seen)) if (box(el).width > 560.5) out.push(`6 rộng ${px(box(el).width)}px, tối đa 560: ${name(el)}`);
 
   // 7. enough garden to look at
+  for (const m of $$('.mic', stage).filter(seen)) { const b = box(m), i = box(m.parentElement.querySelector('input')); if (b.width > 44.5 || Math.abs(i.right - b.right - 4) > 1.5) out.push(`nút micro lệch khỏi mép phải của ô: rộng ${px(b.width)}px, cách mép ${px(i.right - b.right)}px`); }
   if (view === 'garden' && width === 360) { const c = document.querySelector('.stage .scene canvas'), h = c ? box(c).height : 0; if (h < 270) out.push(`7 cảnh vườn cao ${px(h)}px, cần 270`); }
   if (view.startsWith('wheel')) { const h = box(document.querySelector('.wheel')).height; if (h < 200) out.push(`7 vòng quay cao ${px(h)}px, cần 200`); }
   return out;
@@ -236,7 +237,7 @@ if (mates.some(wanted)) {
     const folder = mkdtempSync(join(tmpdir(), 'lacquan-ban-')), back = Number(PORT) + 2; Object.assign(process.env, { VITE_SUPABASE_URL: `http://127.0.0.1:${back}`, VITE_SUPABASE_KEY: 'khoa' });
     await build({ logLevel: 'error', build: { outDir: folder, emptyOutDir: true } });
     const pg = await startCluster(), site = await preview({ build: { outDir: folder }, preview: { port: Number(PORT) + 1 } });
-    try { for (const job of each(['friends-on'])) { const db = await pg.database(), fake = await fakeServer(db, back); await meet(db, fake, site.resolvedUrls.local[0], job); await fake.stop(); } } finally { await site.close(); await pg.stop(); rmSync(folder, { recursive: true, force: true }); }
+    try { for (const job of each(['friends-on']).filter((j) => !process.env.ONLY_LANG || j.lang === process.env.ONLY_LANG)) /* two languages can run side by side */ { const db = await pg.database(), fake = await fakeServer(db, back); await meet(db, fake, site.resolvedUrls.local[0], job); await fake.stop(); } } finally { await site.close(); await pg.stop(); rmSync(folder, { recursive: true, force: true }); }
   }
 }
 await browser.close(); await server.close();

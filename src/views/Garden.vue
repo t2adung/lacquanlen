@@ -43,7 +43,7 @@ onUnmounted(stop);
   <div class="garden">
     <div class="view"><GardenScene look="garden" :over="[panel, looks]" />
       <div v-if="!ui.calm" class="frame">
-        <div class="total"><h1>{{ $t('flowersN', { n: $n(store.bed.length) }, store.bed.length) }}</h1><p>{{ $t('yourGarden') }}</p></div>
+        <div class="total"><h1>{{ $t('flowersN', { n: $n(store.bed.length) }, store.bed.length) }}</h1><p>{{ store.name ? $t('gardenOf', { x: store.name }) : $t('yourGarden') }}</p></div>
         <div ref="looks" class="looks"><button type="button" @click="rest">{{ $t('rest') }}</button><button type="button" @click="go('gaze')">{{ $t('gaze') }}</button></div>
         <button class="pill" :aria-label="$t('seedsN', { n: $n(store.wallet.seeds) }, store.wallet.seeds)" @click="go('seeds')"><Seed />{{ $t('seedsShort', { n: $n(store.wallet.seeds) }, store.wallet.seeds) }}</button>
       </div>

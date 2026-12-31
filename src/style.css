@@ -28,7 +28,7 @@ input,select,textarea{width:100%;min-height:52px;border:1px solid var(--edge);bo
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{height:34px;border:1px solid var(--line);border-radius:17px;padding:0 11px;font-size:13px;color:var(--mut);white-space:nowrap}.chips button:hover{background:var(--sage)}
 
 /* the microphone inside a box */
-.speak{position:relative;flex:1;width:100%}.speak:has(.mic) input{padding-right:50px}.speak .mic{padding:0;border-radius:22px;width:44px;min-width:0}.mic{position:absolute;right:4px;top:4px;width:44px;height:44px;border-radius:22px;display:grid;place-items:center;color:var(--pri)}.mic:hover{background:var(--sage)}.mic.on{background:var(--pri);color:#fff;animation:hear 1.2s ease-in-out infinite}
+.speak{position:relative;flex:1;width:100%}.speak:has(.mic) input{padding-right:50px}.field .speak .mic{padding:0;border-radius:22px;width:44px;min-width:0}.mic{position:absolute;right:4px;top:4px;width:44px;height:44px;border-radius:22px;display:grid;place-items:center;color:var(--pri)}.mic:hover{background:var(--sage)}.mic.on{background:var(--pri);color:#fff;animation:hear 1.2s ease-in-out infinite}
 
 /* one tap to show a person is here */
 .picks{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}.picks button{aspect-ratio:1;border-radius:24px;background:var(--sage);display:grid;place-items:center}.picks button:hover{background:#dfebdf}.picks img{width:68%;height:68%;object-fit:contain;animation:bob 2.4s ease-in-out infinite}.picks button:nth-child(2) img{animation-delay:-.8s}.picks button:nth-child(3) img{animation-delay:-1.6s}.picks .no{animation:shake .5s ease}
@@ -58,14 +58,14 @@ nav button{display:flex;flex-direction:column;align-items:center;justify-content
 @media(max-height:480px) and (max-width:959px){.ad{display:none}nav div{height:48px}nav button{flex-direction:row;gap:4px}nav span{width:44px}.toast,.ad~.toast{bottom:64px}}
 
 /* motion */
-.logo *{transform-box:fill-box}.letter{fill:var(--pri);transform-origin:50% 100%;animation:letter .6s ease-out backwards}.grow{transform-origin:50% 50%;animation:grow .7s ease-out backwards}.spin{transform-origin:50% 50%;animation:spin 5s ease-in-out 2.5s infinite}.leaf{fill:#7fa873;animation:sprout .7s ease-out backwards}.leaf.l{transform-origin:100% 0}.leaf.r{transform-origin:0 0}.leaf.b{transform-origin:0 100%}.fall{transform-origin:50% 100%;animation:fall .7s ease-out backwards}.hop{transform-origin:50% 100%;animation:hop 5s ease-in-out 3s infinite}.turn{transform-origin:50% 50%;animation:turn 30s ease-in-out infinite}.pop{animation:pop .7s ease-out}
+.logo *{transform-box:fill-box}.letter{fill:var(--pri);transform-origin:50% 100%;animation:letter .6s ease-out backwards}.grow{transform-origin:50% 50%;animation:grow .7s ease-out backwards}.spin{transform-origin:50% 50%;animation:spin 5s ease-in-out 2.5s infinite}.leaf{fill:#7fa873;animation:sprout .7s ease-out backwards}.leaf.l{transform-origin:100% 0}.leaf.r{transform-origin:0 0}.leaf.b{transform-origin:0 100%}.fall{transform-origin:50% 100%;animation:fall .7s ease-out backwards}.hop{transform-origin:50% 100%;animation:hop 5s ease-in-out 3s infinite}.whirl{transform-origin:50% 50%;animation:whirl 30s ease-in-out infinite}.pop{animation:pop .7s ease-out}
 @keyframes letter{from{transform:translateY(46px) scale(.6);opacity:0}60%{transform:translateY(-9px) scale(1.04);opacity:1}80%{transform:translateY(3px)}}
 @keyframes grow{from{transform:scale(0) rotate(-200deg)}70%{transform:scale(1.25) rotate(14deg)}}
 @keyframes sprout{from{transform:scale(0)}70%{transform:scale(1.15)}}
 @keyframes fall{from{transform:translateY(-90px);opacity:0}55%{transform:translateY(0) scale(1.12,.88);opacity:1}75%{transform:translateY(-14px)}}
 @keyframes spin{50%{transform:rotate(38deg) scale(1.08)}}
 @keyframes hop{0%,82%,100%{transform:none}88%{transform:translateY(-9px) rotate(5deg)}94%{transform:scale(1.05,.95)}}
-@keyframes turn{0%{transform:none}5%,100%{transform:rotate(360deg)}}
+@keyframes whirl{0%{transform:none}5%,100%{transform:rotate(360deg)}}
 @keyframes write{from{clip-path:inset(-20% 100% -30% 0)}to{clip-path:inset(-20% -5% -30% 0)}}
 @keyframes rise{from{transform:translateY(24px);opacity:0}}
 @keyframes pop{from{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}}

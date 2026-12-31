@@ -13,7 +13,7 @@ const late = (d) => ({ animationDelay: `${(end.value + d).toFixed(2)}s` });
     <g v-for="(b, i) in L.blooms" :key="`b${i}`" class="grow" :style="late(i * 0.12)"><g class="spin"><Bloom v-bind="b" /></g></g>
     <path v-for="(f, i) in L.leaves" :key="f.side" class="leaf" :class="f.side" :style="late(0.1 + i * 0.1)" :d="f.d" />
     <g :transform="`translate(${L.mark.at.join(' ')}) scale(${L.mark.size})`">
-      <g class="turn" :style="late(2)"><g class="fall" :style="late(0)"><g class="hop">
+      <g class="whirl" :style="late(2)"><g class="fall" :style="late(0)"><g class="hop">
         <path :fill="INK" :d="L.mark.stem" />
         <path class="leaf b" :style="late(0.5)" :d="L.mark.leaf" />
       </g></g>
