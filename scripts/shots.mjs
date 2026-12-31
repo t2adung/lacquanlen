@@ -15,16 +15,16 @@ const messages = { vi: vi.messages, en: en.messages };
 const { PORT = 4179, DIST = 'dist', OUT = 'anh-chup' } = process.env;
 const chrome = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/opt/pw-browsers/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((p) => p && existsSync(p));
 const sizes = [[360, 640], [390, 844], [820, 1180], [1440, 900]];
-const views = ['home', 'explore', 'garden', 'gaze', 'flowers', 'jar', 'let-go', 'wheel', 'breathe', 'self-care', 'seeds', 'friends', 'me', 'alerts', 'nickname', 'rules', 'backup', 'privacy', 'contact'];
-const passes = ['first', 'first-privacy', 'first-contact', 'calm', 'share', 'share-save', 'share-empty', 'out', 'wheel-open', 'wheel-swapped', 'wheel-how', 'jar-check', 'breathe-run', 'breathe-body', 'breathe-held', 'breathe-done', 'self-care-do', 'self-care-done', 'past']; // no data yet; the two pages open to people who have not signed up; resting for 40 seconds; a browser that can send pictures, one that cannot, a garden with no flowers; no seeds left, seen after a press on the wheel; the longest challenge open, before and after the free swap; how to do a challenge; the one-tap question; breathing, one part of the body, paused, finished; the longest small thing for oneself, and the thanks after it; a garden of 1,000 flowers put away
+const views = ['home', 'explore', 'garden', 'gaze', 'flowers', 'jar', 'let-go', 'wheel', 'breathe', 'mind', 'self-care', 'seeds', 'friends', 'me', 'alerts', 'nickname', 'rules', 'backup', 'privacy', 'contact'];
+const passes = ['first', 'first-privacy', 'first-contact', 'calm', 'share', 'share-save', 'share-empty', 'out', 'wheel-open', 'wheel-swapped', 'wheel-how', 'jar-check', 'breathe-run', 'breathe-body', 'breathe-held', 'breathe-done', 'self-care-do', 'self-care-done', 'mind-pairs', 'mind-path', 'mind-odd', 'mind-done', 'past']; // no data yet; the two pages open to people who have not signed up; resting for 40 seconds; a browser that can send pictures, one that cannot, a garden with no flowers; no seeds left, seen after a press on the wheel; the longest challenge open, before and after the free swap; how to do a challenge; the one-tap question; breathing, one part of the body, paused, finished; the longest small thing for oneself, and the thanks after it; the three games, played with the keyboard, and the end of one; a garden of 1,000 flowers put away
 // Friends switched on: a second build that talks to tests/db/fakeServer.js, with the real SQL on a throwaway PostgreSQL. One visitor goes through all of them, in this order.
 const mates = ['friends-start', 'friends-taken', 'friends-on', 'friends-menu', 'friends-asked', 'visit', 'nickname-on', 'privacy-on', 'me-wiping', 'first-on'];
 // The main button of each screen, marked data-main, and the text it carries.
-const main = { home: 'enterGarden', backup: 'backupGo', garden: 'plant', flowers: 'plantThis', jar: 'drop', 'let-go': 'blow', wheel: 'spin', breathe: 'breatheGo', 'breathe-run': 'stop', 'breathe-body': 'stop', 'breathe-done': 'breathMore', 'self-care-do': 'careDid', 'self-care-done': 'careGo', 'wheel-open': 'spin', 'wheel-swapped': 'spin', first: 'begin', nickname: 'save', share: 'shareGo', 'share-save': 'savePic', 'share-empty': 'giftGo', 'friends-start': 'turnOn', 'friends-taken': 'turnOn', visit: 'visitGive', 'nickname-on': 'save', 'first-on': 'begin' };
+const main = { home: 'enterGarden', backup: 'backupGo', garden: 'plant', flowers: 'plantThis', jar: 'drop', 'let-go': 'blow', wheel: 'spin', breathe: 'breatheGo', 'breathe-run': 'stop', 'breathe-body': 'stop', 'breathe-done': 'breathMore', 'self-care-do': 'careDid', 'self-care-done': 'careGo', 'mind-done': 'playAgain', 'wheel-open': 'spin', 'wheel-swapped': 'spin', first: 'begin', nickname: 'save', share: 'shareGo', 'share-save': 'savePic', 'share-empty': 'giftGo', 'friends-start': 'turnOn', 'friends-taken': 'turnOn', visit: 'visitGive', 'nickname-on': 'save', 'first-on': 'begin' };
 // Words each screen must show, and words it must not.
-const says = { explore: ['angle', 'soon', 'breathe', 'care'], 'self-care': ['careSafe', 'careHelp'], 'self-care-do': ['careOther'], 'self-care-done': ['careThanks', 'carePlant', 'toExplore'], 'breathe-body': ['breathLoose'], 'breathe-held': ['breathHeld', 'breathOn', 'stop'], 'breathe-done': ['breathDone', 'toExplore'], me: ['Mây Nhỏ', '@maynho'], friends: ['Mây Nhỏ', '@maynho', 'nickLocal'], first: ['showName', 'nickname', 'startNote', 'privacy'], privacy: ['privacy'], contact: ['contact', 'contactText', 'contactBug', 'contactNote'], 'first-privacy': ['privacy'], 'first-contact': ['contact', 'contactText'], nickname: ['nickLocal'], share: ['showNick', 'savePic', 'shareSafe'], 'share-save': ['shareNo', 'shareSafe'], 'share-empty': ['gazeEmpty'], out: ['outTitle', 'outText', 'outJar', 'tomorrow'], 'wheel-how': ['gotIt'], 'jar-check': ['humanWhy'], 'wheel-open': ['swap', 'challenge', 'didIt', 'howTo'], 'wheel-swapped': ['challenge', 'didIt'], 'friends-start': ['turnOnText', 'bothAgree'], 'friends-taken': ['taken'], 'friends-on': ['seenAs', 'letVisit', 'addBy', 'accept', 'decline', 'giveOne', 'visitGo', 'gardenShut', 'given'], 'friends-menu': ['blockHint', 'block', 'report'], 'friends-asked': ['blockHint', 'block', 'report', 'given'], 'first-on': ['startOn'], visit: ['visitSafe', 'visitAsk'], 'nickname-on': ['nickKeep'], 'privacy-on': ['Supabase'] };
+const says = { explore: ['angle', 'soon', 'breathe', 'mind', 'care'], mind: ['game_pairs', 'game_path', 'game_odd', 'mindSafe'], 'mind-pairs': ['newGame'], 'mind-path': ['pathShow', 'pathHint'], 'mind-done': ['mindDone', 'otherGame'], 'self-care': ['careSafe', 'careHelp'], 'self-care-do': ['careOther'], 'self-care-done': ['careThanks', 'carePlant', 'toExplore'], 'breathe-body': ['breathLoose'], 'breathe-held': ['breathHeld', 'breathOn', 'stop'], 'breathe-done': ['breathDone', 'toExplore'], me: ['Mây Nhỏ', '@maynho'], friends: ['Mây Nhỏ', '@maynho', 'nickLocal'], first: ['showName', 'nickname', 'startNote', 'privacy'], privacy: ['privacy'], contact: ['contact', 'contactText', 'contactBug', 'contactNote'], 'first-privacy': ['privacy'], 'first-contact': ['contact', 'contactText'], nickname: ['nickLocal'], share: ['showNick', 'savePic', 'shareSafe'], 'share-save': ['shareNo', 'shareSafe'], 'share-empty': ['gazeEmpty'], out: ['outTitle', 'outText', 'outJar', 'tomorrow'], 'wheel-how': ['gotIt'], 'jar-check': ['humanWhy'], 'wheel-open': ['swap', 'challenge', 'didIt', 'howTo'], 'wheel-swapped': ['challenge', 'didIt'], 'friends-start': ['turnOnText', 'bothAgree'], 'friends-taken': ['taken'], 'friends-on': ['seenAs', 'letVisit', 'addBy', 'accept', 'decline', 'giveOne', 'visitGo', 'gardenShut', 'given'], 'friends-menu': ['blockHint', 'block', 'report'], 'friends-asked': ['blockHint', 'block', 'report', 'given'], 'first-on': ['startOn'], visit: ['visitSafe', 'visitAsk'], 'nickname-on': ['nickKeep'], 'privacy-on': ['Supabase'] };
 const never = { seeds: ['earnAd'], out: ['outAd'], me: ['#1234'], friends: ['#1234'], 'share-save': ['shareGo'], 'share-empty': ['showNick', 'shareGo', 'savePic'], wheel: ['swap', 'didIt'], 'wheel-swapped': ['swap'] };
-const still = ['self-care', 'self-care-do', 'self-care-done', 'breathe', 'breathe-run', 'breathe-body', 'breathe-held', 'breathe-done', 'home', 'garden', 'jar', 'let-go', 'wheel', 'wheel-open', 'wheel-swapped']; // never scroll at 360×640
+const still = ['mind', 'mind-pairs', 'mind-path', 'mind-odd', 'mind-done', 'self-care', 'self-care-do', 'self-care-done', 'breathe', 'breathe-run', 'breathe-body', 'breathe-held', 'breathe-done', 'home', 'garden', 'jar', 'let-go', 'wheel', 'wheel-open', 'wheel-swapped']; // never scroll at 360×640
 const only = process.argv.slice(2), odd = only.filter((v) => ![...views, ...passes, ...mates].includes(v));
 if (odd.length) { console.log(`Không có màn: ${odd.join(', ')}. Chọn trong: ${[...views, ...passes, ...mates].join(', ')}`); process.exit(1); }
 const { challenges, care } = JSON.parse(readFileSync(new URL('../server/config.json', import.meta.url)));
@@ -144,6 +144,39 @@ async function kind(page, v, lang, say, at) {
   if (await saved() !== was) say(`${at}: có ghi xuống máy`);
 }
 
+// The three games, played to the end with the keyboard alone. The clock of the page is moved by hand.
+async function games(page, v, t, say, at) {
+  const label = () => page.evaluate(() => document.activeElement.getAttribute('aria-label') || document.activeElement.textContent.trim()), key = (k) => page.keyboard.press(k), saved = () => page.evaluate(() => JSON.stringify(localStorage)), was = await saved();
+  const labels = () => page.locator('.grid button').evaluateAll((a) => a.map((b) => b.getAttribute('aria-label'))), tail = (x) => x.slice(x.indexOf(',') + 2);
+  const to = async (i) => { for (let n = 0; n < 40 && await page.evaluate((k) => document.activeElement !== document.querySelectorAll('.grid button')[k], i); n += 1) { const now = await page.evaluate(() => [...document.querySelectorAll('.grid button')].indexOf(document.activeElement)); await key(now > i ? 'Shift+Tab' : 'Tab'); } };
+  const hit = async (i) => { await to(i); await key('Enter'); };
+  const open = async (name) => { await page.locator('.opt', { hasText: t[`game_${name}`] }).focus(); await key('Enter'); await page.waitForSelector('.grid'); await page.clock.runFor(50); if (!await page.evaluate(() => document.activeElement.matches('.grid button'))) say(`${at}: mở trò mà bàn phím ở "${await label()}"`); };
+  await page.clock.install();
+  if (v === 'mind-pairs' || v === 'mind-done') {
+    await open('pairs'); const by = new Map(), done = new Set();
+    for (let i = 0; i < 12; i += 1) { if (done.has(i)) continue; await hit(i); const x = tail((await labels())[i]), mate = by.get(x); if (mate !== undefined && !done.has(mate) && (await page.locator('.tcard.up:not(.ok)').count()) === 1) { await hit(mate); done.add(i); done.add(mate); } else by.set(x, i); if ((await page.locator('.tcard.up:not(.ok)').count()) === 2) { await page.clock.runFor(950); } }
+    if (v === 'mind-pairs') return;
+    for (const [x, a] of by) { if (done.has(a)) continue; for (let b = 0; b < 12 && !done.has(a); b += 1) { if (b === a || done.has(b)) continue; if (!await page.locator('.tcard').nth(a).evaluate((e) => e.classList.contains('up'))) await hit(a); await hit(b); if (tail((await labels())[b]).startsWith(x)) { done.add(a); done.add(b); } else await page.clock.runFor(950); } }
+    await page.clock.runFor(1000);
+  }
+  if (v === 'mind-path') {
+    await open('path'); const lit = () => page.evaluate(() => [...document.querySelectorAll('.sq')].findIndex((b) => b.classList.contains('lit'))), line = () => page.locator('.want').innerText(); let len = 3, slip = true, shot = [];
+    while (len <= 8) {
+      const seq = []; let last = -1; for (let n = 0; n < 200 && await line() !== t.pathTap.replace('{n}', len); n += 1) { await page.clock.runFor(100); const now = await lit(); if (await line() === t.pathWatch.replace('{n}', len) && now >= 0 && last < 0) seq.push(now); last = now; }
+      if (seq.length !== len) { say(`${at}: chuỗi dài ${seq.length}, cần ${len}`); return; }
+      if (shot.length && !seq.join().startsWith(shot.join())) say(`${at}: chuỗi đã đổi`); shot = seq;
+      if (slip) { slip = false; await hit((seq[0] + 1) % 4); if (await line() !== t.pathWrong) say(`${at}: chạm sai không có lời nhắc`); await page.clock.runFor(400); continue; }
+      for (const i of seq) await hit(i); len += 1; await page.clock.runFor(400);
+    }
+    await page.clock.runFor(1000); if (await label() !== t.mindDone) say(`${at}: chơi hết mà chưa xong`); await page.getByRole('button', { name: t.playAgain, exact: true }).focus(); await key('Enter'); await page.clock.runFor(1500);
+  }
+  if (v === 'mind-odd') {
+    await open('odd');
+    for (let r = 1; r <= 5; r += 1) { const all = (await labels()).map(tail), at_ = all.findIndex((x) => all.indexOf(x) === all.lastIndexOf(x)); await hit(at_ ? 0 : 1); if (await page.locator('.want').innerText() !== t.oddWrong) say(`${at}: chạm sai không có lời nhắc`); if (r === 5) return; await hit(at_); await page.clock.runFor(950); }
+  }
+  if (await saved() !== was) say(`${at}: có ghi xuống máy`);
+}
+
 async function shoot({ lang, size: [width, height], list }) {
   const page = await browser.newPage({ viewport: { width, height }, locale: lang });
   const turn = list[0].startsWith('wheel-') ? { id: longest(lang).id, out: list[0] === 'wheel-swapped' ? challenges.find((c) => c !== longest(lang)).id : '', done: false } : undefined;
@@ -166,14 +199,14 @@ async function shoot({ lang, size: [width, height], list }) {
     }
     for (const v of list) {
       at = `${lang} ${width}×${height} ${v}`;
-      if (!v.startsWith('first')) await page.evaluate((h) => { location.hash = h; }, { calm: 'garden', past: 'flowers', 'share-save': 'share', 'share-empty': 'share', out: 'wheel', 'wheel-open': 'wheel', 'wheel-swapped': 'wheel', 'wheel-how': 'wheel', 'jar-check': 'jar' }[v] || v.replace(/^(breathe|self-care)-.*/, '$1'));
+      if (!v.startsWith('first')) await page.evaluate((h) => { location.hash = h; }, { calm: 'garden', past: 'flowers', 'share-save': 'share', 'share-empty': 'share', out: 'wheel', 'wheel-open': 'wheel', 'wheel-swapped': 'wheel', 'wheel-how': 'wheel', 'jar-check': 'jar' }[v] || v.replace(/^(breathe|self-care|mind)-.*/, '$1'));
       await page.waitForTimeout(350);
       await page.evaluate(() => document.fonts.ready);
       // A canvas means a 3D scene: wait until it is built, then give it time to draw.
       const built = await page.waitForFunction(() => { const c = document.querySelector('.stage .scene canvas'); return !c || (c.__garden && c.classList.contains('on')); }, null, { timeout: 60000 }).catch(() => null);
       if (!built) say(`${at}: cảnh 3D không dựng được`);
       // The right screen, not Home after a wrong address, and a scene where there must be one.
-      const want = { first: 'nickname', 'first-privacy': 'privacy', 'first-contact': 'contact', calm: 'garden', past: 'flowers', 'share-save': 'share', 'share-empty': 'share', out: 'wheel', 'wheel-open': 'wheel', 'wheel-swapped': 'wheel', 'wheel-how': 'wheel', 'jar-check': 'jar' }[v] || v.replace(/^(breathe|self-care)-.*/, '$1');
+      const want = { first: 'nickname', 'first-privacy': 'privacy', 'first-contact': 'contact', calm: 'garden', past: 'flowers', 'share-save': 'share', 'share-empty': 'share', out: 'wheel', 'wheel-open': 'wheel', 'wheel-swapped': 'wheel', 'wheel-how': 'wheel', 'jar-check': 'jar' }[v] || v.replace(/^(breathe|self-care|mind)-.*/, '$1');
       if (!await page.locator(`.app.v-${want}`).count()) say(`${at}: không tới được màn ${want}`);
       if (['garden', 'gaze'].includes(want) && !await page.locator('.stage .scene canvas').count()) say(`${at}: không có cảnh 3D`);
       if (main[v] && !messages[lang][main[v]]) say(`${at}: thiếu chữ của nút chính "${main[v]}"`);
@@ -187,6 +220,7 @@ async function shoot({ lang, size: [width, height], list }) {
       if (v === 'wheel-how') await page.getByRole('button', { name: messages[lang].howTo, exact: true }).click();
       if (v.startsWith('breathe-')) await breathe(page, v, messages[lang], say, at);
       if (v.startsWith('self-care-')) await kind(page, v, lang, say, at);
+      if (v.startsWith('mind-')) await games(page, v, messages[lang], say, at);
       if (v === 'jar-check') { await page.fill('#vui', 'Trà'); await page.locator('[data-main]').click(); }
       const text = await page.locator(['out', 'jar-check'].includes(v) ? '.sheet' : '.stage').innerText();
       for (const k of says[v] || []) if (!text.includes(messages[lang][k] || k)) say(`${at}: thiếu chữ "${messages[lang][k] || k}"`);
@@ -215,7 +249,7 @@ const run = async (jobs, n) => { await Promise.all(Array.from({ length: n }, asy
 const each = (list) => (list.length ? ['vi', 'en'].flatMap((lang) => sizes.map((size) => ({ lang, size, list }))) : []);
 // Four visitors at a time: the 3D garden is drawn by the CPU here, so more would only slow each other down. The garden of 1,000 comes last, two at a time.
 await run([...each(views.filter(wanted)), ...['first', 'first-privacy', 'first-contact'].filter(wanted).flatMap((v) => each([v])), ...each(['calm'].filter(wanted))], 4);
-for (const v of ['share', 'share-save', 'share-empty', 'out', 'wheel-open', 'wheel-swapped', 'wheel-how', 'jar-check', 'breathe-run', 'breathe-body', 'breathe-held', 'breathe-done', 'self-care-do', 'self-care-done'].filter(wanted)) await run(each([v]), 2);
+for (const v of ['share', 'share-save', 'share-empty', 'out', 'wheel-open', 'wheel-swapped', 'wheel-how', 'jar-check', 'breathe-run', 'breathe-body', 'breathe-held', 'breathe-done', 'self-care-do', 'self-care-done', 'mind-pairs', 'mind-path', 'mind-odd', 'mind-done'].filter(wanted)) await run(each([v]), 2);
 await run(each(['past'].filter(wanted)), 2);
 
 async function meet(db, back, page0, { lang, size: [width, height] }) {

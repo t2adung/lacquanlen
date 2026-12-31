@@ -16,7 +16,7 @@ Kế hoạch: `PLAN.md`. Quy trình: `docs/WORKFLOW.md`. Làm một mục mỗi 
 - `docs/design/`: thiết kế đã duyệt. Mở file `.dc.html` để đọc kích thước, màu, chữ, hành vi; `docs/design/anh/` là ảnh chụp. `docs/DEM.md`: cách chạy khi chủ dự án vắng mặt
 
 ## Tên gọi
-Tên hiện trên màn hình: Gieo điều tốt (`garden`), Gom niềm vui (`jar`), Nhẹ lòng (`let-go`), Chút bất ngờ (`wheel`), Gửi mình (lời nhắn), Một phút bình yên (`breathe`), Thương mình (`self-care`), Đổi góc nhìn (chưa có màn, ô ghi "Sắp có"). Mã giữ tên cũ. Mọi hoạt động diễn ra trong khu vườn riêng của mỗi người: nút, tiêu đề gọi "vườn của bạn" hoặc "Vườn của {tên}". `docs/design/` còn ghi tên cũ; theo tên ở đây.
+Tên hiện trên màn hình: Gieo điều tốt (`garden`), Gom niềm vui (`jar`), Nhẹ lòng (`let-go`), Chút bất ngờ (`wheel`), Gửi mình (lời nhắn), Một phút bình yên (`breathe`), Khỏe trí (`mind`), Thương mình (`self-care`), Đổi góc nhìn (chưa có màn, ô ghi "Sắp có"). Mã giữ tên cũ. Mọi hoạt động diễn ra trong khu vườn riêng của mỗi người: nút, tiêu đề gọi "vườn của bạn" hoặc "Vườn của {tên}". `docs/design/` còn ghi tên cũ; theo tên ở đây.
 
 ## Quy tắc
 - Mọi câu chữ mới phải có đủ vi và en trong `src/i18n/`, không viết thẳng trong file `.vue`.

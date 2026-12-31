@@ -30,3 +30,4 @@ export const notes = () => config.value.quotes.map((q) => [inLang(q), (lang.valu
 export const tasks = () => config.value.challenges.map((c) => ({ id: c.id, words: inLang(c), how: c.how ? inLang(c.how) : [] }));
 // A copy from before this list existed, or with a broken one, uses the list inside the app.
 export const cares = (feel) => (careOk(config.value.care) ? config.value.care : bundled.care).filter((c) => c.feel === feel).map((c) => ({ id: c.id, words: inLang(c) }));
+export const flowerName = (id) => inLang(config.value.flowers.find((f) => f.id === id) || bundled.flowers.find((f) => f.id === id) || { en: id });

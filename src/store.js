@@ -75,7 +75,7 @@ export async function setLang(code) {
   if (done) { store.lang = code; picked = true; dropParam(); } else if (done === false) toast(i18n.global.t('langFail'));
 }
 
-const views = ['home', 'explore', 'garden', 'gaze', 'flowers', 'jar', 'let-go', 'wheel', 'breathe', 'self-care', 'seeds', 'friends', 'me', 'alerts', 'share', 'nickname', 'rules', 'backup', 'privacy', 'contact', 'visit'];
+const views = ['home', 'explore', 'garden', 'gaze', 'flowers', 'jar', 'let-go', 'wheel', 'breathe', 'mind', 'self-care', 'seeds', 'friends', 'me', 'alerts', 'share', 'nickname', 'rules', 'backup', 'privacy', 'contact', 'visit'];
 export function go(view) { if (location.hash.slice(1) !== view) location.hash = view; else route(); }
 export function route() {
   if (picked) dropParam(); // the Back button may bring an older address
