@@ -10,6 +10,7 @@ export default {
     breathe: 'One calm minute', breatheSub: 'Breathe slowly, unwind', angle: 'Another angle', angleSub: 'Same story, new view', toExplore: 'Back to Explore',
     breatheAsk: 'How would you like to rest?', breath_easy: 'Easy breathing', breath_easySub: 'In for 4 seconds, out for 6', breath_box: 'Box breathing', breath_boxSub: 'In, hold, out, rest, 4 seconds each', breath_body: 'Unwind bit by bit', breath_bodySub: 'From forehead to feet, no counting',
     breatheSafe: 'Keep it gentle. If you feel dizzy or uneasy, stop and breathe as usual.', breatheGo: 'Start 1 minute', breathHold: 'Hold', breathRest: 'Rest', breathLoose: 'Relax', breathRound: 'Breath {n} of {max}', breathPart: 'Part {n} of {max}', breathHeld: 'Paused', breathOn: 'Continue', breathDone: 'All done', breathStay: 'Sit a little longer if you like.', breathMore: 'One more minute',
+    care: 'Kind to myself', careSub: 'One small thing for you', careAsk: 'How are you right now?', careSafe: 'Your choice is not saved.', careHelp: 'Feeling overwhelmed? Look here', careOther: 'Another idea', careDid: 'I did it', careThanks: 'Thank you for looking after yourself', carePlant: 'This counts as something good. Shall we plant it in your garden?', careGo: 'Plant it',
     seedsN: '{n} seed | {n} seeds', seedsShort: '{n} seed | {n} seeds',
     gardenWait: 'That’s {max} blooms this hour. Back in {n} min', jarRest: 'That’s {max} notes this hour. Add more in {n} min',
     gardenAsk: 'What good thing did you just do?', gardenPh: 'Called my mom', plant: 'Bloom', plantCost: 'Bloom, uses {n} seed | Bloom, uses {n} seeds', ideas: 'Ideas', rest: 'Rest 40 seconds', gardenEmpty: 'Type one, or pick an idea below', bloomed: 'In bloom: {x}', sceneLabel: '3D flower garden. Drag or use the arrow keys to look around', inhale: 'Breathe in', exhale: 'Breathe out', left: '{n} second left | {n} seconds left', stop: 'Stop',
@@ -46,6 +47,7 @@ export default {
   lists: {
     ideas: ['Drank water', 'Stretched', 'Hugged someone', 'Smiled', 'Praised someone', 'Got some sun'],
     bodyParts: ['Forehead and jaw', 'Shoulders', 'Arms and hands', 'Belly', 'Thighs', 'Feet'],
+    feels: [['Tired body', 'When your body is tired'], ['Busy mind', 'When your mind is busy'], ['Feeling alone', 'When you feel alone'], ['Hard on myself', 'When you are hard on yourself'], ['Low on energy', 'When you are low on energy'], ['Doing fine', 'When you are doing fine']],
     names: ['Little Cloud', 'Sleepy Fern', 'Brown Squirrel', 'Peach Tea', 'Early Sun', 'Green Leaf', 'Chestnut', 'Soft Breeze'],
     yays: ['Wonderful!', 'Hooray!', 'That’s lovely!', 'Worth celebrating!'],
     comforts: ['That really isn’t easy.', 'It’s normal to feel weighed down.', 'You’ve been trying hard.', 'You don’t have to be okay right away.', 'Sending you a hug.'],

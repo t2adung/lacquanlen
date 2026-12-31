@@ -2,9 +2,9 @@
 import { store, go, openNote } from '../store.js';
 import Icon from '../components/Icon.vue'; import LogoMark from '../components/LogoMark.vue'; import TopBar from '../components/TopBar.vue';
 import gar from '../assets/garden-phone.webp'; import jar from '../assets/jar-tile.webp'; import bub from '../assets/bubbles-tile.webp'; import whe from '../assets/wheel-tile.webp'; import star from '../assets/star0.webp';
-import bre from '../assets/breathe-tile.svg'; import ang from '../assets/angle-tile.svg';
+import bre from '../assets/breathe-tile.svg'; import ang from '../assets/angle-tile.svg'; import car from '../assets/care-tile.svg';
 // One grid, no groups. No screen name yet: shown as coming soon, and cannot be pressed.
-const cards = [['garden', gar, 'garden', 'gardenSub', 'sage photo'], ['jar', jar, 'jar', 'jarSub', 'sand'], ['let-go', bub, 'letgo', 'letgoSub', 'sky'], ['wheel', whe, 'wheel', 'wheelSub', 'lilac'], ['breathe', bre, 'breathe', 'breatheSub', 'mint'], ['', ang, 'angle', 'angleSub', 'butter']];
+const cards = [['garden', gar, 'garden', 'gardenSub', 'sage photo'], ['jar', jar, 'jar', 'jarSub', 'sand'], ['let-go', bub, 'letgo', 'letgoSub', 'sky'], ['wheel', whe, 'wheel', 'wheelSub', 'lilac'], ['breathe', bre, 'breathe', 'breatheSub', 'mint'], ['', ang, 'angle', 'angleSub', 'butter'], ['self-care', car, 'care', 'careSub', 'rose']];
 </script>
 <template>
   <div class="page"><TopBar seeds><template #title><LogoMark class="tiny" /></template></TopBar>

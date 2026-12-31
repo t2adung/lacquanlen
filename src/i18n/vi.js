@@ -9,6 +9,7 @@ export default {
     breathe: 'Một phút bình yên', breatheSub: 'Thở chậm, thả lỏng người', angle: 'Đổi góc nhìn', angleSub: 'Vẫn chuyện đó, nhìn khác đi', toExplore: 'Về Khám phá',
     breatheAsk: 'Bạn muốn nghỉ kiểu nào?', breath_easy: 'Thở êm', breath_easySub: 'Hít 4 giây, thở ra 6 giây', breath_box: 'Thở bốn nhịp', breath_boxSub: 'Hít, giữ, thở, nghỉ, mỗi nhịp 4 giây', breath_body: 'Thả lỏng từng phần', breath_bodySub: 'Từ trán xuống bàn chân, không cần đếm',
     breatheSafe: 'Thở nhẹ thôi. Thấy chóng mặt hay khó chịu thì dừng lại và thở bình thường.', breatheGo: 'Bắt đầu 1 phút', breathHold: 'Giữ hơi', breathRest: 'Nghỉ', breathLoose: 'Thả lỏng', breathRound: 'Nhịp {n} trên {max}', breathPart: 'Phần {n} trên {max}', breathHeld: 'Đang tạm dừng', breathOn: 'Tiếp tục', breathDone: 'Xong một phút', breathStay: 'Ngồi yên thêm chút cũng được.', breathMore: 'Thêm một phút',
+    care: 'Thương mình', careSub: 'Một việc nhỏ cho chính bạn', careAsk: 'Lúc này bạn thấy thế nào?', careSafe: 'Lựa chọn này không được lưu.', careHelp: 'Đang thấy quá sức? Xem ở đây', careOther: 'Việc khác', careDid: 'Mình làm rồi', careThanks: 'Cảm ơn bạn đã chăm mình', carePlant: 'Việc này cũng là một điều tốt. Gieo nó thành một bông hoa trong vườn nhé?', careGo: 'Gieo trong vườn',
     seedsN: '{n} hạt giống', seedsShort: '{n} hạt',
     gardenWait: 'Đủ {max} bông trong giờ này rồi, còn {n} phút nhé', jarRest: 'Đủ {max} lần trong giờ này rồi, {n} phút nữa thả tiếp nhé',
     gardenAsk: 'Bạn vừa làm được việc tốt nào?', gardenPh: 'Gọi điện cho mẹ', plant: 'Nở hoa', plantCost: 'Nở hoa, dùng {n} hạt giống', ideas: 'Gợi ý', rest: 'Ngắm 40 giây', gardenEmpty: 'Gõ một việc, hoặc chọn gợi ý bên dưới', bloomed: 'Đã nở hoa: {x}', sceneLabel: 'Vườn hoa 3D. Kéo hoặc dùng phím mũi tên để nhìn quanh', inhale: 'Hít vào', exhale: 'Thở ra', left: 'Còn {n} giây', stop: 'Dừng lại',
@@ -45,6 +46,7 @@ export default {
   lists: {
     ideas: ['Uống nước', 'Vươn vai', 'Ôm một người', 'Mỉm cười', 'Khen ai đó', 'Ra nắng'],
     bodyParts: ['Trán và hàm', 'Hai vai', 'Hai tay', 'Bụng', 'Hai đùi', 'Bàn chân'],
+    feels: [['Người mỏi', 'Khi người mỏi'], ['Đầu óc rối', 'Khi đầu óc rối'], ['Thấy cô đơn', 'Khi thấy cô đơn'], ['Đang tự trách', 'Khi đang tự trách'], ['Hết năng lượng', 'Khi hết năng lượng'], ['Đang ổn', 'Khi đang ổn']], // same order as FEELS in services/care.js
     names: ['Mây Nhỏ', 'Bơ Béo', 'Sóc Nâu', 'Trà Đào', 'Nắng Sớm', 'Lá Xanh', 'Hạt Dẻ', 'Gió Nhẹ'],
     yays: ['Tuyệt quá!', 'Hoan hô!', 'Vui lây luôn!', 'Đáng ăn mừng!'],
     comforts: ['Chuyện đó đúng là không dễ.', 'Thấy nặng lòng là chuyện bình thường.', 'Bạn đã cố gắng nhiều rồi.', 'Không cần phải ổn ngay đâu.', 'Thương bạn một cái.'],

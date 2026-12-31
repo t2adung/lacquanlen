@@ -3,6 +3,7 @@
 import { shallowRef } from 'vue';
 import bundled from '../../server/config.json';
 import { checkConfig } from './checkConfig.js';
+import { careOk } from './care.js';
 import { RULES } from './economy.js';
 import { lang } from '../i18n/index.js';
 
@@ -27,3 +28,5 @@ export async function loadConfig(url = URL_, get = globalThis.fetch) {
 export const inLang = (o) => o[lang.value] ?? o.en; // a language without its own content shows the English one
 export const notes = () => config.value.quotes.map((q) => [inLang(q), (lang.value === 'vi' && q.byVi) || [q.by, q.work, q.part].filter(Boolean).join(', ')]);
 export const tasks = () => config.value.challenges.map((c) => ({ id: c.id, words: inLang(c), how: c.how ? inLang(c.how) : [] }));
+// A copy from before this list existed, or with a broken one, uses the list inside the app.
+export const cares = (feel) => (careOk(config.value.care) ? config.value.care : bundled.care).filter((c) => c.feel === feel).map((c) => ({ id: c.id, words: inLang(c) }));

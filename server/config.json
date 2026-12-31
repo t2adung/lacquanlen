@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "a9e4e3eaf1fa",
+ "version": "6de21c7f5170",
  "quotes": [
   {
    "id": "Q031",
@@ -2795,6 +2795,260 @@
      "Count slowly to 120, then come back"
     ]
    }
+  }
+ ],
+ "care": [
+  {
+   "id": "S01",
+   "feel": "tired",
+   "vi": [
+    "Vươn vai và xoay cổ thật chậm",
+    "Làm nhẹ thôi, đau thì dừng.",
+    "Vươn vai"
+   ],
+   "en": [
+    "Stretch your arms and turn your neck slowly",
+    "Go gently, and stop if it hurts.",
+    "Had a stretch"
+   ]
+  },
+  {
+   "id": "S02",
+   "feel": "tired",
+   "vi": [
+    "Rót một cốc nước và uống từng ngụm",
+    "Không cần làm gì khác trong lúc uống.",
+    "Uống nước"
+   ],
+   "en": [
+    "Pour a glass of water and sip it",
+    "Nothing else to do while you drink.",
+    "Drank some water"
+   ]
+  },
+  {
+   "id": "S03",
+   "feel": "tired",
+   "vi": [
+    "Bỏ giày ra và đặt hai bàn chân lên sàn",
+    "Để ý xem sàn mát hay ấm.",
+    "Cho đôi chân nghỉ"
+   ],
+   "en": [
+    "Take off your shoes and rest both feet on the floor",
+    "Notice if the floor is cool or warm.",
+    "Rested my feet"
+   ]
+  },
+  {
+   "id": "S04",
+   "feel": "busy",
+   "vi": [
+    "Nhìn quanh và gọi tên 5 thứ bạn thấy",
+    "Chậm thôi, từng thứ một.",
+    "Nhìn quanh thật chậm"
+   ],
+   "en": [
+    "Look around and name 5 things you see",
+    "Slowly, one at a time.",
+    "Looked around slowly"
+   ]
+  },
+  {
+   "id": "S05",
+   "feel": "busy",
+   "vi": [
+    "Chọn đúng một việc cho 10 phút tới",
+    "Những việc khác chờ được.",
+    "Chỉ làm một việc"
+   ],
+   "en": [
+    "Pick just one thing for the next 10 minutes",
+    "The rest can wait.",
+    "Did one thing only"
+   ]
+  },
+  {
+   "id": "S06",
+   "feel": "busy",
+   "vi": [
+    "Úp điện thoại xuống trong 3 phút",
+    "Tin nhắn vẫn ở đó khi bạn quay lại.",
+    "Rời điện thoại 3 phút"
+   ],
+   "en": [
+    "Turn your phone face down for 3 minutes",
+    "Your messages will still be there.",
+    "Put my phone down"
+   ]
+  },
+  {
+   "id": "S07",
+   "feel": "alone",
+   "vi": [
+    "Nhắn \"Hôm nay thế nào?\" cho một người",
+    "Một câu ngắn là đủ.",
+    "Nhắn hỏi thăm một người"
+   ],
+   "en": [
+    "Text someone \"How was your day?\"",
+    "One short line is enough.",
+    "Checked in on someone"
+   ]
+  },
+  {
+   "id": "S08",
+   "feel": "alone",
+   "vi": [
+    "Mở lại một tấm ảnh làm bạn mỉm cười",
+    "Nhớ xem hôm đó có ai.",
+    "Xem lại ảnh cũ"
+   ],
+   "en": [
+    "Look at a photo that makes you smile",
+    "Remember who was there.",
+    "Looked at an old photo"
+   ]
+  },
+  {
+   "id": "S09",
+   "feel": "alone",
+   "vi": [
+    "Ra chỗ có người, ngồi một lát",
+    "Không cần nói chuyện với ai.",
+    "Ra ngoài ngồi một lát"
+   ],
+   "en": [
+    "Sit for a while where there are people",
+    "You do not have to talk.",
+    "Sat outside for a while"
+   ]
+  },
+  {
+   "id": "S10",
+   "feel": "hard",
+   "vi": [
+    "Đặt tay lên ngực và nói với mình một câu tử tế",
+    "\"Mình đang buồn vì chuyện này. Mình vẫn đáng được đối xử dịu dàng.\"",
+    "Nói một câu tử tế với mình"
+   ],
+   "en": [
+    "Put a hand on your chest and say something kind",
+    "\"This hurts right now. I still deserve gentleness.\"",
+    "Spoke kindly to myself"
+   ]
+  },
+  {
+   "id": "S11",
+   "feel": "hard",
+   "vi": [
+    "Kể ra một việc hôm nay bạn đã cố gắng",
+    "Nhỏ cũng tính.",
+    "Ghi nhận mình đã cố gắng"
+   ],
+   "en": [
+    "Name one thing you tried today",
+    "Small ones count.",
+    "Noticed that I tried"
+   ]
+  },
+  {
+   "id": "S12",
+   "feel": "hard",
+   "vi": [
+    "Cho mình một lần chưa giỏi",
+    "Ai học việc gì cũng có đoạn này.",
+    "Cho mình được chưa giỏi"
+   ],
+   "en": [
+    "Let yourself be not good at it yet",
+    "Everyone learning something goes through this.",
+    "Let myself be a beginner"
+   ]
+  },
+  {
+   "id": "S13",
+   "feel": "low",
+   "vi": [
+    "Nhắm mắt 2 phút, không cần ngủ",
+    "Đang lái xe hay đứng bếp thì để sau nhé.",
+    "Nhắm mắt nghỉ một chút"
+   ],
+   "en": [
+    "Close your eyes for 2 minutes, no need to sleep",
+    "Save it for later if you are driving or cooking.",
+    "Rested my eyes"
+   ]
+  },
+  {
+   "id": "S14",
+   "feel": "low",
+   "vi": [
+    "Ăn một món nhẹ bạn thích",
+    "Ngồi xuống, ăn chậm.",
+    "Ăn nhẹ thật chậm"
+   ],
+   "en": [
+    "Have a small snack you like",
+    "Sit down and take your time.",
+    "Had a slow snack"
+   ]
+  },
+  {
+   "id": "S15",
+   "feel": "low",
+   "vi": [
+    "Bỏ bớt một việc khỏi hôm nay",
+    "Việc gì để mai được thì để mai.",
+    "Bớt một việc"
+   ],
+   "en": [
+    "Take one thing off today's list",
+    "If it can wait until tomorrow, let it.",
+    "Took one thing off my list"
+   ]
+  },
+  {
+   "id": "S16",
+   "feel": "fine",
+   "vi": [
+    "Bật một bài hát bạn thích và nghe hết",
+    "Không làm gì khác khi nghe.",
+    "Nghe trọn một bài hát"
+   ],
+   "en": [
+    "Play a song you love, all the way through",
+    "Just listen.",
+    "Listened to a whole song"
+   ]
+  },
+  {
+   "id": "S17",
+   "feel": "fine",
+   "vi": [
+    "Dọn một góc nhỏ quanh mình",
+    "Một góc thôi.",
+    "Dọn một góc nhỏ"
+   ],
+   "en": [
+    "Tidy one small corner near you",
+    "Just one corner.",
+    "Tidied a small corner"
+   ]
+  },
+  {
+   "id": "S18",
+   "feel": "fine",
+   "vi": [
+    "Cảm ơn một người vì một chuyện cụ thể",
+    "Nói ra hoặc nhắn đều được.",
+    "Cảm ơn một người"
+   ],
+   "en": [
+    "Thank someone for something specific",
+    "Say it or text it.",
+    "Thanked someone"
+   ]
   }
  ],
  "economy": {
