@@ -8,7 +8,7 @@ const KEY = 'lacquan.v2', OLD = 'lacquan.v1';
 // key: the secret code that stands for this person; on: the server has said yes; kept: which garden it has; sent: nicknames invited from here, still waiting.
 // usage: a random number for this device, and which parts of the app were counted today (services/usage.js).
 export const socialOn = !!(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_KEY);
-const fresh = () => ({ v: 2, lang: choose('', ''), ready: false, name: '', nick: '', wallet: newWallet(localDay()), flowers: {}, level: 1, bed: [], past: [], jar: [], noteDay: '', note: Math.floor(Math.random() * 1000), deck: [], turn: noTurn(), social: null, usage: { id: '', day: '', items: [] }, voice: false, alerts: { daily: false, rest: false, time: '08:00', sent: {} } });
+const fresh = () => ({ v: 2, lang: choose('', ''), ready: false, name: '', nick: '', wallet: newWallet(localDay()), flowers: {}, level: 1, bed: [], past: [], jar: [], noteDay: '', note: Math.floor(Math.random() * 1000), deck: [], turn: noTurn(), social: null, usage: { id: '', day: '', items: [] }, voice: false, music: true, alerts: { daily: false, rest: false, time: '08:00', sent: {} } });
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; /* broken, or storage is off */ } };
 const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch { return false; /* private mode: play on without saving */ } };
 const dropOld = () => { try { localStorage.removeItem(OLD); } catch { /* storage is off */ } };

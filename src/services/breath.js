@@ -6,6 +6,7 @@ export const KINDS = {
 };
 const lap = (kind) => KINDS[kind].steps.reduce((n, [, s]) => n + s, 0);
 export const length = (kind) => lap(kind) * KINDS[kind].rounds * 1000;
+export const bar = (kind) => (kind === 'box' ? lap(kind) / 2 : lap(kind)); // seconds of one bar of music, see music.js
 
 // round counts from 1; left: whole seconds to go in this step; open: how far the flower is open, 0 to 1.
 export function at(kind, ms) {

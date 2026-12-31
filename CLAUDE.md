@@ -10,6 +10,7 @@ Kế hoạch: `PLAN.md`. Quy trình: `docs/WORKFLOW.md`. Làm một mục mỗi 
 - `src/services/economy.js`: luật hạt giống, hàm thuần. `flowers.js`: luật hoa lên cấp. `ads.js`: nơi duy nhất gọi quảng cáo; chưa nối mạng quảng cáo thật thì không hiện gì. `gardenField.js`: vườn tới 1000 bông
 - `src/services/config.js`: nội dung và luật tải từ API `api/config.js`, có bản dự phòng `server/config.json` trong app. Không sửa tay file này; sửa Excel rồi chạy `npm run content`
 - `src/services/api.js`: nơi duy nhất gọi database, một project Supabase riêng của app (`docs/specs/3.md`); `social.js`: kết bạn; `usage.js`: `used('mục')` đếm mục được dùng, không bao giờ kèm nội dung. SQL: `supabase/migrations/`, chủ dự án tự chạy trong SQL Editor
+- `src/services/music.js`: nhạc nền màn thở, trình duyệt tự tạo, không có file nhạc
 - `src/i18n/vi.js`, `en.js`: mọi câu chữ, mỗi ngôn ngữ một file, luôn đủ cả hai. `src/i18n/index.js`: tải và đổi ngôn ngữ. Màn hình dùng `lang` (đang hiện), không dùng `store.lang` (đã lưu). Số hạt, số bông viết qua `$n()`
 - `src/views/`: màn hình. `src/components/`: phần dùng chung
 
