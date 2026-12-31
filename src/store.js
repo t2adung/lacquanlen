@@ -107,7 +107,7 @@ export function reward(kind) {
 // Minutes until the next plant or jar note is allowed; 0 means go; -1 means a double press to ignore.
 export function pace(kind) { const ms = hold(store.wallet, kind); return ms === 0 ? 0 : ms <= 800 ? -1 : Math.ceil(ms / 60000); }
 export async function watchAd() {
-  if (store.wallet.ads >= RULES.adMax || (linked() && full(linked()))) return 0;
+  if (!showRewarded || store.wallet.ads >= RULES.adMax || (linked() && full(linked()))) return 0;
   return (await showRewarded()) ? reward('ad') : 0;
 }
 export function start(name, nick) {

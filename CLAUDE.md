@@ -6,10 +6,10 @@ Kế hoạch: `PLAN.md`. Quy trình: `docs/WORKFLOW.md`. Làm một mục mỗi 
 `npm install`, `npm run dev`, `npm test`, `npm run build`, `npm run shots` (sau khi build: chụp mọi màn, 4 cỡ, 2 ngôn ngữ vào `anh-chup/`; `npm run shots garden` chỉ chụp một màn)
 
 ## Cấu trúc
-- `src/store.js`: trạng thái, điều hướng bằng hash, lưu localStorage (`lacquan.v1`)
-- `src/services/economy.js`: luật hạt giống, hàm thuần. `ads.js`: nơi duy nhất gọi quảng cáo. `gardenField.js`: vườn mới tới 1000 bông, thay cho `garden3d.js`
+- `src/store.js`: trạng thái, điều hướng bằng hash, lưu localStorage (`lacquan.v2`, tự chuyển từ `lacquan.v1`)
+- `src/services/economy.js`: luật hạt giống, hàm thuần. `flowers.js`: luật hoa lên cấp. `ads.js`: nơi duy nhất gọi quảng cáo; chưa nối mạng quảng cáo thật thì không hiện gì. `gardenField.js`: vườn tới 1000 bông
 - `src/services/config.js`: nội dung và luật tải từ API `server/api/config.js`, có bản dự phòng `server/config.json` trong app. Không sửa tay file này; sửa Excel rồi chạy `npm run content`
-- `src/i18n/messages.js`, `lists.js`: mọi câu chữ, luôn đủ vi và en
+- `src/i18n/vi.js`, `en.js`: mọi câu chữ, mỗi ngôn ngữ một file, luôn đủ cả hai. `src/i18n/index.js`: tải và đổi ngôn ngữ. Màn hình dùng `lang` (đang hiện), không dùng `store.lang` (đã lưu). Số hạt, số bông viết qua `$n()`
 - `src/views/`: màn hình. `src/components/`: phần dùng chung
 
 - `functions/api/config.js`: API trên Cloudflare Pages
