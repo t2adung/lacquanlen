@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { store, exportJar, importJar, toast, today } from '../store.js';
+import { store, alone, exportJar, importJar, toast, today } from '../store.js';
 import TopBar from '../components/TopBar.vue';
 const { t } = useI18n(), pick = ref(null);
 function save() {
@@ -11,7 +11,7 @@ function save() {
 }
 async function restore(e) {
   const file = e.target.files[0]; if (!file) return;
-  try { if (file.size > 5e6) throw new Error('size'); const n = importJar(await file.text()); toast(t('restored', { n }, n)); } catch { toast(t('restoreBad')); }
+  try { if (file.size > 5e6) throw new Error('size'); const words = await file.text(), n = await alone(() => importJar(words)); toast(t('restored', { n }, n)); } catch { toast(t('restoreBad')); }
   e.target.value = ''; // so the same file can be chosen again
 }
 </script>
