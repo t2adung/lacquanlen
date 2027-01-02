@@ -10,7 +10,8 @@ const KEY = 'lacquan.v2', OLD = 'lacquan.v1';
 export const socialOn = !!(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_KEY);
 const fresh = () => ({ v: 2, lang: choose('', ''), ready: false, name: '', nick: '', wallet: newWallet(localDay()), flowers: {}, level: 1, bed: [], past: [], jar: [], noteDay: '', note: Math.floor(Math.random() * 1000), deck: [], turn: noTurn(), social: null, usage: { id: '', day: '', items: [] }, voice: false, music: true, alerts: { daily: false, rest: false, time: '08:00', sent: {} } });
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; /* broken, or storage is off */ } };
-const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch { return false; /* private mode: play on without saving */ } };
+let known = null; // the saved text this tab last wrote or took in
+const save = (s) => { try { const text = JSON.stringify(s); localStorage.setItem(KEY, text); known = text; return true; } catch { return false; /* private mode: play on without saving */ } };
 const dropOld = () => { try { localStorage.removeItem(OLD); } catch { /* storage is off */ } };
 const whole = (s) => s?.v === 2 && Number.isInteger(s.level) && s.level > 0 && s.flowers && typeof s.flowers === 'object' && Array.isArray(s.bed) && Array.isArray(s.past);
 // Fills in anything missing or damaged, field by field, so one bad value never breaks a screen.
@@ -31,7 +32,7 @@ function mend(s) {
 }
 // The v1 copy stays until a later visit has read v2 safely.
 function load() {
-  const s = read(KEY); if (whole(s)) { dropOld(); const next = mend(s); if ('tag' in s || next.name !== s.name || next.nick !== s.nick) save(next); return next; }
+  const s = read(KEY); if (whole(s)) { known = localStorage.getItem(KEY); dropOld(); const next = mend(s); if ('tag' in s || next.name !== s.name || next.nick !== s.nick) save(next); return next; }
   const old = read(OLD); if (old?.v !== 1) return fresh();
   const next = mend(migrate(old, config.value.flowers)); 
   // No room for both copies: v2 takes the place of v1, or v1 goes back if even that fails.
@@ -50,9 +51,29 @@ watch(store, () => { if (!mute) save(store); }, { deep: true });
 // Names signed up, changed or wiped, here or in another tab: half-typed ones are out of date. A wipe takes every half-typed word.
 watch(() => [store.ready, store.name, store.nick].join('|'), () => (store.ready ? dropNames() : dropDrafts()), { flush: 'sync' });
 watch(config, (c) => { store.level = levelOf(store.flowers, c.flowers, store.level); });
+function adopt() {
+  const s = read(KEY); if (!whole(s)) return;
+  try { known = localStorage.getItem(KEY); } catch { /* storage is off */ }
+  mute = true; Object.assign(store, mend(s)); nextTick(() => { mute = false; });
+}
+// Runs a change to seeds, flowers, notes or the wheel in one tab at a time, on the newest saved copy, and saves before the next tab's turn.
+// Without this, two tabs changing things at the same moment each save their own copy, and the last one wipes out the other's change.
+// A copy this tab could not save (storage full or off) is kept: it only takes in text that somebody else wrote.
+// The turn is held a little longer than the change: tabs can be separate processes, and the saved copy reaches the next one a moment after the lock does.
+const SETTLE = 100;
+export async function alone(job) {
+  const work = async () => {
+    await nextTick(); let text = null; try { text = localStorage.getItem(KEY); } catch { /* storage is off */ }
+    if (text && text !== known) { adopt(); await nextTick(); }
+    const r = job(); await nextTick(); return r;
+  };
+  const locks = globalThis.navigator?.locks; // missing in old browsers and on pages without https
+  if (!locks) return work();
+  return new Promise((ok, no) => { locks.request(KEY, async () => { try { ok(await work()); } catch (e) { no(e); } await new Promise((r) => setTimeout(r, SETTLE)); }).catch(no); });
+}
 // Another tab saved: take its copy, so two open tabs never overwrite each other. Not saved again here, or the tabs would echo forever.
 globalThis.addEventListener?.('storage', (e) => {
-  if (e.key === KEY) { const s = read(KEY); if (whole(s)) { mute = true; Object.assign(store, mend(s)); nextTick(() => { mute = false; }); } }
+  if (e.key === KEY) adopt();
   // A tab still running the old app wrote v1: keep its new jar notes, unless words were erased here since.
   if (e.key === OLD && e.newValue) { if (erased) dropOld(); else addNotes(read(OLD)?.jar || []); }
 });
@@ -100,14 +121,14 @@ export function reward(kind) { newDay(); return earn(store.wallet, kind); }
 export function pace(kind) { const ms = hold(store.wallet, kind); return ms === 0 ? 0 : ms <= 800 ? -1 : Math.ceil(ms / 60000); }
 export async function watchAd() {
   if (!showRewarded || store.wallet.ads >= RULES.adMax) return 0;
-  return (await showRewarded()) ? reward('ad') : 0;
+  return (await showRewarded()) ? alone(() => reward('ad')) : 0;
 }
 export function start(name, nick) {
   store.name = cleanName(name); store.nick = cleanNick(nick);
   if (!store.ready) { store.wallet = newWallet(localDay()); store.ready = true; ui.gift = true; }
 }
 export function wipe() { const lang = store.lang; Object.assign(store, fresh(), { lang }); dropDrafts(); erased = true; dropOld(); go('home'); }
-export function removeNote(d) { store.jar.splice(store.jar.findIndex((n) => n.d === d), 1); erased = true; dropOld(); }
+export function removeNote(d) { const i = store.jar.findIndex((n) => n.d === d); if (i >= 0) store.jar.splice(i, 1); /* -1: another tab removed it first */ erased = true; dropOld(); }
 export function exportJar() { return JSON.stringify({ app: 'lacquan', v: 1, jar: store.jar }); }
 export function importJar(text) {
   const d = JSON.parse(text);

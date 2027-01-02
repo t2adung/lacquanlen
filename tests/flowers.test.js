@@ -109,3 +109,29 @@ describe('storage', () => {
 
 it('draws all ten flowers with their own shape', () => { expect(list.map((f) => FLOWERS[modelOf(f.id)].id)).toEqual(list.map((f) => f.id)); expect(modelOf('F99')).toBe(0); });
 it('has the flower words in both languages', () => { for (const k of ['flowers', 'level', 'blooms', 'opened', 'openNext', 'hintNeed', 'hintLeft', 'hintFree', 'plantThis', 'past']) for (const l of ['vi', 'en']) expect(messages[l][k], `${l} ${k}`).toBeTruthy(); });
+
+describe('two tabs at the same moment', () => {
+  const disk = new Map(), read = () => JSON.parse(disk.get('lacquan.v2')); let queue;
+  const v2 = { v: 2, lang: 'vi', ready: true, name: 'Mây', nick: 'maynho', flowers: {}, level: 1, bed: [], past: [], jar: [], wallet: { seeds: 6, day: '2999-01-01', jar: 0, challenge: 0, ads: 0 } };
+  const open = async () => { vi.resetModules(); const s = await import('../src/store.js'); return { ...s, nextTick: (await import('vue')).nextTick }; }; // each copy has its own memory, like a tab; neither hears the other's "storage" event
+  beforeEach(() => {
+    disk.clear(); disk.set('lacquan.v2', JSON.stringify(v2)); queue = Promise.resolve(); vi.stubGlobal('addEventListener', () => {});
+    vi.stubGlobal('localStorage', { getItem: (k) => disk.get(k) ?? null, setItem: (k, v) => disk.set(k, v), removeItem: (k) => disk.delete(k) });
+    vi.stubGlobal('navigator', { language: 'vi', locks: { request: (_, f) => { const p = queue.then(f); queue = p.catch(() => {}); return p; } } });
+  });
+  const put = (s, t) => s.alone(() => { s.store.jar.push({ t, d: `2026-01-01T10:00:0${t}` }); return s.reward('jar'); });
+  it('keep both changes', async () => {
+    const a = await open(), b = await open(); await Promise.all([put(a, '1'), put(b, '2'), put(a, '3'), put(b, '4')]);
+    expect(read().jar.map((n) => n.t)).toEqual(['1', '2', '3', '4']); expect(read().wallet).toMatchObject({ seeds: 9, jar: 3 });
+  });
+  it('remove a note only once, never its neighbour', async () => {
+    const a = await open(), b = await open(); await put(a, '1'); await put(a, '2'); await b.alone(() => {});
+    const d = a.store.jar[1].d; await Promise.all([a, b].map((s) => s.alone(() => s.removeNote(d)))); expect(read().jar.map((n) => n.t)).toEqual(['1']);
+  });
+  it('a failed change lets the next one through', async () => { const a = await open(); await expect(a.alone(() => { throw new Error('x'); })).rejects.toThrow('x'); await put(a, '1'); expect(read().jar.length).toBe(1); });
+  it('keeps what could not be saved', async () => {
+    const a = await open(), { setItem } = localStorage; localStorage.setItem = () => { throw new Error('full'); }; await put(a, '1'); await put(a, '2'); expect(a.store.jar.length).toBe(2);
+    localStorage.setItem = setItem; await put(a, '3'); expect(read().jar.length).toBe(3);
+  });
+  it('works without locks', async () => { vi.stubGlobal('navigator', { language: 'vi' }); const a = await open(), b = await open(); await put(a, '1'); await put(b, '2'); expect(read().jar.length).toBe(2); });
+});

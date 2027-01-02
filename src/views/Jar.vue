@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, shallowRef } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { store, ui, reward, toast, pace, removeNote } from '../store.js'; import { used } from '../services/usage.js';
+import { store, ui, alone, reward, toast, pace, removeNote } from '../store.js'; import { used } from '../services/usage.js';
 import { RULES } from '../services/economy.js'; import { tellDate } from '../services/when.js'; import { copyText } from '../services/copy.js';
 import { human } from '../services/human.js'; import { lists } from '../i18n/index.js';
 import TopBar from '../components/TopBar.vue';
@@ -17,7 +17,9 @@ const label = computed(() => said.value || (now.value ? tellDate(now.value.d) : 
 const text = computed(() => now.value?.t || t(store.jar.length ? 'jarHint' : 'jarNone'));
 async function drop() {
   if (!ui.draft.jar.trim()) { now.value = null; line.value = () => t('jarType'); input.value.focus(); return; }
-  if (!await human()) return;
+  if (await human()) await alone(put);
+}
+function put() {
   const x = ui.draft.jar.trim(); if (!x) return;
   const wait = pace('jar');
   if (wait) { if (wait > 0) { now.value = null; line.value = () => t('jarRest', { n: wait, max: RULES.hourMax }); } return; }
@@ -32,7 +34,7 @@ function shake() {
   if (a.length > 1 && n.d === now.value?.d) n = a[(a.indexOf(n) + 1) % a.length];
   now.value = n;
 }
-function remove() { removeNote(now.value.d); now.value = null; line.value = null; toast(t('removed')); }
+async function remove() { const { d } = now.value; await alone(() => removeNote(d)); now.value = null; line.value = null; toast(t('removed')); }
 async function thank() { toast(t((await copyText(t('thanksText', { x: now.value.t }))) ? 'copied' : 'copyFail')); }
 </script>
 <template>

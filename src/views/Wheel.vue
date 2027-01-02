@@ -1,7 +1,7 @@
 <script setup>
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { store, useSeed, reward } from '../store.js'; import { tasks } from '../services/config.js'; import { RULES } from '../services/economy.js'; import { canSwap, endTurn, isOpen, keepKnown, newTurn, swap } from '../services/wheel.js'; import { used } from '../services/usage.js';
+import { store, alone, useSeed, reward } from '../store.js'; import { tasks } from '../services/config.js'; import { RULES } from '../services/economy.js'; import { canSwap, endTurn, isOpen, keepKnown, newTurn, swap } from '../services/wheel.js'; import { used } from '../services/usage.js';
 import TopBar from '../components/TopBar.vue'; import Seed from '../components/Seed.vue'; import Sheet from '../components/Sheet.vue';
 const { t } = useI18n();
 const angle = ref(0), dur = ref(0), spinning = ref(false), ended = ref(''), got = ref(-1), doneBtn = ref(null), help = ref(false); // ended: the challenge finished on this screen
@@ -12,7 +12,7 @@ watch([ids, () => store.turn], () => keepKnown(store, ids.value), { immediate: t
 const phase = computed(() => (spinning.value ? 'spin' : isOpen(store.turn) ? 'open' : ended.value && ended.value === store.turn.id ? 'done' : 'idle'));
 const found = computed(() => tasks().find((x) => x.id === store.turn.id)), task = computed(() => found.value?.words || ['', '']), steps = computed(() => (phase.value === 'open' && found.value?.how) || []);
 const say = computed(() => ({ idle: [t('secret', { n: tasks().length }), t('spinAsk'), t('spinHint')], spin: [t('spinning'), t('suspense'), ''], open: [t('challenge'), task.value[0], task.value[1]], done: [t('challenge'), task.value[0], t(got.value ? 'earned2' : 'doneToday')] })[phase.value]);
-function spin() {
+const spin = () => alone(() => {
   if (spinning.value || performance.now() - spunAt < 800 || !useSeed(RULES.spinCost)) return; // with reduced motion there is no spin to wait for, so a double press would pay twice
   used('wheel');
   spunAt = performance.now();
@@ -20,10 +20,11 @@ function spin() {
   dur.value = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 3200;
   angle.value += 1440 - (angle.value % 360) + (360 - slot * 45) % 360;
   timer = setTimeout(() => { spinning.value = false; }, dur.value + 60);
-}
-async function change() { if (!swap(store, ids.value)) return; swappedAt = performance.now(); await nextTick(); doneBtn.value?.focus(); }
+});
+// The press was for the challenge on the screen then, not for one that another tab has dealt since.
+async function change() { const { id } = store.turn; if (!await alone(() => store.turn.id === id && swap(store, ids.value))) return; swappedAt = performance.now(); await nextTick(); doneBtn.value?.focus(); }
 // The focus has just moved here from the swap button: a second quick press, or a key held down, must not finish the new challenge.
-function finish() { if (performance.now() - swappedAt < 800 || !endTurn(store.turn)) return; ended.value = store.turn.id; got.value = reward('challenge'); }
+const finish = () => { const { id } = store.turn; return alone(() => { if (performance.now() - swappedAt < 800 || store.turn.id !== id || !endTurn(store.turn)) return; ended.value = id; got.value = reward('challenge'); }); };
 onUnmounted(() => clearTimeout(timer));
 </script>
 <template>

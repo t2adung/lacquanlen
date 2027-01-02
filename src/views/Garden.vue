@@ -1,7 +1,7 @@
 <script setup>
 import { computed, nextTick, onUnmounted, ref, shallowRef } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { store, ui, go, newDay, useSeed, pace, toast } from '../store.js'; import { used } from '../services/usage.js';
+import { store, ui, alone, go, newDay, useSeed, pace, toast } from '../store.js'; import { used } from '../services/usage.js';
 import { RULES } from '../services/economy.js'; import { config, inLang } from '../services/config.js'; import { isOpen, plantFlower, progress } from '../services/flowers.js';
 import { lists } from '../i18n/index.js';
 import { human } from '../services/human.js';
@@ -17,7 +17,9 @@ const tally = computed(() => (need.value ? t('bloomsOf', { n: num(have.value), n
 async function plant() {
   if (!ui.draft.garden.trim()) { line.value = () => t('gardenEmpty'); input.value.focus(); return; }
   if (store.wallet.seeds < flower.value.price) { ui.out = true; return; }
-  if (!await human()) return;
+  if (await human()) await alone(grow);
+}
+function grow() {
   const x = ui.draft.garden.trim(); // everything is looked at again: time has passed
   if (!x) return;
   const f = flower.value, list = config.value.flowers; newDay();
