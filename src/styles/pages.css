@@ -25,7 +25,7 @@
 .enter{width:min(420px,100% - 48px);bottom:32px;height:58px;border-radius:29px;font-size:17px}
 .wrap{padding:14px 24px 16px}.wrap h2{font-size:18px}.tiles{gap:16px}.tile{height:128px;border-radius:24px;padding:12px 8px;flex-direction:row;justify-content:center;gap:16px;font-size:17px;line-height:1.25}.tile img{width:88px;height:88px}
 }
-@media(min-width:900px) and (max-height:759px){.hero{min-height:350px}.hero>picture img,.air-pic{object-position:50% 62%}.hero .brand{top:10px;width:300px}.slogan{margin-top:8px;font-size:19px}:lang(en) .slogan{font-size:22px}}
+@media(min-width:900px) and (max-height:759px){.hero{min-height:260px}.hero>picture img,.air-pic{object-position:50% 62%}.hero .brand{top:10px;width:300px}.slogan{margin-top:8px;font-size:19px}:lang(en) .slogan{font-size:22px}}
 
 /* explore */
 .motto{margin:-6px 0 0;color:var(--sub);font-size:15px}.my-garden{width:100%;min-height:48px;border-radius:24px;padding:0 14px 0 18px;background:var(--sage);display:flex;align-items:center;gap:10px;text-align:left}.my-garden b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.my-garden span{font-size:14px;color:var(--sub);white-space:nowrap}
@@ -33,7 +33,7 @@
 .card.photo img{width:calc(100% + 28px);height:112px;margin:0 -12px 12px -16px;object-fit:cover;object-position:50% 74%}.card.later{position:relative}.card.later img{opacity:.6}.card .badge{position:absolute;right:10px;top:10px;margin:0;border-radius:12px;padding:3px 10px;background:#fff;color:var(--ink);font-size:12px;font-weight:500}
 .wide{width:100%;min-height:72px;border-radius:24px;padding:10px 18px;display:flex;align-items:center;gap:14px}.wide img{width:52px;height:48px;object-fit:contain;flex:none}.wide b,.wide span span{display:block}.wide b{font-size:15px}.wide span span{font-size:13px;color:var(--sub)}
 @media(min-width:700px){.cards{grid-template-columns:repeat(4,1fr);gap:16px}}
-@media(min-width:900px){.cards{gap:18px}.card{min-height:226px;padding:0 16px 16px 20px}.card img{height:104px}.card.photo img{height:132px;width:calc(100% + 36px);margin:0 -16px 14px -20px}.card b{font-size:17px}.card span{font-size:14px}}
+@media(min-width:900px){.cards{gap:18px}.card{min-height:222px;padding:0 16px 16px 20px}.card img{height:104px}.card.photo img{height:132px;width:calc(100% + 36px);margin:0 -16px 14px -20px}.card b{font-size:17px}.card span{font-size:14px}}
 @media(max-width:899px) and (max-height:700px){.card{min-height:150px}.card img{height:64px;margin:12px auto 10px}.card.photo img{height:80px;margin-bottom:10px}}
 
 /* jar, wheel */
@@ -102,7 +102,7 @@
 /* daily note */
 .note .sheet{padding:30px 26px 22px;gap:14px;max-height:calc(100dvh - 48px)}.note .sheet>:not(.quote){flex:none}.note small{font-size:14px}
 .quote{width:100%;min-height:124px;overflow:auto;display:flex;flex-direction:column;gap:12px}.quote>:first-child{margin-top:auto}.quote>:last-child{margin-bottom:auto}.sheet .quote p{font-size:23px;line-height:1.4;font-weight:500;color:var(--ink)}.sheet .quote.long p{font-size:18px}cite{font-style:normal;font-size:14px;line-height:1.4;color:var(--mut)}
-.note .sheet{position:relative}.corner{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--mut)}.corner.left{right:auto;left:10px}.corner:hover{background:var(--sage)}
+.note .sheet{position:relative}.note .corner{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--mut)}.note .corner.left{right:auto;left:10px}.note .corner:hover{background:var(--sage)}
 .note.giving .sheet{padding-top:20px;overflow:auto}.giving strong{font-size:17px;font-weight:500;line-height:28px;padding:0 40px}.whole{width:100%}
 .shot{width:min(100%,max(180px,(100dvh - 240px)*.75));aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:#fbf6ea;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.shot.less{width:min(100%,max(180px,(100dvh - 330px)*.75))}.shot img{width:100%;height:100%;display:block;animation:rise .45s ease-out}.sheet .shot p{padding:0 12px}
 .note .pair{margin:0}.note .pair button{padding:0 8px}

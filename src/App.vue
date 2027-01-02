@@ -3,7 +3,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { store, ui, go, linked, newDay, social, toast, today, watchAd } from './store.js';
 import { RULES } from './services/economy.js';
-import { adsenseClient, showRewarded } from './services/ads.js';
+import { adsOn, showRewarded } from './services/ads.js'; import { seen as counted } from './services/stats.js';
 import { cancel, check } from './services/human.js';
 import { notes } from './services/config.js';
 import AdSlot from './components/AdSlot.vue'; import Sheet from './components/Sheet.vue'; import Seed from './components/Seed.vue'; import Icon from './components/Icon.vue'; import NoteCard from './components/NoteCard.vue'; import HumanCheck from './components/HumanCheck.vue';
@@ -16,6 +16,7 @@ const view = computed(() => (store.ready || open.includes(ui.view) ? ui.view : '
 const form = computed(() => (view.value === 'nickname' ? [store.ready, store.name, store.nick].join('|') : view.value));
 // A new screen starts at its top. If the pressed button is gone, the keyboard and screen readers move to the new title.
 const stage = ref(null);
+watch(view, counted, { immediate: true });
 watch(view, cancel, { flush: 'sync' }); // the question belongs to the screen that asked it
 watch(view, async () => {
   await nextTick(); stage.value.scrollTop = 0;
@@ -45,7 +46,7 @@ onUnmounted(() => { clearInterval(timer); document.removeEventListener('visibili
       <component :is="views[view]" :key="form" />
     </main>
     <template v-if="store.ready && !ui.calm && !['gaze', 'visit'].includes(view)">
-      <AdSlot v-if="adsenseClient" />
+      <AdSlot v-if="adsOn" />
       <nav :aria-label="$t('menu')"><div><button v-for="[id, icon] in tabs" :key="id" :aria-current="tab === id ? 'page' : null" @click="go(id)"><span><Icon :name="icon" /></span>{{ $t(id) }}</button></div></nav>
     </template>
 

@@ -98,7 +98,8 @@ Xong khi: có test chứng minh một tài khoản không đọc hay sửa đư�
 
 ## Giai đoạn 5: Quảng cáo thật
 
-- [ ] 5.1 Web: AdSense ở footer (`VITE_ADSENSE_CLIENT`, `VITE_ADSENSE_SLOT`). Cần tên miền thật và được duyệt.
+- [ ] 5.1 Web: AdSense ở footer (`VITE_ADSENSE_CLIENT`, `VITE_ADSENSE_SLOT`). Mã đã sẵn sàng, chờ được duyệt và đặt mã. Các bước: `docs/DUA-LEN-MANG.md`.
+- [ ] 5.1b Web: Google Analytics (`VITE_GA_ID`). Mã đã sẵn sàng, chờ đặt mã đo lường.
 - [ ] 5.2 App: AdMob, gán hàm thật cho `showRewarded` trong `src/services/ads.js`.
 - [ ] 5.3 Hỏi sự đồng ý về quảng cáo ở châu Âu. Rà lại chính sách tại thời điểm làm.
 - [ ] 5.4 Khai báo độ tuổi từ 14 trên cửa hàng, vì app không hỏi năm sinh.
