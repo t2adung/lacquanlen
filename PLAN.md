@@ -103,6 +103,13 @@ Xong khi: có test chứng minh một tài khoản không đọc hay sửa đư�
 - [ ] 5.3 Hỏi sự đồng ý về quảng cáo ở châu Âu. Rà lại chính sách tại thời điểm làm.
 - [ ] 5.4 Khai báo độ tuổi từ 14 trên cửa hàng, vì app không hỏi năm sinh.
 
+## Giai đoạn 6: Video ngắn cho mạng xã hội
+
+Công cụ chạy trên máy chủ dự án, không nằm trong app.
+
+- [ ] 6.1 Xưởng short: mp3 và phụ đề ra video 15–30 giây. Đặc tả `docs/specs/6.1.md`, **chờ duyệt**.
+- [ ] 6.2 Tự đăng: Facebook Page trước; YouTube và TikTok sau khi app được họ kiểm duyệt.
+
 ## Chi phí
 
 | Khoản | Mức |
