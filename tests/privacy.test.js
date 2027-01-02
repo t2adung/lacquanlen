@@ -20,17 +20,18 @@ async function draw(view, code = 'vi') {
 
 describe('the privacy page', () => {
   it('shows what is true for this build', () => {
-    expect(sections()).toEqual(['device', 'unsaved', 'voice', 'server', 'ads', 'alerts', 'sharing', 'erase', 'age', 'changes']);
-    expect(sections({ social: false, ads: true })).toEqual(sections().map((k) => (k === 'ads' ? 'adsOn' : k)));
-    expect(sections({ social: true })).toEqual(['deviceOn', 'unsaved', 'voice', 'usage', 'friends', 'serverOn', 'ads', 'alerts', 'sharing', 'eraseOn', 'age', 'changes']);
+    expect(sections()).toEqual(['device', 'unsaved', 'voice', 'server', 'plain', 'ads', 'alerts', 'sharing', 'erase', 'age', 'changes']);
+    expect(sections({ social: false, ads: true })).toEqual(sections().filter((k) => k !== 'plain').map((k) => (k === 'ads' ? 'adsOn' : k)));
+    expect(sections({ stats: true })).toEqual(sections().map((k) => (k === 'plain' ? 'stats' : k)));
+    expect(sections({ social: true })).toEqual(['deviceOn', 'unsaved', 'voice', 'usage', 'friends', 'serverOn', 'plain', 'ads', 'alerts', 'sharing', 'eraseOn', 'age', 'changes']);
   });
   it('has every part in both languages, in the same order', () => {
     const ids = files.vi.lists.privacy.map((s) => s[0]); expect(files.en.lists.privacy.map((s) => s[0])).toEqual(ids);
-    for (const ads of [false, true]) for (const social of [false, true]) for (const id of sections({ ads, social })) expect(ids).toContain(id);
+    for (const ads of [false, true]) for (const social of [false, true]) for (const stats of [false, true]) for (const id of sections({ ads, social, stats })) expect(ids).toContain(id);
     for (const f of Object.values(files)) for (const s of f.lists.privacy) { expect(s).toHaveLength(3); for (const x of s) expect(x.trim(), s[0]).toBeTruthy(); }
   });
   it('names the buttons as they are written', () => { for (const { lists, messages } of Object.values(files)) { const say = (id) => lists.privacy.find((s) => s[0] === id)[2]; for (const id of ['erase', 'eraseOn']) { expect(say(id)).toContain(messages.wipe); expect(say(id)).toContain(messages.me); } expect(say('friends')).toContain(messages.turnOn); expect(say('alerts')).toContain(messages.alerts); } });
-  for (const [code, day] of [['vi', '30 tháng 12, 2026'], ['en', 'December 30, 2026']]) it(`is drawn in ${code}`, async () => { vi.doMock('../src/services/contact.js', async (real) => ({ ...await real(), UPDATED: '2026-12-30' })); const html = await draw('Privacy', code); for (const id of sections()) expect(html).toContain(files[code].lists.privacy.find((s) => s[0] === id)[1]); expect(html).toContain(day); expect(html.match(/<section/g)).toHaveLength(10); });
+  for (const [code, day] of [['vi', '30 tháng 12, 2026'], ['en', 'December 30, 2026']]) it(`is drawn in ${code}`, async () => { vi.doMock('../src/services/contact.js', async (real) => ({ ...await real(), UPDATED: '2026-12-30' })); const html = await draw('Privacy', code); for (const id of sections()) expect(html).toContain(files[code].lists.privacy.find((s) => s[0] === id)[1]); expect(html).toContain(day); expect(html.match(/<section/g)).toHaveLength(11); });
 });
 
 // Fails on anything new that stores or sends data. Then change `lists.privacy` in both languages, UPDATED in contact.js, and this list.
@@ -56,7 +57,7 @@ describe('what the privacy page promises', () => {
     expect(using(/console\.|["'`(]\/\/[\w$]/), why).toEqual(['services/log.js']); // fixed words and numbers only, see tests/social.test.js
   });
   it('no cookies and no other way to keep or send', () => { expect(using(/document\.cookie|cookieStore|sendBeacon|XMLHttpRequest|WebSocket|EventSource|sessionStorage|indexedDB|serviceWorker|PushManager|\bcaches\./), why).toEqual([]); });
-  it('two places that call out, and two outside addresses, each only when switched on; the social pages are plain links', () => { expect(src.flatMap(([f, text]) => (text.match(/\bfetch\b/g) || []).map(() => f)), why).toEqual(['services/api.js', 'services/config.js']); expect(using(/https?:\/\//), why).toEqual(['components/AdSlot.vue', 'services/contact.js']); });
+  it('two places that call out, and three outside addresses, each only when switched on; the social pages are plain links', () => { expect(src.flatMap(([f, text]) => (text.match(/\bfetch\b/g) || []).map(() => f)), why).toEqual(['services/api.js', 'services/config.js']); expect(using(/https?:\/\//), why).toEqual(['components/AdSlot.vue', 'services/contact.js', 'services/stats.js']); });
   // The parts "friends" and "usage" of the page list what the server gets. Anything new here belongs there too.
   it('friends and counting send exactly these things, from two files', () => {
     expect(using(/\brpc\(/), why).toEqual(['services/api.js', 'services/social.js', 'services/usage.js']); const text = ['social', 'usage'].map((n) => src.find(([f]) => f === `services/${n}.js`)[1]).join('\n');
